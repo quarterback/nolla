@@ -13,9 +13,16 @@ describe('worker', () => {
     }
   });
   test('a page on the apex domain comes from the assets', async () => {
-    const res = await app.request('https://0000th.ai/', {}, env);
+    const res = await app.request('https://0000th.ai/desk', {}, env);
     expect(res.status).toBe(200);
     expect(await res.text()).toBe('page');
+  });
+  test('the front page is the 0000 placeholder and needs no login', async () => {
+    const res = await app.request('https://0000th.ai/', {}, { ...env, DEV_MODE: '0' });
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('<title>0000</title>');
+    expect(html).toContain('mailto:');
   });
   test('the apex domain is served', async () => {
     const res = await app.request('https://0000th.ai/api/health', {}, env);

@@ -29,6 +29,10 @@ A push to `main` deploys through GitHub Actions (`.github/workflows/deploy.yml`)
 
 The Worker verifies the Access token on every `/api` request, and `workers.dev` is off. `nollanolla.com` and `www.nollanolla.com` are routes on the same Worker and redirect to `0000th.ai`, the apex domain.
 
+## Front page
+
+`/` is the public 0000 page, returned by the Worker from `src/worker/placeholder.ts`. The desk is at `/desk`. In Cloudflare Access, the application covers `0000th.ai/desk`, `0000th.ai/chat` and `0000th.ai/api`, which leaves `/` open.
+
 ## Chat
 
 `/chat` is the model with no desk around it: plain messages, the model's own text streamed back with its reasoning, timing and token counts, nothing charged.

@@ -8,6 +8,7 @@ import { completeJson, streamChat, streamJson } from './model';
 import { answerPrompt, managerPrompt, replyPrompt, sortPrompt } from './prompts';
 import { scriptedAnswer, scriptedManager, scriptedReply, scriptedSort } from './script';
 import { fail } from './util';
+import { PLACEHOLDER } from './placeholder';
 import { options, price } from '../shared/desk';
 import { Answer, ANSWER_JSON_SCHEMA, AnswerBody, ChatBody, ReplyBody, ManagerBody, ManagerChecks, MANAGER_JSON_SCHEMA, SORT_JSON_SCHEMA, SortBody, SortResult } from '../shared/desk-schemas';
 
@@ -185,6 +186,9 @@ function countWords(a: Answer): number {
 app.route('/api', api);
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404));
 // Everything else is the built interface.
+// The public front page. The desk moved to /desk.
+app.get('/', (c) => c.html(PLACEHOLDER));
+
 app.all('*', (c) => {
   const url = new URL(c.req.url);
   // A path with no file extension is a page of the interface, such as /chat.
