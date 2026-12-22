@@ -23,7 +23,7 @@
 **Decisions made without the owner:**
 - The desk moved from `/` to `/desk` so the invited people can still reach it.
 - The look follows the white studio pages on the design canvas: Bricolage Grotesque, near black text, cobalt `#1a2fb0` for the cursor and the zeros in the device.
-- The email link opens a message to ron@ronbronson.com.
+- The email link first opened a message to ron@ronbronson.com.
 - The page has no sentence of copy. The owner writes site copy.
 - The device is the agent's drawing of the four zero tic tac toe mark and stands in for the owner's own.
 
@@ -35,3 +35,9 @@ If the Access application still covers the whole domain after the deploy, visito
 
 ## 6. Change: what to do differently
 Record the Access paths in `wrangler.toml` comments once the owner confirms the setting, so the next run does not have to infer them.
+
+## Second pass: email address and Access
+**What changed:**
+- The email link now opens a message to bronsonr@umich.edu, the address the owner chose.
+- The Access application for 0000th.ai now covers `0000th.ai/desk`, `0000th.ai/chat` and `0000th.ai/api`. The change was made through the Cloudflare API on 2026-12-22. The front page is public and the owner confirmed it loads.
+- The `nolla` Worker was deleted and recreated in the dashboard the same day. The repository code was deployed to the new Worker with the same custom domains.

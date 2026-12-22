@@ -29,7 +29,7 @@ h1{margin:0;font-size:clamp(96px,27vw,440px);line-height:.8;letter-spacing:-.04e
 <body>
 <header>
 <svg class="device" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 4v40M31 4v40M4 17h40M4 31h40" stroke="#111" stroke-width="2.5" stroke-linecap="square"/><g fill="none" stroke="#1a2fb0" stroke-width="2.5"><ellipse cx="9" cy="9" rx="3.4" ry="4.6"/><ellipse cx="39" cy="9" rx="3.4" ry="4.6"/><ellipse cx="9" cy="39" rx="3.4" ry="4.6"/><ellipse cx="39" cy="39" rx="3.4" ry="4.6"/></g></svg>
-<a class="mail" href="mailto:ron@ronbronson.com" aria-label="Email 0000">&#9993;&#65039;</a>
+<a class="mail" href="mailto:bronsonr@umich.edu" aria-label="Email 0000">&#9993;&#65039;</a>
 </header>
 <main><h1>0000<span class="cur" aria-hidden="true"></span></h1></main>
 </body>
