@@ -1,0 +1,35 @@
+// Builds every public page from content/site into the folder named on the
+// command line. Run from the repository root by build.mjs.
+import {readdirSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {pages,decode,problems,list,singles,address,hasContent,filled} from './site.config.js'
+import {render,renderList,shell,SCRIPT,MARK} from './render.js'
+
+const out=process.argv[2]
+const mark=readFileSync('editor/mark.svg','utf8').trim()
+const all=readdirSync(pages.folder).filter(n=>n.endsWith('.md')).sort().map(name=>{
+  const p=decode(readFileSync(pages.folder+'/'+name,'utf8'))
+  const errors=problems(p,true)
+  if(name!==p.slug+'.md'||Object.hasOwn(__RESERVED__,p.slug))errors.push('Duplicate or invalid address')
+  if(errors.length)throw Error(name+': '+errors.join(' '))
+  return p
+})
+const projects=all.filter(p=>p.format==='project')
+const home=all.find(p=>p.format==='home'),aboutPage=all.find(p=>p.format==='about')
+if(!home)throw Error('content/site/home.md is missing')
+const find=slug=>projects.find(p=>p.slug===slug)||null
+for(const b of home.sections)if(b.kind==='projects')for(const slug of list(b.pages))if(!find(slug))throw Error('The front page names a missing project: '+slug)
+// The front page sets the order. Projects it leaves out follow by title.
+const listed=home.sections.filter(b=>b.kind==='projects').flatMap(b=>list(b.pages)).map(find)
+const ordered=[...new Set([...listed,...projects])]
+const about=!!(aboutPage&&(aboutPage.cover||aboutPage.sections.some(filled)))
+const write=(file,doc)=>{
+  mkdirSync(out+'/'+file.split('/').slice(0,-1).join('/'),{recursive:true})
+  writeFileSync(out+'/'+file,shell({...doc,about,script:SCRIPT}).replace(MARK,MARK.replace('__MARK__',mark)))
+}
+write('home.html',{title:'0000',description:home.description,path:'/',current:'home',body:render(home,find)})
+write('projects.html',{title:'Projects, 0000',description:'',path:'/projects',current:'projects',body:renderList(ordered)})
+if(about)write('about.html',{title:(aboutPage.title||'About')+', 0000',description:aboutPage.description,path:'/about',current:'about',body:render(aboutPage,find)})
+for(const p of projects.filter(hasContent))
+  write('projects/'+p.slug+'.html',{title:p.title+', 0000',description:p.description||p.subhead,path:address(p),current:'projects',body:render(p,find)})
+write('404.html',{title:'Page not found, 0000',description:'',path:'/',current:'',body:'<h1 class="t-h1">Page not found</h1><p class="t-lede">That address has no page. <a href="/">Go to the front page</a>.</p>'})
+console.log('Built '+(3+(about?1:0)+projects.filter(hasContent).length)+' pages for 0000th.ai')
