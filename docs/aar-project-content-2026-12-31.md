@@ -27,7 +27,6 @@
 - Years Ahead: added as a project with three supplied photos. The short phrase and the paragraph are new, written from the event's schedule, since no text about it exists in the repositories.
 - Front page: set the opening sentence, which names the studio, above the first project.
 - About: set a picture of the studio as the lead picture, and opened the text with the sentence that names the studio, ahead of the biography. `editor/render.js` and `editor/site.css` gained a short phrase on the About page for this.
-- Added `public/uploads/design-for-the-public.jpg`, resized from `2026-site/assets/photos/dfp24-wide.jpg`, with a description.
 
 **Evidence:** `npm run build` built ten pages, up from four. The layout checker found nothing on the front page, About and the Design for the Public page. Pictures of the built pages at 1440 and 390 pixels looked correct. `npm run check` passed with 56 tests. `npm run check:docs` passed.
 
