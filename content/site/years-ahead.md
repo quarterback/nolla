@@ -1,8 +1,10 @@
 ---
 title: Years Ahead
-subhead: A one-day gathering on civic technology and public policy, part of Service Design Weekend at the University of Michigan.
+subhead: "A workshop and two panels on working in digital government."
 slug: years-ahead
 format: project
+medium: Workshop and panels
+related: design-for-the-public, pdx-digital-corps
 place: Ford School of Public Policy, University of Michigan, Ann Arbor
 when: March 27, 2026
 cover: /uploads/years-ahead.jpg
@@ -15,7 +17,13 @@ sections:
     items:
       - src: /uploads/years-ahead-panel.jpg
         alt: Two panelists laugh on stage. One holds a microphone and the other leans back with his hands on his head.
+        caption: "Panel discussion in Annenberg Auditorium."
       - src: /uploads/years-ahead-conversation.jpg
         alt: A panelist with a microphone smiles toward the panelist beside her, who looks across the room.
+        caption: "A conversation between panelists."
 ---
-The afternoon opened with a participatory design workshop, then moved through two panels. "What Working in Government Taught Me As A Technologist" brought practitioners in remotely, and "How Change Actually Works: Perspectives on Policy, Power, and What Gets Built" put four more in the room at Annenberg Auditorium. A reception in Weill Hall closed the day.
+Years Ahead opened Service Design Weekend at the University of Michigan. Ron Bronson organized the afternoon for students interested in public service. Guests included people who had worked at 18F, the U.S. Digital Service, Code for America, Public Policy Lab Midwest and the Ann Arbor District Library.
+
+After a participatory design workshop, the first panel joined remotely to talk about working in government. Four panelists in Annenberg Auditorium then discussed how policy and power influence what gets built. A reception followed in Weill Hall.
+
+[Event listing](https://taubmancollege.umich.edu/event/years-ahead-2026-a-conference-about-delivering-for-the-public/) · [University of Michigan account of the afternoon](https://taubmancollege.umich.edu/news/2026/04/15/bronson-leads-civic-tech-panels-at-u-m-service-design-weekend/)

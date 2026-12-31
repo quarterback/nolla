@@ -13,6 +13,20 @@ export const types = {
   home: ['Front page', 'One sentence, then the projects in the order you set.', ['projects']]
 }
 
+// Starting arrangements share the project format, URL scheme and editor.
+export const arrangements = {
+  exhibition: ['Exhibition', 'Installation, photographs and credits.', ['narrative','gallery','credits']],
+  publication: ['Publication', 'Pages, reading links and credits.', ['gallery','narrative','credits']],
+  gathering: ['Gathering', 'Program, photographs and collaborators.', ['narrative','list','gallery','credits']],
+  experiment: ['Experiment', 'An idea, the participants and what happened.', ['narrative','gallery','narrative']],
+  interactive: ['Interactive work', 'A film, instructions and links to the work.', ['video','narrative','credits']]
+}
+export function startProject(kind){
+  if(!Object.hasOwn(arrangements,kind))return create(kind)
+  const [medium,,layout]=arrangements[kind]
+  return {...create('project'),medium,sections:layout.map(section)}
+}
+
 // [Display name, fields, optional repeatable group]. Every section is movable
 // and repeatable.
 const text = ['text','Text','long'], image = ['src','Image','image'],
@@ -20,7 +34,7 @@ const text = ['text','Text','long'], image = ['src','Image','image'],
 export const blocks = {
   narrative: ['Text',[heading,text]],
   video: ['Film',[['url','YouTube or video file address','url'],['label','Film title'],['src','Poster image, if you want your own','image']]],
-  gallery: ['Row of pictures',[heading],['Picture',[image,alt]]],
+  gallery: ['Row of pictures',[heading],['Picture',[image,alt,['caption','Caption']]]],
   list: ['Dated list',[heading],['Entry',[['date','Date'],['text','What and where']]]],
   credits: ['Credits',[heading],['Credit',[['role','Role'],['name','Name']]]],
   projects: ['Front page: projects',[['pages','Project addresses in order, separated by commas']]]
@@ -33,6 +47,11 @@ export const pages=defineCollection({
     fields.text('subhead',{label:'Short phrase',multiline:true}),
     fields.slug('slug',{label:'Page address',required:true}),
     fields.text('format',{label:'Page type',required:true}),
+    fields.text('medium',{label:'Medium'}),
+    fields.text('related',{label:'Related project addresses'}),
+    fields.image('frontCover',{label:'Front page picture',publicPath:'/uploads'}),
+    fields.text('frontAlt',{label:'Front page picture description'}),
+    fields.text('caption',{label:'Lead picture caption'}),
     fields.text('place',{label:'Place'}),
     fields.text('when',{label:'Date'}),
     fields.text('video',{label:'Film address'}),
@@ -118,11 +137,16 @@ export function problems(page,full=false){
     if(src && !alt?.trim())errors.push('Describe each picture for screen readers.')
   }
   checkImage(page.cover,page.coverAlt)
+  checkImage(page.frontCover,page.frontAlt)
+  for(const slug of list(page.related))if(!validKey(slug)||slug===page.slug)errors.push('Check the related project addresses.')
   if(page.video && !mediaURL(page.video))errors.push('Use an HTTPS address for the film.')
   if(page.video && !(page.videoTitle||page.title).trim())errors.push('Give the film a title.')
   for(const b of page.sections){
     if(!filled(b)) continue
-    for(const i of b.items||[])checkImage(i.src,i.alt)
+    for(const i of b.items||[]){
+      if(b.kind==='gallery' && !i.src && (i.caption||i.alt))errors.push('Choose a picture for this description or caption.')
+      checkImage(i.src,i.alt)
+    }
     if(b.kind==='video'){
       if(!mediaURL(b.url)||!b.label?.trim())errors.push('Give each film an HTTPS address and a title.')
       if(b.src && !mediaURL(b.src))errors.push('Use an HTTPS image or a path starting with /.')
