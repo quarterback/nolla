@@ -17,11 +17,14 @@
 - About: the four paragraphs come from the About section of the Thinking Weapons site. Added a dated list of exhibitions and convenings from the same page.
 - PDX Digital Corps: added as a third project. The short phrase and opening come from the Thinking Weapons site, and the text comes from the July 2025 blog post in `bonus-time/posts/`. Its picture is `bonus-time/assets/digital-corps.jpg`.
 - Manipulation Engineering: added as a project. Its opening paragraph is a new summary of the eight scenarios and the printed book, written at the owner's request from the Notion site where the work first ran under the name Consequence Design. The paragraphs after it are the owner's text from that site. Its lead picture is a photo of the printed book at the exhibition, cropped to the book.
-- Pensulo: added as a fourth project with its one sentence description and year. No picture of the deck exists in the repositories, so it is listed without a page of its own.
+- Pensulo: added as a project with its one sentence description, its year and a supplied photo of the cards.
+- Death to UX: added as a project. The text is the Portland Design Festival listing and the description on the Thinking Weapons site. Its lead picture is the photo in `dev-site/assets/death-to-ux/`, with the festival graphic below the text.
+- About: added a supplied photo as the lead picture.
+- PDX Digital Corps: a supplied photo of the finale replaced the earlier presentation photo.
 - Added five pictures the owner supplied: the Digital Corps badge as that project's lead picture, four scenario images for Manipulation Engineering, chosen from a larger set since the page describes the project and does not catalog every scenario, and three pictures for A Parliament of Neighbors (the title slide on the gallery screen, the wall of responses and the flyer). The tall ones are cropped square and the phone screen edges are removed.
 - Added `public/uploads/design-for-the-public.jpg`, resized from `2026-site/assets/photos/dfp24-wide.jpg`, with a description.
 
-**Evidence:** `npm run build` built eight pages, up from four. The layout checker found nothing on the front page, About and the Design for the Public page. Pictures of the built pages at 1440 and 390 pixels looked correct. `npm run check` passed with 56 tests. `npm run check:docs` passed.
+**Evidence:** `npm run build` built ten pages, up from four. The layout checker found nothing on the front page, About and the Design for the Public page. Pictures of the built pages at 1440 and 390 pixels looked correct. `npm run check` passed with 56 tests. `npm run check:docs` passed.
 
 ## 3. Judgment: human in the loop
 - **Owner decisions:** the two projects, their order, the film, and the rule that the owner writes the site's words.
@@ -37,8 +40,9 @@
 
 ## 4. Deviation: the gaps
 - The first build of the site shipped these pages without their text although the text existed. This run corrects that.
-- Pensulo has no picture and no longer text in the sources.
-- The PDX Digital Corps picture is also used on the owner's personal site.
+- Pensulo has no longer text in the sources.
+- The Death to UX photo is also used on the owner's developer site.
+- Tall photos are cropped to the wide lead picture shape, which loses part of each.
 - The Design for the Public picture is also used on other sites the owner runs. It is the only picture of the event in the repositories.
 
 ## 5. Consequence: what it cost or risked

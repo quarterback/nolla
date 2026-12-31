@@ -2,6 +2,8 @@
 title: About
 slug: about
 format: about
+cover: /uploads/about.jpg
+coverAlt: Ron Bronson sits on a driftwood log on a beach, smiling, in a white cap, sunglasses and a Portland Pixelworkers sweatshirt. A tangle of tree roots spills down the bank behind him.
 description: Ron Bronson is a critical urbanist, speculative designer, and writer whose practice fuses social and financial engineering.
 sections:
   - kind: narrative

@@ -13,8 +13,8 @@ sections:
     body: true
   - kind: gallery
     items:
-      - src: /uploads/pdx-digital-corps.jpg
-        alt: Two volunteers present the Cape Perpetua Collaborative website redesign, projected on a gallery wall, to a seated audience.
+      - src: /uploads/pdx-digital-corps-finale.jpg
+        alt: The opening slide of the PDX Digital Corps Finale Show and Tell, July 10, 2025, projected on a gallery wall. A presenter stands beside it and people sit facing the screen.
 ---
 Website repairs, usability and accessibility work, and custom tools, all scoped to ship in weeks. Over 100 people took part.
 
