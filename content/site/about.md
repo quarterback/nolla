@@ -2,6 +2,8 @@
 title: About
 slug: about
 format: about
+cover: /uploads/studio.jpg
+coverAlt: A storefront studio seen from across a wet street. Through the large window, people work around a long table with a landscape model, and 0000 is lettered above the door.
 description: Ron Bronson is a critical urbanist, speculative designer, and writer whose practice fuses social and financial engineering.
 sections:
   - kind: narrative

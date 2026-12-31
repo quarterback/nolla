@@ -21,6 +21,8 @@
 - Death to UX: added as a project. The text is the Portland Design Festival listing and the description on the Thinking Weapons site. Its pictures are supplied photos of the room and the wall charts, with the festival graphic.
 - PDX Digital Corps: a supplied photo of the finale replaced the earlier presentation photo.
 - Added five pictures the owner supplied: the Digital Corps badge as that project's lead picture, four scenario images for Manipulation Engineering, chosen from a larger set since the page describes the project and does not catalog every scenario, and three pictures for A Parliament of Neighbors (the title slide on the gallery screen, the wall of responses and the flyer). The tall ones are cropped square and the phone screen edges are removed.
+- Front page: set the opening sentence, which names the studio, above the first project.
+- About: set a picture of the studio as the lead picture.
 - Added `public/uploads/design-for-the-public.jpg`, resized from `2026-site/assets/photos/dfp24-wide.jpg`, with a description.
 
 **Evidence:** `npm run build` built ten pages, up from four. The layout checker found nothing on the front page, About and the Design for the Public page. Pictures of the built pages at 1440 and 390 pixels looked correct. `npm run check` passed with 56 tests. `npm run check:docs` passed.
@@ -35,7 +37,7 @@
   - Left PDX Futures Bureau and the zine off the About list.
   - Used the middle of the July 2025 post for PDX Digital Corps and left out its opening and closing, which describe that week.
   - Changed one phrase in the Manipulation Engineering text, from the earlier project name to "This project".
-  - Left the front page sentence empty.
+  - Chose which of four studio pictures leads the About page.
 
 ## 4. Deviation: the gaps
 - The first build of the site shipped these pages without their text although the text existed. This run corrects that.
