@@ -6,7 +6,7 @@ format: project
 place: Revolution Hall and the Wacom Experience Center, Portland
 when: Oct. 16 and 17, 2024
 cover: /uploads/design-for-the-public.jpg
-coverAlt: Day two at the Wacom Experience Center. A speaker with a microphone stands beside a screen showing the Design for the Public logo while people in white chairs listen.
+coverAlt: A full room of conference attendees at the Wacom Experience Center, seated and standing, laughing, some with arms raised.
 description: A two-day independent conference on public-interest design in Portland, Oct. 16 and 17, 2024, co-hosted with Technologists for the Public Good.
 sections:
   - kind: narrative
@@ -15,12 +15,12 @@ sections:
     items:
       - src: /uploads/design-for-the-public-program.jpg
         alt: The printed 2024 program, lilac with green concentric lines, with Design for the Public and Technologists for the Public Good stickers laid on it.
-      - src: /uploads/design-for-the-public-sign.jpg
-        alt: A sign outside Revolution Hall reads Design for the Public, with a blue arrow pointing the way in.
-      - src: /uploads/design-for-the-public-talk.jpg
-        alt: A speaker at a lectern at Revolution Hall beside a slide titled "Toward a service design for the public."
       - src: /uploads/design-for-the-public-panel.jpg
         alt: Four panelists on stools at the Wacom Experience Center, one speaking into a microphone, beside the Design for the Public logo on a screen.
+      - src: /uploads/design-for-the-public-room.jpg
+        alt: A speaker with a microphone addresses rows of attendees beside a screen showing the Design for the Public logo.
+      - src: /uploads/design-for-the-public-talk.jpg
+        alt: A speaker at a lectern at Revolution Hall presents a talk on public service design to the room.
   - kind: credits
     items:
       - role: Co-produced with

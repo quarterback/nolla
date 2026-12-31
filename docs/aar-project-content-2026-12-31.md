@@ -23,7 +23,8 @@
 - Added five pictures the owner supplied: the Digital Corps badge as that project's lead picture, four scenario images for Manipulation Engineering, chosen from a larger set since the page describes the project and does not catalog every scenario, and three pictures for A Parliament of Neighbors (the title slide on the gallery screen, the wall of responses and the flyer). The tall ones are cropped square and the phone screen edges are removed.
 - The Hidden Cost of Everything: added as a mention on the front page, the Projects list and the About list, with the description from the Thinking Weapons site. It has no page of its own.
 - About: added a supplied portrait of the founder below the text, at half width on wide screens.
-- Design for the Public: supplied photos of both venues, the program and a panel replaced the one photo that other sites also use.
+- Design for the Public: the photo of the full room leads again, with supplied photos of the program, a panel, the room and a talk below it. Each row holds at most one picture of an object and the rest show people.
+- Aggregate: added as a project with five photos from the owner's album of the 2014 conference and the description from the Thinking Weapons site.
 - Years Ahead: added as a project with three supplied photos. The short phrase and the paragraph are new, written from the event's schedule, since no text about it exists in the repositories.
 - Front page: set the opening sentence, which names the studio, above the first project.
 - About: set a picture of the studio as the lead picture, and opened the text with the sentence that names the studio, ahead of the biography. `editor/render.js` and `editor/site.css` gained a short phrase on the About page for this.
@@ -45,6 +46,7 @@
 ## 4. Deviation: the gaps
 - The first build of the site shipped these pages without their text although the text existed. This run corrects that.
 - Pensulo has no longer text in the sources.
+- The Design for the Public lead picture is also used on other sites the owner runs.
 - Tall photos are cropped to the wide lead picture shape, which loses part of each.
 
 ## 5. Consequence: what it cost or risked
