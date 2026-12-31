@@ -67,3 +67,5 @@ Set `SITE_BRANCH` when building to point the editor at a branch other than `main
 ## Content review
 
 The [conversation guide](docs/conversation-design.md) defines proposed response rules and a review procedure alongside the current UI guidelines. The [20 example cases](docs/conversation-examples.md) pair captured scripted responses with findings and proposed wording for Ron's review. Run `node scripts/review-content.mjs content-baseline/scripted-observation.json` for the mechanical response checks. Semantic review and owner approval are recorded separately.
+
+Each public page carries a description, a canonical address, Open Graph tags and Twitter card tags. A project's Search description field supplies the text and its lead picture supplies the share image. Pages without a picture share `public/card.png`.

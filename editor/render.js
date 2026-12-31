@@ -51,7 +51,8 @@ export function render(page,find=()=>null){
   if(page.format==='home')
     return (String(page.title||'').trim()?'<h1 class="t-display">'+esc(page.title)+'</h1>':'<h1 class="vh">0000</h1>')+sections
   if(page.format==='about')
-    return '<h1 class="vh">'+esc(page.title||'About')+'</h1>'+lead(page)+sections
+    return '<h1 class="vh">'+esc(page.title||'About')+'</h1>'+lead(page)+
+      (String(page.subhead||'').trim()?'<p class="t-h2 intro">'+esc(page.subhead)+'</p>':'')+sections
   const line=facts(page)
   return '<header class="head"><h1 class="t-h1">'+esc(page.title)+'</h1>'+
     (page.subhead?'<p class="t-lede">'+esc(page.subhead)+'</p>':'')+(line?'<p class="meta">'+esc(line)+'</p>':'')+'</header>'+lead(page)+sections
@@ -65,7 +66,23 @@ export function renderList(projects){
 }
 export const MARK='<svg aria-hidden="true" viewBox="125 125 775 775">__MARK__</svg>'
 // The whole document. `nav.about` says whether the About page exists.
-export function shell({title,description,path,current,body,about,script}){
+export const SITE_NAME='0000th Thinking Weapons Field Operations Group'
+export const SITE_URL='https://0000th.ai'
+export const CARD='/card.png'
+const absolute=s=>/^https?:/.test(s)?s:SITE_URL+s
+// Search and share tags: one description, an Open Graph card and a
+// Twitter card. A page with no picture of its own shares the site card.
+function social({title,description,path,image,imageAlt,index}){
+  if(index===false)return '<meta name="robots" content="noindex">\n'
+  const d=esc(description),u=esc(SITE_URL+path),i=esc(absolute(image||CARD)),a=esc(image&&imageAlt?imageAlt:'The 0000 mark, a black grid with four blue ovals.')
+  return '<meta name="description" content="'+d+'">\n<link rel="canonical" href="'+u+'">\n'+
+    '<meta property="og:type" content="website">\n<meta property="og:site_name" content="'+esc(SITE_NAME)+'">\n'+
+    '<meta property="og:title" content="'+esc(title)+'">\n<meta property="og:description" content="'+d+'">\n'+
+    '<meta property="og:url" content="'+u+'">\n<meta property="og:image" content="'+i+'">\n<meta property="og:image:alt" content="'+a+'">\n'+
+    '<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="'+esc(title)+'">\n'+
+    '<meta name="twitter:description" content="'+d+'">\n<meta name="twitter:image" content="'+i+'">\n<meta name="twitter:image:alt" content="'+a+'">\n'
+}
+export function shell({title,description,path,current,body,about,script,image,imageAlt,index}){
   const link=(href,text,key)=>'<li'+(key==='contact'?' class="apart"':'')+'><a href="'+href+'"'+(current===key?' aria-current="page"':'')+'>'+text+'</a></li>'
   return `<!doctype html>
 <html lang="en">
@@ -73,8 +90,7 @@ export function shell({title,description,path,current,body,about,script}){
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
-${description?'<meta name="description" content="'+esc(description)+'">\n':''}<link rel="canonical" href="https://0000th.ai${esc(path)}">
-<link rel="icon" href="/0000.svg" type="image/svg+xml">
+${social({title,description,path,image,imageAlt,index})}<link rel="icon" href="/0000.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/raizent-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 </head>
