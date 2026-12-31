@@ -18,8 +18,7 @@
 - PDX Digital Corps: added as a third project. The short phrase and opening come from the Thinking Weapons site, and the text comes from the July 2025 blog post in `bonus-time/posts/`. Its picture is `bonus-time/assets/digital-corps.jpg`.
 - Manipulation Engineering: added as a project. Its opening paragraph is a new summary of the eight scenarios and the printed book, written at the owner's request from the Notion site where the work first ran under the name Consequence Design. The paragraphs after it are the owner's text from that site. Its lead picture is a photo of the printed book at the exhibition, cropped to the book.
 - Pensulo: added as a project with its one sentence description, its year and a supplied photo of the cards.
-- Death to UX: added as a project. The text is the Portland Design Festival listing and the description on the Thinking Weapons site. Its lead picture is the photo in `dev-site/assets/death-to-ux/`, with the festival graphic below the text.
-- About: added a supplied photo as the lead picture.
+- Death to UX: added as a project. The text is the Portland Design Festival listing and the description on the Thinking Weapons site. Its pictures are supplied photos of the room and the wall charts, with the festival graphic.
 - PDX Digital Corps: a supplied photo of the finale replaced the earlier presentation photo.
 - Added five pictures the owner supplied: the Digital Corps badge as that project's lead picture, four scenario images for Manipulation Engineering, chosen from a larger set since the page describes the project and does not catalog every scenario, and three pictures for A Parliament of Neighbors (the title slide on the gallery screen, the wall of responses and the flyer). The tall ones are cropped square and the phone screen edges are removed.
 - Added `public/uploads/design-for-the-public.jpg`, resized from `2026-site/assets/photos/dfp24-wide.jpg`, with a description.
@@ -41,7 +40,6 @@
 ## 4. Deviation: the gaps
 - The first build of the site shipped these pages without their text although the text existed. This run corrects that.
 - Pensulo has no longer text in the sources.
-- The Death to UX photo is also used on the owner's developer site.
 - Tall photos are cropped to the wide lead picture shape, which loses part of each.
 - The Design for the Public picture is also used on other sites the owner runs. It is the only picture of the event in the repositories.
 
