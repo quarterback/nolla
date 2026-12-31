@@ -21,6 +21,8 @@
 - Death to UX: added as a project. The text is the Portland Design Festival listing and the description on the Thinking Weapons site. Its pictures are supplied photos of the room and the wall charts, with the festival graphic.
 - PDX Digital Corps: a supplied photo of the finale replaced the earlier presentation photo.
 - Added five pictures the owner supplied: the Digital Corps badge as that project's lead picture, four scenario images for Manipulation Engineering, chosen from a larger set since the page describes the project and does not catalog every scenario, and three pictures for A Parliament of Neighbors (the title slide on the gallery screen, the wall of responses and the flyer). The tall ones are cropped square and the phone screen edges are removed.
+- The Hidden Cost of Everything: added as a mention on the front page, the Projects list and the About list, with the description from the Thinking Weapons site. It has no page of its own.
+- About: added a supplied portrait of the founder below the text, at half width on wide screens.
 - Front page: set the opening sentence, which names the studio, above the first project.
 - About: set a picture of the studio as the lead picture, and opened the text with the sentence that names the studio, ahead of the biography. `editor/render.js` and `editor/site.css` gained a short phrase on the About page for this.
 - Added `public/uploads/design-for-the-public.jpg`, resized from `2026-site/assets/photos/dfp24-wide.jpg`, with a description.

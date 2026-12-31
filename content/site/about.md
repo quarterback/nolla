@@ -9,6 +9,10 @@ description: 0000th Thinking Weapons Field Operations Group is an independent de
 sections:
   - kind: narrative
     body: true
+  - kind: gallery
+    items:
+      - src: /uploads/ron-bronson.jpg
+        alt: Ron Bronson, smiling, in a pink polo shirt in front of a garden.
   - kind: list
     heading: Exhibitions and convenings
     items:
@@ -22,6 +26,8 @@ sections:
         text: A Parliament of Neighbors, Chimaera, Lloyd Center Mall, Portland
       - date: Oct. 2022
         text: Death to UX, PNCA, Portland Design Festival
+      - date: "2021"
+        text: "The Hidden Cost of Everything: Decentering the User Experience, zine"
       - date: "2016"
         text: Pensulo, printed card deck
       - date: Sept. 2014
