@@ -1,5 +1,6 @@
 ---
 title: About
+subhead: 0000th Thinking Weapons Operations Group is a speculative civics and design studio by Ron Bronson.
 slug: about
 format: about
 cover: /uploads/studio.jpg

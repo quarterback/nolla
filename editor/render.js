@@ -51,7 +51,8 @@ export function render(page,find=()=>null){
   if(page.format==='home')
     return (String(page.title||'').trim()?'<h1 class="t-display">'+esc(page.title)+'</h1>':'<h1 class="vh">0000</h1>')+sections
   if(page.format==='about')
-    return '<h1 class="vh">'+esc(page.title||'About')+'</h1>'+lead(page)+sections
+    return '<h1 class="vh">'+esc(page.title||'About')+'</h1>'+lead(page)+
+      (String(page.subhead||'').trim()?'<p class="t-h2 intro">'+esc(page.subhead)+'</p>':'')+sections
   const line=facts(page)
   return '<header class="head"><h1 class="t-h1">'+esc(page.title)+'</h1>'+
     (page.subhead?'<p class="t-lede">'+esc(page.subhead)+'</p>':'')+(line?'<p class="meta">'+esc(line)+'</p>':'')+'</header>'+lead(page)+sections
