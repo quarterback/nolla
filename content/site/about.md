@@ -16,6 +16,8 @@ sections:
   - kind: list
     heading: Exhibitions and convenings
     items:
+      - date: March 2026
+        text: Years Ahead, Ford School of Public Policy, University of Michigan, Ann Arbor
       - date: "2025"
         text: PDX Digital Corps, Portland
       - date: Oct. 2024
