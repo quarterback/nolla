@@ -5,6 +5,8 @@ slug: manipulation-engineering
 format: project
 place: AI Portland exhibition
 when: "2024"
+cover: /uploads/manipulation-engineering.jpg
+coverAlt: A hand holds up the printed Manipulation Engineering book, black with white type and a thumbs down symbol. More copies sit on a table behind it.
 description: Manipulation Engineering is a speculative design art exhibition by Ron Bronson, shown at AI Portland's exhibition in 2024.
 sections:
   - kind: narrative
