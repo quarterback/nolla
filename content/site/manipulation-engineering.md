@@ -13,8 +13,14 @@ sections:
     body: true
   - kind: gallery
     items:
-      - src: /uploads/manipulation-engineering-classroom.jpg
-        alt: A white humanoid robot with glowing blue eyes stands at the front of a classroom while students at their desks look on.
+      - src: /uploads/manipulation-engineering-eviction.jpg
+        alt: In black and white, a tall weathered robot with a glowing visor stands over a woman who sits on a bench outside a house with her head down.
+      - src: /uploads/manipulation-engineering-banker.jpg
+        alt: Two people sit at a bank counter in pink and green neon light, facing a white robot teller behind glass.
+      - src: /uploads/manipulation-engineering-lunch.jpg
+        alt: A painted scene of a school lunch line. A boy with a red backpack hands a tray to a gray robot with a payment screen on its chest.
+      - src: /uploads/manipulation-engineering-dating.jpg
+        alt: A small teardrop shaped device with a glowing pink screen and two linked hearts stands on a bar counter.
 ---
 Manipulation Engineering is a set of eight scenarios about everyday services once AI runs them. A dating company studies your habits to deliver your "true match," and a coffee order asks what your biometric data is worth. Robots serve school lunch in a country that has lunch debt, staff the unemployment office, pick who is laid off, manage gig workers and carry out evictions, while a banker with no face or name decides your future. I made the images in Midjourney, printed the full set as a book and shared it at AI Portland's exhibition in 2024.
 
