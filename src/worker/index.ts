@@ -1,4 +1,5 @@
 import { Hono } from 'hono';
+import type { Context } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import { streamSSE } from 'hono/streaming';
 import type { AppBindings, Env } from './env';
@@ -8,7 +9,6 @@ import { completeJson, streamChat, streamJson } from './model';
 import { answerPrompt, managerPrompt, replyPrompt, sortPrompt } from './prompts';
 import { scriptedAnswer, scriptedManager, scriptedReply, scriptedSort } from './script';
 import { fail } from './util';
-import { PLACEHOLDER } from './placeholder';
 import { options, price } from '../shared/desk';
 import { Answer, ANSWER_JSON_SCHEMA, AnswerBody, ChatBody, ReplyBody, ManagerBody, ManagerChecks, MANAGER_JSON_SCHEMA, SORT_JSON_SCHEMA, SortBody, SortResult } from '../shared/desk-schemas';
 
@@ -186,8 +186,29 @@ function countWords(a: Answer): number {
 app.route('/api', api);
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404));
 // Everything else is the built interface.
-// The public front page. The desk moved to /desk.
-app.get('/', (c) => c.html(PLACEHOLDER));
+// The public site. editor/build.mjs writes its pages into dist/_site from
+// content/site, and these routes serve them. The desk is at /desk.
+const SITE_MARK = 'data-site="0000"';
+async function sitePage(c: Context<AppBindings>, name: string, status: 200 | 404 = 200): Promise<Response> {
+  const res = await c.env.ASSETS.fetch(new Request(new URL(`/_site/${name}`, c.req.url)));
+  const html = res.ok ? await res.text() : '';
+  // A missing file comes back as the desk's page, so check for the site's own mark.
+  if (html.includes(SITE_MARK)) return c.html(html, status);
+  if (name === '404') return c.text('Page not found', 404);
+  return sitePage(c, '404', 404);
+}
+app.get('/', (c) => sitePage(c, 'home'));
+app.get('/about', (c) => sitePage(c, 'about'));
+app.get('/projects', (c) => sitePage(c, 'projects'));
+app.get('/projects/:slug', (c) => {
+  const slug = c.req.param('slug');
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? sitePage(c, `projects/${slug}`) : sitePage(c, '404', 404);
+});
+// The built pages are reached through the routes above only.
+app.all('/_site/*', (c) => sitePage(c, '404', 404));
+// The editor is one static page. Cloudflare Access covers /editor.
+app.get('/editor', (c) => c.redirect('/editor/', 301));
+app.get('/editor/', (c) => c.env.ASSETS.fetch(new Request(new URL('/editor/', c.req.url))));
 
 app.all('*', (c) => {
   const url = new URL(c.req.url);

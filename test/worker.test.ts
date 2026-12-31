@@ -17,12 +17,32 @@ describe('worker', () => {
     expect(res.status).toBe(200);
     expect(await res.text()).toBe('page');
   });
-  test('the front page is the 0000 placeholder and needs no login', async () => {
-    const res = await app.request('https://0000th.ai/', {}, { ...env, DEV_MODE: '0' });
-    expect(res.status).toBe(200);
-    const html = await res.text();
-    expect(html).toContain('<title>0000</title>');
-    expect(html).toContain('mailto:');
+  // The built site pages carry a mark. Anything else from the assets is the desk.
+  const SITE = {
+    fetch: async (req: Request) => {
+      const path = new URL(req.url).pathname;
+      if (['/_site/home', '/_site/projects', '/_site/projects/a-parliament-of-neighbors', '/_site/404'].includes(path)) return new Response(`<body data-site="0000">${path}</body>`);
+      return new Response('desk', { status: 200 });
+    },
+  } as unknown as Fetcher;
+  test('the front page and a project come from the built site and need no login', async () => {
+    for (const [path, file] of [['/', '/_site/home'], ['/projects', '/_site/projects'], ['/projects/a-parliament-of-neighbors', '/_site/projects/a-parliament-of-neighbors']]) {
+      const res = await app.request(`https://0000th.ai${path}`, {}, { ...env, DEV_MODE: '0', ASSETS: SITE });
+      expect(res.status).toBe(200);
+      expect(await res.text()).toContain(file);
+    }
+  });
+  test('a page the site does not have answers 404 with the site page, never the desk', async () => {
+    for (const path of ['/about', '/projects/nope', '/projects/Bad_Name', '/_site/home']) {
+      const res = await app.request(`https://0000th.ai${path}`, {}, { ...env, ASSETS: SITE });
+      expect(res.status).toBe(404);
+      expect(await res.text()).toContain('/_site/404');
+    }
+  });
+  test('the editor has one address', async () => {
+    const res = await app.request('https://0000th.ai/editor', {}, env);
+    expect(res.status).toBe(301);
+    expect(res.headers.get('location')).toBe('/editor/');
   });
   test('the apex domain is served', async () => {
     const res = await app.request('https://0000th.ai/api/health', {}, env);

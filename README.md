@@ -31,7 +31,30 @@ The Worker verifies the Access token on every `/api` request, and `workers.dev` 
 
 ## Front page
 
-`/` is the public 0000 page, returned by the Worker from `src/worker/placeholder.ts`. The desk is at `/desk`. In Cloudflare Access, the application covers `0000th.ai/desk`, `0000th.ai/chat` and `0000th.ai/api`, which leaves `/` open.
+The public site is at `/`, `/projects`, `/projects/<address>` and `/about`. The desk is at `/desk`. In Cloudflare Access, the application covers `0000th.ai/desk`, `0000th.ai/chat`, `0000th.ai/api` and `0000th.ai/editor`, which leaves the public site open.
+
+## The site and its editor
+
+The pages are Markdown files in `content/site/`: `home.md`, `about.md` and one file for each project. `npm run build` turns them into pages in `dist/_site/` and the Worker serves them. A project gets its own page when it has a film, a lead picture or a section. About appears in the menu when it has a picture or a section.
+
+Edit the pages at `/editor/`. The editor is built on [Decibel CMS](https://github.com/joelgoodman/decibel-cms), with the same page types and sections approach as the editor on ronbronson.design.
+
+1. Open `/editor/` and select **Connect GitHub**. Enter a fine-grained token that has read and write access to Contents for this repository. The token stays in memory until you reload.
+2. Select **Project** to start a project, or open the front page or About from **Saved pages**.
+3. Add, move or remove sections: text, film, row of pictures, dated list and credits.
+4. Select **Save draft**. The draft is saved on its own branch.
+5. Select **Publish**. The draft merges into `main` and the site deploys.
+
+The front page lists projects in the order set in its "Front page: projects" section.
+
+The files:
+
+- `editor/site.config.js`: page types, sections and fields.
+- `editor/render.js`: the markup for every page, used by the build and by the editor preview.
+- `editor/site.css`: the type system, color roles and grid.
+- `editor/build.mjs`: builds the pages and the editor into `dist/`.
+
+Set `SITE_BRANCH` when building to point the editor at a branch other than `main`.
 
 ## Chat
 
