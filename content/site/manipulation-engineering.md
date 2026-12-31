@@ -11,6 +11,10 @@ description: Manipulation Engineering is a speculative design art exhibition by 
 sections:
   - kind: narrative
     body: true
+  - kind: gallery
+    items:
+      - src: /uploads/manipulation-engineering-classroom.jpg
+        alt: A white humanoid robot with glowing blue eyes stands at the front of a classroom while students at their desks look on.
 ---
 Manipulation Engineering is a set of eight scenarios about everyday services once AI runs them. A dating company studies your habits to deliver your "true match," and a coffee order asks what your biometric data is worth. Robots serve school lunch in a country that has lunch debt, staff the unemployment office, pick who is laid off, manage gig workers and carry out evictions, while a banker with no face or name decides your future. I made the images in Midjourney, printed the full set as a book and shared it at AI Portland's exhibition in 2024.
 

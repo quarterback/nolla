@@ -5,12 +5,16 @@ slug: pdx-digital-corps
 format: project
 place: Portland
 when: March through July 2025
-cover: /uploads/pdx-digital-corps.jpg
-coverAlt: Two volunteers present the Cape Perpetua Collaborative website redesign, projected on a gallery wall, to a seated audience.
+cover: /uploads/pdx-digital-corps-mark.jpg
+coverAlt: The Portland Digital Corps 2025 badge, white and gold lettering inside a gold bottle cap outline on dark green.
 description: PDX Digital Corps put more than 100 designers, developers and PMs onto small volunteer teams shipping fixes for six Oregon organizations in 2025.
 sections:
   - kind: narrative
     body: true
+  - kind: gallery
+    items:
+      - src: /uploads/pdx-digital-corps.jpg
+        alt: Two volunteers present the Cape Perpetua Collaborative website redesign, projected on a gallery wall, to a seated audience.
 ---
 Website repairs, usability and accessibility work, and custom tools, all scoped to ship in weeks. Over 100 people took part.
 

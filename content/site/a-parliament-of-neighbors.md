@@ -11,6 +11,14 @@ description: A live participatory piece on worldbuilding, speculative governance
 sections:
   - kind: narrative
     body: true
+  - kind: gallery
+    items:
+      - src: /uploads/parliament-screen.jpg
+        alt: A projector screen in the gallery shows the title slide, A Parliament of Neighbors, over a photo of a Love Your Neighbor mural.
+      - src: /uploads/parliament-notes.jpg
+        alt: Green and pink sticky notes taped to a black wall, each with a handwritten response about neighbors, mutual aid and neighborhood groups.
+      - src: /uploads/parliament-flyer.jpg
+        alt: The event flyer. A Parliament of Neighbors, interactive and speculative design experience, May 13, 3 to 5 p.m., Chimaera at Lloyd Center Mall.
 ---
 Bringing worldbuilding and speculative futures into community spaces. What if governance and community were a blank canvas? How would we choose to exist, live, and play together?
 
