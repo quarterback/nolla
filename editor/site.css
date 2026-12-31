@@ -49,7 +49,7 @@ video.slot{object-fit:contain;background:#000}
 .desc .v{display:none;white-space:nowrap}
 a.ex:hover .v{color:var(--link);text-decoration:underline}
 .head .t-lede,.head .meta{margin-block-start:.5rem;max-inline-size:var(--measure)}
-.sec{margin-block-start:3rem}.shell .intro{margin-block-start:var(--space);max-inline-size:44ch}.shell .intro+.sec{margin-block-start:1.5rem}.sec>.t-h2{margin-block-end:.75rem}.sec>.t-h3{margin-block-end:.5rem}
+.sec{margin-block-start:3rem}.shell .intro{margin-block-start:var(--space);max-inline-size:44ch}.shell .intro+.sec{margin-block-start:.5rem}.intro+.sec .prose>p:first-child:has(>em:only-child){column-span:all;font-size:var(--type-small-size);line-height:var(--type-small-leading);color:var(--ink-muted);margin-block-end:1.5rem}.intro+.sec .prose>p:first-child:has(>em:only-child)+p{margin-block-start:0}.sec>.t-h2{margin-block-end:.75rem}.sec>.t-h3{margin-block-end:.5rem}
 .prose p{max-inline-size:var(--measure);break-inside:avoid}.prose p+p{margin-block-start:1rem}
 .prose :is(h2,h3){font-family:var(--family-display);font-weight:400;font-size:var(--type-h3-size);line-height:var(--type-h3-leading);margin-block:1.5rem .5rem}
 .prose ul{list-style:disc;padding-inline-start:1.2em}

@@ -14,7 +14,7 @@
 ## 2. Action: what actually happened
 - A Parliament of Neighbors: the short phrase and the opening project notes come from the Thinking Weapons site and the earlier project page in `dev-site`. The two longer paragraphs come from the 2023 blog post in `bonus-time/posts/`.
 - Design for the Public: the short phrase and the opening sentence come from the Thinking Weapons site. The account of the event comes from `2026-site/legacy/src/content/work/design-for-the-public-24.md`. Added a credits section drawn from that account.
-- About: the four paragraphs come from the About section of the Thinking Weapons site. Added a dated list of exhibitions and convenings from the same page.
+- About: the text is the studio statement the owner supplied, under the studio's name, followed by a dated list of exhibitions and convenings from the Thinking Weapons site. The earlier third person biography came off the page.
 - PDX Digital Corps: added as a third project. The short phrase and opening come from the Thinking Weapons site, and the text comes from the July 2025 blog post in `bonus-time/posts/`. Its picture is `bonus-time/assets/digital-corps.jpg`.
 - Manipulation Engineering: added as a project. Its opening paragraph is a new summary of the eight scenarios and the printed book, written at the owner's request from the Notion site where the work first ran under the name Consequence Design. The paragraphs after it are the owner's text from that site. Its lead picture is a photo of the printed book at the exhibition, cropped to the book.
 - Pensulo: added as a project with its one sentence description, its year and a supplied photo of the cards.
