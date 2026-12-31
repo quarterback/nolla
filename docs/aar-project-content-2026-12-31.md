@@ -1,0 +1,43 @@
+# Agent Action Record: Project and About content from existing writing
+
+**Review date:** 2026-12-31
+**Reviewed by:** agent self review
+**Agent / system:** Claude (cloud session), branch `claude/project-content-2026-12-31`
+**Task or period under review:** Fill the two project pages and the About page with writing that already exists in the owner's other repositories
+**Accountable human (name or role):** Ron Bronson, repository owner
+
+## 1. Intent: what was supposed to happen
+**Instruction given (actual wording):** The site launched with titles, places and dates only. The other repositories and earlier sessions already hold the writing for these projects, and the pages need it.
+**Scope:** `content/site/a-parliament-of-neighbors.md`, `content/site/design-for-the-public.md`, `content/site/about.md` and one picture in `public/uploads/`. The design, the editor and the Worker stay as they are.
+**Success defined in advance as:** each page carries the owner's existing text, Design for the Public has its own page with a picture, About appears in the menu, and the checks pass.
+
+## 2. Action: what actually happened
+- A Parliament of Neighbors: the short phrase and the opening project notes come from the Thinking Weapons site and the earlier project page in `dev-site`. The two longer paragraphs come from the 2023 blog post in `bonus-time/posts/`.
+- Design for the Public: the short phrase and the opening sentence come from the Thinking Weapons site. The account of the event comes from `2026-site/legacy/src/content/work/design-for-the-public-24.md`. Added a credits section drawn from that account.
+- About: the four paragraphs come from the About section of the Thinking Weapons site. Added a dated list of exhibitions and convenings from the same page.
+- Added `public/uploads/design-for-the-public.jpg`, resized from `2026-site/assets/photos/dfp24-wide.jpg`, with a description.
+
+**Evidence:** `npm run build` built six pages, up from four. The layout checker found nothing on the front page, About and the Design for the Public page. Pictures of the built pages at 1440 and 390 pixels looked correct. `npm run check` passed with 56 tests. `npm run check:docs` passed.
+
+## 3. Judgment: human in the loop
+- **Owner decisions:** the two projects, their order, the film, and the rule that the owner writes the site's words.
+- **Agent decisions made alone:**
+  - Chose which existing passages go on each page and in what order.
+  - Left out the sentence in the 2023 post that points to the companion site, since that site is offline.
+  - Fixed two typing errors in the source text ("tried to wrestling", "attendees o make") and wrote the co-producer's name as Technologists for the Public Good.
+  - Replaced the closing line that printed a web address with nothing, since the pages never show a raw address.
+  - Left PDX Futures Bureau, PDX Digital Corps and the printed works off the About list. The list holds exhibitions and convenings only.
+  - Left the front page sentence empty.
+
+## 4. Deviation: the gaps
+- The first build of the site shipped these pages without their text although the text existed. This run corrects that.
+- The Design for the Public picture is also used on other sites the owner runs. It is the only picture of the event in the repositories.
+- Manipulation Engineering has a year and a host in the sources and no fuller date or place.
+
+## 5. Consequence: what it cost or risked
+- The live site showed two bare entries for a short time after launch.
+- The text is a selection. The owner may want different passages, and can change them in the editor.
+
+## 6. Change: what to do differently
+- Before building a page for a project, search the owner's other repositories and earlier sessions for its existing text and pictures.
+- Ask for a second picture of Design for the Public so this site has its own.
