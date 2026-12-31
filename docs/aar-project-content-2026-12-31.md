@@ -26,6 +26,7 @@
 - Design for the Public: the photo of the full room leads again, with supplied photos of the program, a panel, the room and a talk below it. Each row holds at most one picture of an object and the rest show people.
 - Aggregate: added as a project with five photos from the owner's album of the 2014 conference and the description from the Thinking Weapons site.
 - Years Ahead: added as a project with three supplied photos. The short phrase and the paragraph are new, written from the event's schedule, since no text about it exists in the repositories.
+- Every page: added a description, a canonical address, Open Graph tags and Twitter card tags in `editor/render.js` and `editor/generate.js`. A project shares its lead picture. Pages without one share `public/card.png`, the mark on white. The page for a missing address is marked as not for search.
 - Front page: set the supplied tagline above the first project.
 - About: set a picture of the studio as the lead picture, and opened the text with the sentence that names the studio, ahead of the biography. `editor/render.js` and `editor/site.css` gained a short phrase on the About page for this.
 
