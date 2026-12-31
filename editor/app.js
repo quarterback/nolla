@@ -1,4 +1,4 @@
-import {types,blocks,section,create,slugify,site,decode,encode,problems,mediaURL,singles,address} from './site.config.js'
+import {types,arrangements,startProject,blocks,section,create,slugify,site,decode,encode,problems,mediaURL,singles,address} from './site.config.js'
 import {render,esc} from './render.js'
 import {fetchImages,connection,entries,openPage,saveDraft,publish,local} from './storage.js'
 
@@ -76,7 +76,7 @@ function specimen(type){
     artifact:title(16,15,128)+line(16,52,99,90,.13)+lines(25,61,76,5)+line(25,74,57,6,1)+lines(25,99,77,6)+[65,103].map(y=>`<circle cx="113" cy="${y}" r="6"/>`+lines(128,y-2,53,4)).join(''),
     article:title(40,16,123)+lines(40,52,119,4)+line(40,88,26,27,1)+lines(72,88,86,5)+lines(40,118,119,5)
   }
-  return `<span class="mini m-${type}"><svg viewBox="0 0 200 150" fill="currentColor" aria-hidden="true">${art[type]||art[({passage:"artifact",document:"artifact",handoff:"case",sorts:"case",situation:"product"})[type]]||art.article}</svg></span>`
+  return `<span class="mini m-${type}"><svg viewBox="0 0 200 150" fill="currentColor" aria-hidden="true">${art[type]||art[({exhibition:"artifact",publication:"article",gathering:"practice",experiment:"case",interactive:"product",passage:"artifact",document:"artifact",handoff:"case",sorts:"case",situation:"product"})[type]]||art.article}</svg></span>`
 }
 async function home(showSaved=false){
   if(doc && (doc.key||doc.time||page.title||page.subhead||timer)){await persist();if(!storageOK&&!confirm('Local save failed. Leave this page anyway?'))return}
@@ -87,7 +87,7 @@ async function home(showSaved=false){
   <div class="actions">${button(showSaved?'home':'saved',showSaved?icon('plus')+'New page':'Saved pages','plain')}
   ${button('import','Import draft','quiet')}<input type="file" hidden id="import" accept=".md"></div></div>
   ${showSaved?'<div id="saved"></div>':`<p class="hint">Start a project. You can add, move or remove any section as you write. The front page and About open from Saved pages.</p>
-  <div class="templates">${Object.entries(types).filter(([key])=>!Object.hasOwn(singles,key)).map(([key,[name,summary]])=>button('new:'+key,specimen(key)+'<span class="choice"><strong>'+name+'</strong>'+icon('next')+'</span><span>'+summary+'</span>','template')).join('')}</div>`}
+  <div class="templates">${Object.entries({...types,...arrangements}).filter(([key])=>!Object.hasOwn(singles,key)).map(([key,[name,summary]])=>button('new:'+key,specimen(key)+'<span class="choice"><strong>'+name+'</strong>'+icon('next')+'</span><span>'+summary+'</span>','template')).join('')}</div>`}
   <footer>Decibel CMS <span>${gh?esc(base+' / '+branch):'Drafts stay in this browser until you save to GitHub.'}</span></footer></main>`
   window.scrollTo(0,0)
   if(showSaved){
@@ -117,6 +117,7 @@ function previewPage(){
   const copy=structuredClone(page)
   if(copy.format!=='home')copy.title ||= 'Untitled'
   copy.cover=shown(copy.cover)
+  copy.frontCover=shown(copy.frontCover)
   for(const block of copy.sections)for(const i of [block,...block.items])if(i.src)i.src=shown(i.src)
   return copy
 }
@@ -165,9 +166,10 @@ function details(){
     <p>${label(page.format)}</p>
     ${field('slug','Page address','text','From your title')}
     <small id="path">${esc(where())}</small>
-    ${project?field('place','Place')+field('when','Date'):''}
+    ${project?field('medium','Medium')+field('place','Place')+field('when','Date'):''}
     ${page.format==='home'?'':field('video','Lead film address','text','A YouTube link or a video file')+field('videoTitle','Film title','text','Uses the page title')+
       field('cover','Lead picture, or your own film poster','image')+field('coverAlt','Lead picture description')}
+    ${project?field('caption','Lead picture caption')+field('frontCover','Front page picture (optional)','image')+field('frontAlt','Front page picture description')+field('related','Related projects','text','Project addresses, separated by commas'):''}
     ${field('description','Search description','long')}
     ${button('export','Download draft','quiet')}
     ${connectionButton()}<small>${esc(base+' · '+branch)}</small></aside>`
@@ -181,7 +183,7 @@ function draw(){
     ${preview?`<main class="wrap"><div class="shell"><div class="grid"><div class="main">${render(previewPage(),find)}</div></div></div></main>`:
     `<main class="editor-layout"><div class="manuscript">
       <textarea id="headline" data-field="title" rows="1" aria-label="Title" placeholder="${page.format==='home'?'One sentence that says what 0000 is':'Title'}">${esc(page.title)}</textarea>
-      <textarea id="subhead" data-field="subhead" rows="1" aria-label="Short phrase" placeholder="Add a short phrase" ${page.format==='project'?'':'hidden'}>${esc(page.subhead)}</textarea>
+      <textarea id="subhead" data-field="subhead" rows="1" aria-label="Short phrase" placeholder="Add a short phrase" ${page.format==='home'?'hidden':''}>${esc(page.subhead)}</textarea>
       <div id="blocks">${page.sections.map(blockUI).join('')}</div>
       <div class="actions">${button('add',icon('plus')+'Add block','plain')}${undo?button('undo','Undo last change','quiet'):''}</div>
     </div>${details()}</main>`}`
@@ -256,7 +258,7 @@ async function act(value){
   const [action,key,n]=value.split(':'),i=Number(key),j=Number(n)
   switch(action){
     case 'home':case 'saved':return home(action==='saved')
-    case 'new':return start({page:create(key)})
+    case 'new':return start({page:startProject(key)})
     case 'discard':
       if(confirm('Delete this local copy? This will not change GitHub.')){await local('delete',saved[i].id);return home(true)}
       return

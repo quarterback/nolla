@@ -40,17 +40,20 @@ The pages are Markdown files in `content/site/`: `home.md`, `about.md` and one f
 Edit the pages at `/editor/`. The editor is built on [Decibel CMS](https://github.com/joelgoodman/decibel-cms), with the same page types and sections approach as the editor on ronbronson.design.
 
 1. Open `/editor/` and select **Connect GitHub**. Enter a fine-grained token that has read and write access to Contents for this repository. The token stays in memory until you reload.
-2. Select **Project** to start a project, or open the front page or About from **Saved pages**.
+2. Select **Project** or a starting arrangement for an exhibition, publication, gathering, experiment or interactive work, or open the front page or About from **Saved pages**.
 3. Add, move or remove sections: text, film, row of pictures, dated list and credits.
 4. Select **Save draft**. The draft is saved on its own branch.
 5. Select **Publish**. The draft merges into `main` and the site deploys.
 
-The front page lists projects in the order set in its "Front page: projects" section.
+The front page shows the selection in its "Front page: projects" section. The Projects index lists all entries by year, newest first. Each project keeps its own address when you change the selection.
+
+The editor saves every starting arrangement as a project. Medium, captions and the front page picture are optional. For related projects, enter the last part of each project address, separated by commas. Each reference must point to a project with a page.
 
 The files:
 
 - `editor/site.config.js`: page types, sections and fields.
 - `editor/render.js`: the markup for every page, used by the build and by the editor preview.
+- `editor/reader.js`: inline reading, film playback and image enlargement on public pages.
 - `editor/site.css`: the type system, color roles and grid.
 - `editor/build.mjs`: builds the pages and the editor into `dist/`.
 
