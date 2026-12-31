@@ -22,7 +22,7 @@ sections:
       - src: /uploads/death-to-ux-flyer.jpg
         alt: The Portland Design Festival graphic for Death to UX, a discussion and mixer at Pacific Northwest College of Art, October 5, 2022, noon to 2 p.m.
 ---
-As screen proliferate our everyday lives, how can designers reimagine their role -- and responsibility -- to community in a modern world?
+As screens proliferate our everyday lives, how can designers reimagine their role, and responsibility, to community in a modern world?
 
 Part-mixer, part-discussion, this event will convene people interested in interaction design to discuss what the discipline of user experience has wrought on modern life, and contemplating what the future might look like.
 

@@ -7,6 +7,11 @@ export const source=s=>mediaURL(s)||(/^blob:/.test(s)?s:'')
 const img=(s,a,more='')=>source(s)?'<img src="'+esc(source(s))+'" alt="'+esc(a)+'" loading="lazy"'+more+'>':''
 const facts=p=>[p.place,p.when].map(s=>String(s||'').trim()).filter(Boolean).join(', ')
 
+// A title carries its year, the way a work is captioned: Title (2023). The
+// year is the last one in the project's date.
+const year=p=>(String(p.when||'').match(/\b(19|20)\d\d\b/g)||[]).pop()
+const dated=p=>esc(p.title)+(year(p)?' <span class="yr">('+year(p)+')</span>':'')
+
 // A film: a YouTube poster that turns into the player when chosen, or a
 // video file with its own controls. `still` leaves it as a picture, for use
 // inside a link to the project.
@@ -39,7 +44,7 @@ function renderBlock(b){
 // has more to show than the title.
 export function entry(p){
   const open=hasContent(p),picture=lead(p,true),line=String(p.subhead||'').trim()||facts(p)
-  const inner=picture+'<div class="desc"><div><h2 class="t-title">'+esc(p.title)+'</h2>'+(line?'&ensp;<span>'+esc(line)+'</span>':'')+'</div>'+(open?'<span class="v">View project</span>':'')+'</div>'
+  const inner=picture+'<div class="desc"><div><h2 class="t-title">'+dated(p)+'</h2>'+(line?'&ensp;<span>'+esc(line)+'</span>':'')+'</div>'+(open?'<span class="v">View project</span>':'')+'</div>'
   return open?'<a class="ex" href="'+esc(address(p))+'">'+inner+'</a>':'<div class="ex">'+inner+'</div>'
 }
 // `find` returns a project by its address, or null.
@@ -54,13 +59,13 @@ export function render(page,find=()=>null){
     return '<h1 class="vh">'+esc(page.title||'About')+'</h1>'+lead(page)+
       (String(page.subhead||'').trim()?'<p class="t-h2 intro">'+esc(page.subhead)+'</p>':'')+sections
   const line=facts(page)
-  return '<header class="head"><h1 class="t-h1">'+esc(page.title)+'</h1>'+
-    (page.subhead?'<p class="t-lede">'+esc(page.subhead)+'</p>':'')+(line?'<p class="meta">'+esc(line)+'</p>':'')+'</header>'+lead(page)+sections
+  return '<header class="head"><h1 class="t-h1">'+dated(page)+'</h1>'+
+    (line?'<p class="meta">'+esc(line)+'</p>':'')+(page.subhead?'<p class="t-lede">'+esc(page.subhead)+'</p>':'')+'</header>'+lead(page)+sections
 }
 // The plain list of every project, at /projects.
 export function renderList(projects){
   return '<h1 class="t-h1">Projects</h1><ul class="plist">'+projects.map(p=>{
-    const line=String(p.subhead||'').trim()||facts(p),name='<span class="t-h2">'+esc(p.title)+'</span>'
+    const line=String(p.subhead||'').trim()||facts(p),name='<span class="t-h2">'+dated(p)+'</span>'
     return '<li>'+(hasContent(p)?'<a href="'+esc(address(p))+'">'+name+'</a>':name)+(line?'<span>'+esc(line)+'</span>':'')+'</li>'
   }).join('')+'</ul>'
 }
