@@ -15,9 +15,11 @@
 - A Parliament of Neighbors: the short phrase and the opening project notes come from the Thinking Weapons site and the earlier project page in `dev-site`. The two longer paragraphs come from the 2023 blog post in `bonus-time/posts/`.
 - Design for the Public: the short phrase and the opening sentence come from the Thinking Weapons site. The account of the event comes from `2026-site/legacy/src/content/work/design-for-the-public-24.md`. Added a credits section drawn from that account.
 - About: the four paragraphs come from the About section of the Thinking Weapons site. Added a dated list of exhibitions and convenings from the same page.
+- PDX Digital Corps: added as a third project. The short phrase and opening come from the Thinking Weapons site, and the text comes from the July 2025 blog post in `bonus-time/posts/`. Its picture is `bonus-time/assets/digital-corps.jpg`.
+- Pensulo: added as a fourth project with its one sentence description and year. No picture of the deck exists in the repositories, so it is listed without a page of its own.
 - Added `public/uploads/design-for-the-public.jpg`, resized from `2026-site/assets/photos/dfp24-wide.jpg`, with a description.
 
-**Evidence:** `npm run build` built six pages, up from four. The layout checker found nothing on the front page, About and the Design for the Public page. Pictures of the built pages at 1440 and 390 pixels looked correct. `npm run check` passed with 56 tests. `npm run check:docs` passed.
+**Evidence:** `npm run build` built seven pages, up from four. The layout checker found nothing on the front page, About and the Design for the Public page. Pictures of the built pages at 1440 and 390 pixels looked correct. `npm run check` passed with 56 tests. `npm run check:docs` passed.
 
 ## 3. Judgment: human in the loop
 - **Owner decisions:** the two projects, their order, the film, and the rule that the owner writes the site's words.
@@ -26,11 +28,14 @@
   - Left out the sentence in the 2023 post that points to the companion site, since that site is offline.
   - Fixed two typing errors in the source text ("tried to wrestling", "attendees o make") and wrote the co-producer's name as Technologists for the Public Good.
   - Replaced the closing line that printed a web address with nothing, since the pages never show a raw address.
-  - Left PDX Futures Bureau, PDX Digital Corps and the printed works off the About list. The list holds exhibitions and convenings only.
+  - Left PDX Futures Bureau and the zine off the About list.
+  - Used the middle of the July 2025 post for PDX Digital Corps and left out its opening and closing, which describe that week.
   - Left the front page sentence empty.
 
 ## 4. Deviation: the gaps
 - The first build of the site shipped these pages without their text although the text existed. This run corrects that.
+- Pensulo has no picture and no longer text in the sources.
+- The PDX Digital Corps picture is also used on the owner's personal site.
 - The Design for the Public picture is also used on other sites the owner runs. It is the only picture of the event in the repositories.
 - Manipulation Engineering has a year and a host in the sources and no fuller date or place.
 

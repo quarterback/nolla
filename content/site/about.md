@@ -9,6 +9,8 @@ sections:
   - kind: list
     heading: Exhibitions and convenings
     items:
+      - date: "2025"
+        text: PDX Digital Corps, Portland
       - date: Oct. 2024
         text: Design for the Public, Revolution Hall and the Wacom Experience Center, Portland
       - date: "2024"
@@ -17,6 +19,8 @@ sections:
         text: A Parliament of Neighbors, Chimaera, Lloyd Center Mall, Portland
       - date: Oct. 2022
         text: Death to UX, PNCA, Portland Design Festival
+      - date: "2016"
+        text: Pensulo, printed card deck
       - date: Sept. 2014
         text: Aggregate, Atlantic No. 5, Louisville, Kentucky
 ---
