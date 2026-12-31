@@ -15,6 +15,7 @@
 - Titles read "Title (year)" on the front page, project pages and the Projects list. The year comes from each project's date field.
 - On project pages the venue and date line sits directly under the title, above the description.
 - Fixed one typing error and replaced two double hyphens with commas in the Death to UX text.
+- Linked the founder's name on About to ronbronson.design.
 
 **Evidence:** `npm run build` and pictures of the built pages at 1440 and 390 pixels.
 

@@ -37,7 +37,7 @@ sections:
 ---
 *Also known as Nolla.*
 
-Founded by critical urbanist, designer and educator Ron Bronson, the studio brings together more than a decade of independent work in participatory design, technology and public life.
+Founded by critical urbanist, designer and educator [Ron Bronson](https://www.ronbronson.design), the studio brings together more than a decade of independent work in participatory design, technology and public life.
 
 Nolla is concerned with the economics of everyday life, the politics of inconvenience and the considerable latitude we give technology to reorganize society.
 
