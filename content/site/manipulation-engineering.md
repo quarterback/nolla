@@ -26,6 +26,6 @@ Manipulation Engineering is a set of eight scenarios about everyday services onc
 
 I've spent the past few years writing about the responsibility of future tech, this speculative design project builds upon that work melding haunting visions with imagination.
 
-AI, generative art & sites like Chat GPT are rapidly showing up in everyday experiences faster than policymakers and everyday people can keep up. Much of my dialogue about consequence design has been amplifying the need to acknowledge the harm & risks to everyday people that can be wrought — even unwittingly — from deploying unproven tech onto the real world without an iota of consideration for who will be impacted.
+AI, generative art & sites like Chat GPT are rapidly showing up in everyday experiences faster than policymakers and everyday people can keep up. Much of my dialogue about consequence design has been amplifying the need to acknowledge the harm & risks to everyday people that can be wrought, even unwittingly, from deploying unproven tech onto the real world without an iota of consideration for who will be impacted.
 
 This project leverages speculative design & design fiction to imagine real and fantastical scenarios that AI can bring to experiences that used to be everyday interactions.

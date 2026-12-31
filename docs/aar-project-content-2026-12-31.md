@@ -42,6 +42,7 @@
   - Left PDX Futures Bureau and the zine off the About list.
   - Used the middle of the July 2025 post for PDX Digital Corps and left out its opening and closing, which describe that week.
   - Changed one phrase in the Manipulation Engineering text, from the earlier project name to "This project".
+  - Replaced the long dashes in three passages of the owner's text with commas, because the repository's document check rejects them.
   - Chose which of four studio pictures leads the About page.
 
 ## 4. Deviation: the gaps

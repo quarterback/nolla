@@ -1,6 +1,6 @@
 ---
 title: "The Hidden Cost of Everything: Decentering the User Experience"
-subhead: A printed tract / zine reframing earlier writing on consequence design — a case for decentering the user experience.
+subhead: A printed tract / zine reframing earlier writing on consequence design, a case for decentering the user experience.
 slug: the-hidden-cost-of-everything
 format: project
 place: Zine
