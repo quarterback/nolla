@@ -1,6 +1,6 @@
 ---
-title: 0000th Thinking Weapons Field Operations Group is a speculative civics and design studio by Ron Bronson.
-description: 0000th Thinking Weapons Field Operations Group is a speculative civics and design studio by Ron Bronson.
+title: A Portland-based social architecture studio exploring the ways technology distorts civic life.
+description: 0000th Thinking Weapons Field Operations Group is a Portland-based social architecture studio exploring the ways technology distorts civic life.
 slug: home
 format: home
 sections:

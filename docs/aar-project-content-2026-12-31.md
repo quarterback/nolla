@@ -26,7 +26,7 @@
 - Design for the Public: the photo of the full room leads again, with supplied photos of the program, a panel, the room and a talk below it. Each row holds at most one picture of an object and the rest show people.
 - Aggregate: added as a project with five photos from the owner's album of the 2014 conference and the description from the Thinking Weapons site.
 - Years Ahead: added as a project with three supplied photos. The short phrase and the paragraph are new, written from the event's schedule, since no text about it exists in the repositories.
-- Front page: set the opening sentence, which names the studio, above the first project.
+- Front page: set the supplied tagline above the first project.
 - About: set a picture of the studio as the lead picture, and opened the text with the sentence that names the studio, ahead of the biography. `editor/render.js` and `editor/site.css` gained a short phrase on the About page for this.
 
 **Evidence:** `npm run build` built ten pages, up from four. The layout checker found nothing on the front page, About and the Design for the Public page. Pictures of the built pages at 1440 and 390 pixels looked correct. `npm run check` passed with 56 tests. `npm run check:docs` passed.

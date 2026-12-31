@@ -5,7 +5,7 @@ slug: about
 format: about
 cover: /uploads/studio.jpg
 coverAlt: A storefront studio seen from across a wet street. Through the large window, people work around a long table with a landscape model, and 0000 is lettered above the door.
-description: 0000th Thinking Weapons Field Operations Group is an independent design and research studio based in Portland, Oregon, founded by Ron Bronson.
+description: 0000th Thinking Weapons Field Operations Group, also known as Nolla, is a Portland studio founded by Ron Bronson, working in participatory design, technology and public life.
 sections:
   - kind: narrative
     body: true
@@ -37,12 +37,10 @@ sections:
 ---
 *Also known as Nolla.*
 
-We are an independent design and research studio based in Portland, Oregon.
+Founded by critical urbanist, designer and educator Ron Bronson, the studio brings together more than a decade of independent work in participatory design, technology and public life.
 
-Our work concerns how people organize themselves, what we owe one another and how technology changes the terms of those relationships.
+Nolla is concerned with the economics of everyday life, the politics of inconvenience and the considerable latitude we give technology to reorganize society.
 
 We produce exhibitions, publications, software, experiments and public gatherings. Much of our work invites people to participate in imagining and building alternatives to the systems they live with.
-
-Founded by designer and educator Ron Bronson, the studio brings together more than a decade of independent work in participatory design, technology and public life.
 
 *Nolla is Finnish for zero.*
