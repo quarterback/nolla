@@ -66,7 +66,7 @@ export function entry(p,find){
     '<a class="feature" href="'+href+'">'+(p.video?'':media)+caption+'</a>'+
     '<template><div class="reading"><div class="reader-tools"><a href="'+href+'">Project page</a>'+
     '<button type="button" data-close>Close project</button></div>'+content+
-    '<div class="reader-tools"><a href="/projects">All projects</a><button type="button" data-close>Close project</button></div></div></template></article>'
+    '<div class="reader-tools"><a href="/projects">All works</a><button type="button" data-close>Close project</button></div></div></template></article>'
 }
 
 export function render(page,find=()=>null){
@@ -82,7 +82,7 @@ export function render(page,find=()=>null){
   }).join('')
   if(page.format==='home')
     return (String(page.title||'').trim()?'<h1 class="t-display">'+esc(page.title)+'</h1>':'<h1 class="vh">0000</h1>')+
-      sections+'<p class="sec"><a href="/projects">All projects</a></p>'
+      sections+'<p class="sec"><a href="/projects">All works</a></p>'
   return '<h1 class="vh">'+esc(page.title||'About')+'</h1>'+lead(page)+
     (String(page.subhead||'').trim()?'<p class="t-h2 intro">'+esc(page.subhead)+'</p>':'')+sections
 }
@@ -91,16 +91,79 @@ export function projectNav(page,series){
   const i=series.indexOf(page)
   const link=(p,label)=>p?'<a href="'+esc(address(p))+'">'+label+'<span>'+esc(p.title)+'</span></a>':''
   return '<nav class="neighbors" aria-label="Browse projects">'+link(series[i-1],'Previous')+
-    '<a href="/projects">All projects</a>'+link(series[i+1],'Next')+'</nav>'
+    '<a href="/projects">All works</a>'+link(series[i+1],'Next')+'</nav>'
 }
 
-// The plain list of every project, at /projects.
-export function renderList(projects){
-  return '<h1 class="t-h1">Projects</h1><ul class="plist">'+projects.map(p=>{
-    const line=p.medium?[p.medium,p.place!==p.medium?p.place:''].filter(Boolean).join(' · '):p.subhead||facts(p)
-    const name='<span class="t-h2">'+dated(p)+'</span>'
-    return '<li>'+(hasContent(p)?'<a href="'+esc(address(p))+'">'+name+'</a>':name)+(line?'<span>'+esc(line)+'</span>':'')+'</li>'
-  }).join('')+'</ul>'
+// Each work keeps its own gallery. A preferred order only affects this index.
+// Missing names drop out and new uploads follow in their original order.
+export function workImages(p){
+  const images=new Map()
+  const add=(url,alt)=>{
+    const src=source(url)
+    if(src&&!images.has(src))images.set(src,{src,alt})
+  }
+  add(p.cover,p.coverAlt)
+  for(const block of p.sections)if(block.kind==='gallery'){
+    for(const item of block.items||[])add(item.src,item.alt)
+  }
+  if(!images.size)add(p.frontCover,p.frontAlt)
+  const order=list(p.worksOrder)
+  const rank=({src})=>{
+    const i=order.indexOf(src.split('/').pop())
+    return i<0?order.length:i
+  }
+  return [...images.values()].sort((a,b)=>rank(a)-rank(b))
+}
+
+function workPanel(p){
+  const title=esc(p.worksTitle||p.title)
+  const line=p.worksLine||p.subhead
+  const credit=[p.worksCredit||p.place||p.medium,year(p)].filter(Boolean).join(', ')
+  const pictures=workImages(p)
+  const thumbs=pictures.length>1?pictures.map(({src,alt},i)=>
+    '<button aria-label="Image '+(i+1)+'. '+esc(alt)+'" aria-pressed="'+(i===0)+'">'+img(src,alt)+'</button>'
+  ).join(''):''
+  const first=pictures[0]
+  return '<template><article>'+
+    '<header><h2><a href="'+esc(address(p))+'">'+title+'</a></h2>'+
+    (line?'<p>'+esc(line)+'</p>':'')+
+    (credit?'<p class="credit">'+esc(credit)+'</p>':'')+
+    (thumbs?'<button class="count" aria-label="Next image">1 / '+pictures.length+'</button>':'')+
+    '</header>'+
+    (first?'<div class="gallery"><a class="plate" href="'+esc(first.src)+'" aria-label="Enlarge image">'+
+      '<img src="'+esc(first.src)+'" alt="'+esc(first.alt)+'"></a>'+
+      (thumbs?'<div class="strip" role="group" aria-label="Select image">'+thumbs+'</div>':'')+'</div>':
+      '<a class="read" href="'+esc(address(p))+'">'+(p.video?'View film':'Read work')+'</a>')+
+    '</article></template>'
+}
+
+// With scripts off the year index still links directly to every project.
+export function renderList(projects,initial='',about=true){
+  const groups=new Map()
+  for(const p of projects){
+    const date=year(p)||'Undated'
+    if(!groups.has(date))groups.set(date,[])
+    const title=esc(p.worksTitle||p.title)
+    const entry=hasContent(p)?'<a data-work="'+esc(p.slug)+'" href="'+esc(address(p))+'">'+title+'</a>'+workPanel(p):title
+    groups.get(date).push('<li>'+entry+'</li>')
+  }
+  const years=[...groups].map(([date,items])=>
+    '<section><h2>'+date+'</h2><ul>'+items.join('')+'</ul></section>').join('')
+  return `<main class="works" data-start="${esc(initial)}">
+    <a class="brand" href="/" aria-label="0000, home">${MARK}</a>
+    <h1>Works</h1>
+    <button class="toggle" aria-controls="index" aria-expanded="false">Works</button>
+    <nav class="links" aria-label="Main">${about?'<a href="/about">About</a>':''}<a href="mailto:bronsonr@umich.edu">Contact</a></nav>
+    <nav id="index" aria-label="Works by year">${years}</nav>
+    <div id="display" aria-live="polite"></div>
+    <nav class="browse" aria-label="Browse works">
+      <span id="position"></span><button data-prev>Previous</button><button data-next>Next work</button>
+    </nav>
+    <dialog aria-label="Enlarged image">
+      <img alt="">
+      <div><span></span><button data-prev>Previous</button><button data-next>Next</button><button autofocus data-close>Close</button></div>
+    </dialog>
+  </main>`
 }
 export const MARK='<svg aria-hidden="true" viewBox="125 125 775 775">__MARK__</svg>'
 // The whole document. `nav.about` says whether the About page exists.
@@ -122,6 +185,7 @@ function social({title,description,path,image,imageAlt,index}){
 }
 export function shell({title,description,path,current,body,about,script,image,imageAlt,index}){
   const link=(href,text,key)=>'<li'+(key==='contact'?' class="apart"':'')+'><a href="'+href+'"'+(current===key?' aria-current="page"':'')+'>'+text+'</a></li>'
+  const archive=path==='/projects'
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -129,18 +193,18 @@ export function shell({title,description,path,current,body,about,script,image,im
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 ${social({title,description,path,image,imageAlt,index})}<link rel="icon" href="/0000.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/raizent-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
+${archive?'<link rel="stylesheet" href="/works.css">':`<link rel="preload" href="/fonts/raizent-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">`}
 </head>
 <body data-site="0000">
-<div class="shell">
+${archive?body:`<div class="shell">
 <div class="grid">
-<nav class="nav" aria-label="Main"><a class="brand" href="/" aria-label="0000, home"${current==='home'?' aria-current="page"':''}>${MARK}</a><ul>${about?link('/about','About','about'):''}${link('/projects','Projects','projects')}${link('mailto:bronsonr@umich.edu','Contact','contact')}</ul></nav>
+<nav class="nav" aria-label="Main"><a class="brand" href="/" aria-label="0000, home"${current==='home'?' aria-current="page"':''}>${MARK}</a><ul>${about?link('/about','About','about'):''}${link('/projects','Works','projects')}${link('mailto:bronsonr@umich.edu','Contact','contact')}</ul></nav>
 <main class="main">
 ${body}
 </main>
 </div>
-</div>
+</div>`}
 ${script?'<script>'+script+'</script>':''}
 </body>
 </html>

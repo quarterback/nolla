@@ -45,7 +45,11 @@ Edit the pages at `/editor/`. The editor is built on [Decibel CMS](https://githu
 4. Select **Save draft**. The draft is saved on its own branch.
 5. Select **Publish**. The draft merges into `main` and the site deploys.
 
-The front page shows the selection in its "Front page: projects" section. The Projects index lists all entries by year, newest first. Each project keeps its own address when you change the selection.
+The front page shows the selection in its "Front page: projects" section. The Works index at `/projects` lists all entries by year, newest first. Each project keeps its own address when you change the selection.
+
+Open **Works index** in a project’s page details to change its index title, description, credit or picture order. The index uses the page title, short phrase and place by default. Enter picture file names separated by commas to put those images first. The remaining pictures follow in page order. On the front page, set **Opening work in the index** to a project address such as `death-to-ux`.
+
+Select a work to see its photographs. Select the blue title above the photograph to read the full project page. On phones, tap **Works** to return to the year index.
 
 The editor saves every starting arrangement as a project. Medium, captions and the front page picture are optional. For related projects, enter the last part of each project address, separated by commas. Each reference must point to a project with a page.
 
@@ -54,6 +58,7 @@ The files:
 - `editor/site.config.js`: page types, sections and fields.
 - `editor/render.js`: the markup for every page, used by the build and by the editor preview.
 - `editor/reader.js`: inline reading, film playback and image enlargement on public pages.
+- `editor/works.js` and `editor/works.css`: the Works index and its image viewer.
 - `editor/site.css`: the type system, color roles and grid.
 - `editor/build.mjs`: builds the pages and the editor into `dist/`.
 

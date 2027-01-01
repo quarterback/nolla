@@ -3,6 +3,9 @@ title: Aggregate
 subhead: "Two days in Louisville on social media, interaction design and the future of the web."
 slug: aggregate
 format: project
+worksLine: "A gathering of people who knew each other online before they met in person"
+worksCredit: "Atlantic No. 5, Louisville"
+worksOrder: "aggregate-tables.jpg, aggregate-speaker.jpg, aggregate.jpg, aggregate-poster.jpg, aggregate-room.jpg"
 medium: Conference
 related: design-for-the-public
 place: Atlantic No. 5, Louisville, Kentucky

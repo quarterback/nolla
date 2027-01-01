@@ -3,6 +3,11 @@ title: "The Hidden Cost of Everything: Decentering the User Experience"
 subhead: "A zine about who pays for someone else’s convenience."
 slug: the-hidden-cost-of-everything
 format: project
+worksTitle: "The Hidden Cost of Everything"
+worksLine: "Decentering the User Experience"
+worksCredit: "Zine"
+frontCover: "/uploads/the-hidden-cost-of-everything.png"
+frontAlt: "Black cover of The Hidden Cost of Everything with yellow lettering."
 medium: Zine
 related: a-parliament-of-neighbors, death-to-ux, manipulation-engineering
 place: Zine

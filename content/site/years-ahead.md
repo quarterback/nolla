@@ -3,6 +3,9 @@ title: Years Ahead
 subhead: "A workshop and two panels on working in digital government."
 slug: years-ahead
 format: project
+worksLine: "A workshop and two panels on who decides what government builds"
+worksCredit: "University of Michigan, Ann Arbor"
+worksOrder: "years-ahead-panel.jpg, years-ahead-conversation.jpg, years-ahead.jpg"
 medium: Workshop and panels
 related: design-for-the-public, pdx-digital-corps
 place: Ford School of Public Policy, University of Michigan, Ann Arbor

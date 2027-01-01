@@ -3,6 +3,9 @@ title: Manipulation Engineering
 subhead: "Eight scenarios about handing everyday decisions to machines."
 slug: manipulation-engineering
 format: project
+worksLine: "An artist’s book in eight scenes about handing everyday decisions to machines"
+worksCredit: "AI Portland"
+worksOrder: "manipulation-engineering-lunch.jpg, manipulation-engineering.jpg, manipulation-engineering-banker.jpg, manipulation-engineering-dating.jpg, manipulation-engineering-eviction.jpg"
 medium: Artist’s book and exhibition
 related: death-to-ux, the-hidden-cost-of-everything
 place: AI Portland exhibition
