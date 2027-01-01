@@ -166,8 +166,8 @@ function details(){
     ${field('slug','Page address','text','From your title')}
     <small id="path">${esc(where())}</small>
     ${project?field('place','Place')+field('when','Date'):''}
-    ${page.format==='home'?'':field('video','Lead film address','text','A YouTube link or a video file')+field('videoTitle','Film title','text','Uses the page title')+
-      field('cover','Lead picture, or your own film poster','image')+field('coverAlt','Lead picture description')}
+    ${page.format==='home'?'':field('video','Lead film address','text','A YouTube link or a video file')+field('videoTitle','Film title','text','Uses the page title')}
+    ${field('cover','Lead picture, or your own film poster','image')+field('coverAlt','Lead picture description')}
     ${field('description','Search description','long')}
     ${button('export','Download draft','quiet')}
     ${connectionButton()}<small>${esc(base+' · '+branch)}</small></aside>`

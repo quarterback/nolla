@@ -18,9 +18,15 @@ const home=all.find(p=>p.format==='home'),aboutPage=all.find(p=>p.format==='abou
 if(!home)throw Error('content/site/home.md is missing')
 const find=slug=>projects.find(p=>p.slug===slug)||null
 for(const b of home.sections)if(b.kind==='projects')for(const slug of list(b.pages))if(!find(slug))throw Error('The front page names a missing project: '+slug)
-// The front page sets the order. Projects it leaves out follow by title.
-const listed=home.sections.filter(b=>b.kind==='projects').flatMap(b=>list(b.pages)).map(find)
-const ordered=[...new Set([...listed,...projects])]
+// Newest first, by the last year in each project's date, then the first month
+// named. Ties keep title order.
+const MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec']
+const stamp=p=>{
+  const w=String(p.when||'').toLowerCase(),y=(w.match(/\b(19|20)\d\d\b/g)||[]).pop()||0
+  const m=(w.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/)||[])[1]
+  return y*100+(m?MONTHS.indexOf(m)+1:0)
+}
+const ordered=[...projects].sort((a,b)=>stamp(b)-stamp(a)||a.title.localeCompare(b.title))
 const about=!!(aboutPage&&(aboutPage.cover||aboutPage.sections.some(filled)))
 const write=(file,doc)=>{
   mkdirSync(out+'/'+file.split('/').slice(0,-1).join('/'),{recursive:true})
@@ -31,7 +37,7 @@ const write=(file,doc)=>{
 const fallback=home.description||home.title||SITE_NAME
 const first=p=>p.sections.flatMap(b=>b.kind==='gallery'?(b.items||[]):[]).find(i=>i.src)
 const picture=p=>p.cover?{image:p.cover,imageAlt:p.coverAlt}:first(p)?{image:first(p).src,imageAlt:first(p).alt}:youtubeId(p.video)?{image:'https://i.ytimg.com/vi/'+youtubeId(p.video)+'/hqdefault.jpg',imageAlt:p.videoTitle||p.title}:{}
-write('home.html',{title:SITE_NAME,description:fallback,path:'/',current:'home',body:render(home,find)})
+write('home.html',{title:SITE_NAME,description:fallback,path:'/',current:'home',body:render(home,find),...picture(home)})
 write('projects.html',{title:'Projects, '+SITE_NAME,description:'Exhibitions, gatherings, publications and software from '+SITE_NAME+'.',path:'/projects',current:'projects',body:renderList(ordered)})
 if(about)write('about.html',{title:(aboutPage.title||'About')+', '+SITE_NAME,description:aboutPage.description||fallback,path:'/about',current:'about',body:render(aboutPage,find),...picture(aboutPage)})
 for(const p of projects.filter(hasContent))

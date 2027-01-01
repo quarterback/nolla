@@ -3,7 +3,7 @@ title: A Portland-based social architecture studio exploring the ways technology
 description: 0000th Thinking Weapons Field Operations Group is a Portland-based social architecture studio exploring the ways technology distorts civic life.
 slug: home
 format: home
-sections:
-  - kind: projects
-    pages: a-parliament-of-neighbors, design-for-the-public, years-ahead, pdx-digital-corps, manipulation-engineering, death-to-ux, the-hidden-cost-of-everything, pensulo, aggregate
+cover: /uploads/studio.jpg
+coverAlt: A storefront studio seen from across a wet street. Through the large window, people work around a long table with a landscape model, and 0000 is lettered above the door.
+sections: []
 ---

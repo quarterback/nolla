@@ -3,8 +3,6 @@ title: About
 subhead: 0000th Thinking Weapons Field Operations Group
 slug: about
 format: about
-cover: /uploads/studio.jpg
-coverAlt: A storefront studio seen from across a wet street. Through the large window, people work around a long table with a landscape model, and 0000 is lettered above the door.
 description: 0000th Thinking Weapons Field Operations Group, also known as Nolla, is a Portland studio founded by Ron Bronson, working in participatory design, technology and public life.
 sections:
   - kind: narrative

@@ -16,6 +16,7 @@
 - On project pages the venue and date line sits directly under the title, above the description.
 - Fixed one typing error and replaced two double hyphens with commas in the Death to UX text.
 - Linked the founder's name on About to ronbronson.design.
+- Moved the studio photo from About to the front page, took the projects off the front page, and set the Projects page in date order, newest first.
 
 **Evidence:** `npm run build` and pictures of the built pages at 1440 and 390 pixels.
 

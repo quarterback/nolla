@@ -10,7 +10,7 @@ export const singles = {home:'Front page', about:'About'}
 export const types = {
   project: ['Project', 'A title, a film or picture, text, pictures and credits.', ['narrative']],
   about: ['About', 'A picture, text and dated lists.', ['narrative','list']],
-  home: ['Front page', 'One sentence, then the projects in the order you set.', ['projects']]
+  home: ['Front page', 'A lead picture and one sentence.', []]
 }
 
 // [Display name, fields, optional repeatable group]. Every section is movable
