@@ -55,7 +55,7 @@ addEventListener('pagehide',()=>{if(doc)persist()})
 addEventListener('beforeunload',e=>{if(doc&&(!storageOK||busy||$('#state')?.textContent==='Saving…')){e.preventDefault();e.returnValue=''}})
 function brand(){return '<strong class="ed-brand"><svg aria-hidden="true" viewBox="125 125 775 775">'+mark+'</svg>0000<span>Editor</span></strong>'}
 // Where the page being edited will be served.
-const where=()=>page.format==='project'?'/projects/'+(slugify(page.slug||page.title)||'…'):address(page)
+const where=()=>page.format==='project'?'/activities/'+(slugify(page.slug||page.title)||'…'):address(page)
 // A project by its address, for the front page preview: a local copy when one exists.
 const find=slug=>saved.find(d=>d.page.slug===slug&&d.page.format==='project')?.page||{...create('project'),title:slug.replaceAll('-',' '),slug}
 const label=t=>types[t][0]

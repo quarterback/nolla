@@ -38,7 +38,7 @@ const fallback=home.description||home.title||SITE_NAME
 const first=p=>p.sections.flatMap(b=>b.kind==='gallery'?(b.items||[]):[]).find(i=>i.src)
 const picture=p=>p.cover?{image:p.cover,imageAlt:p.coverAlt}:first(p)?{image:first(p).src,imageAlt:first(p).alt}:youtubeId(p.video)?{image:'https://i.ytimg.com/vi/'+youtubeId(p.video)+'/hqdefault.jpg',imageAlt:p.videoTitle||p.title}:{}
 write('home.html',{title:SITE_NAME,description:fallback,path:'/',current:'home',body:render(home,find),...picture(home)})
-write('projects.html',{title:'Projects, '+SITE_NAME,description:'Exhibitions, gatherings, publications and software from '+SITE_NAME+'.',path:'/projects',current:'projects',body:renderList(ordered)})
+write('projects.html',{title:'Activities, '+SITE_NAME,description:'Exhibitions, gatherings, publications and software from '+SITE_NAME+'.',path:'/activities',current:'projects',body:renderList(ordered)})
 if(about)write('about.html',{title:(aboutPage.title||'About')+', '+SITE_NAME,description:aboutPage.description||fallback,path:'/about',current:'about',body:render(aboutPage,find),...picture(aboutPage)})
 for(const p of projects.filter(hasContent))
   write('projects/'+p.slug+'.html',{title:p.title+', 0000',description:p.description||p.subhead||fallback,path:address(p),current:'projects',body:render(p,find),...picture(p)})

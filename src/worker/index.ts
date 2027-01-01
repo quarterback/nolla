@@ -199,11 +199,14 @@ async function sitePage(c: Context<AppBindings>, name: string, status: 200 | 404
 }
 app.get('/', (c) => sitePage(c, 'home'));
 app.get('/about', (c) => sitePage(c, 'about'));
-app.get('/projects', (c) => sitePage(c, 'projects'));
-app.get('/projects/:slug', (c) => {
+app.get('/activities', (c) => sitePage(c, 'projects'));
+app.get('/activities/:slug', (c) => {
   const slug = c.req.param('slug');
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ? sitePage(c, `projects/${slug}`) : sitePage(c, '404', 404);
 });
+// The addresses the section had when it was called Projects.
+app.get('/projects', (c) => c.redirect('/activities', 301));
+app.get('/projects/:slug', (c) => c.redirect(`/activities/${encodeURIComponent(c.req.param('slug'))}`, 301));
 // The built pages are reached through the routes above only.
 app.all('/_site/*', (c) => sitePage(c, '404', 404));
 // The editor is one static page. Cloudflare Access covers /editor.

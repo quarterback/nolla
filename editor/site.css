@@ -58,8 +58,9 @@ a.ex:hover .v{color:var(--link);text-decoration:underline}
 .facts.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem var(--gutter)}
 .facts.four span{display:block}.facts.four span:first-child{color:var(--ink-muted)}
 .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gutter)}.pics .slot{aspect-ratio:1}.pics.n1{grid-template-columns:1fr}.pics.n1 .slot{aspect-ratio:16/9}
-.plist{margin-block-start:var(--space)}.plist li{padding-block:.6rem}.plist li>span:last-child:not(.t-h2){display:block;color:var(--ink-muted)}
-.plist a .t-h2{color:var(--accent-text)}.plist a:hover .t-h2{text-decoration:underline;text-underline-offset:.12em}
+.shell .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem var(--gutter);margin-block-start:var(--space)}
+.acts .slot{aspect-ratio:4/3}.acts .t-title{display:block;margin-block-start:.5rem}.acts a:hover .t-title{text-decoration:underline;text-underline-offset:.15em}
+@container layout (min-width:768px){.shell .acts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container layout (min-width:768px){.grid{--columns:8;--edge:20px}.prose{columns:2;column-gap:var(--gutter)}.facts.two{column-count:2;column-gap:var(--gutter)}.pics.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.pics.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.desc .v{display:block}}
 @container layout (min-width:1024px){.grid{--columns:12;--edge:24px;padding-block:2.5rem}.nav{grid-column:span 2;display:block;top:2.5rem;align-self:start;padding:0}.main{grid-column:span 10}.brand{inline-size:100%;max-inline-size:11rem;margin-block:0 1.5rem}.nav ul{display:block}.nav li a{min-block-size:1.75rem}.nav .apart{margin-block-start:1rem}.ex{margin-block-start:4rem}.facts.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container layout (min-width:1280px){.grid{--gutter:24px;--edge:32px}}

@@ -10,7 +10,7 @@ process.chdir(fileURLToPath(new URL('..',import.meta.url)))
 let branch=process.env.SITE_BRANCH||'main'
 if(!/^[\w./-]+$/.test(branch)||branch.startsWith('draft/'))throw Error('Build for a site branch, never a draft.')
 // Addresses a project can't take, because the site already uses them.
-const reserved=Object.fromEntries(['projects','desk','chat','api','editor','fonts','uploads','assets','site'].map(k=>[k,true]))
+const reserved=Object.fromEntries(['activities','projects','desk','chat','api','editor','fonts','uploads','assets','site'].map(k=>[k,true]))
 const define={__SITE_BRANCH__:JSON.stringify(branch),__RESERVED__:JSON.stringify(reserved)}
 mkdirSync('dist/editor',{recursive:true})
 rmSync('dist/_site',{recursive:true,force:true})

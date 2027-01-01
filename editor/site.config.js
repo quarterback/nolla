@@ -35,6 +35,7 @@ export const pages=defineCollection({
     fields.text('format',{label:'Page type',required:true}),
     fields.text('place',{label:'Place'}),
     fields.text('when',{label:'Date'}),
+    fields.text('link',{label:'Link instead of a page (an address, or none)'}),
     fields.text('video',{label:'Film address'}),
     fields.text('videoTitle',{label:'Film title'}),
     fields.image('cover',{label:'Lead picture',publicPath:'/uploads'}),
@@ -106,7 +107,7 @@ export function youtubeId(value){
   return m?m[1]:''
 }
 // The address a page is served at.
-export const address=page=>page.format==='home'?'/':page.format==='about'?'/about':'/projects/'+page.slug
+export const address=page=>page.format==='home'?'/':page.format==='about'?'/about':'/activities/'+page.slug
 export function problems(page,full=false){
   const errors=[]
   if(!page.title.trim()&&page.format!=='home')errors.push('Enter a title.')
@@ -134,5 +135,6 @@ export function problems(page,full=false){
 export function filled(b){
   return Object.entries(b).some(([k,v])=>k==='items'?v.some(filled):!['kind','alt'].includes(k)&&String(v||'').trim())
 }
-// A page has something to show beyond its title.
-export const hasContent=page=>!!(page.video||page.cover||page.sections.some(filled))
+// A page has something to show beyond its title. An entry with a link has no
+// page of its own.
+export const hasContent=page=>!page.link&&!!(page.video||page.cover||page.sections.some(filled))

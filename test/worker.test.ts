@@ -26,17 +26,24 @@ describe('worker', () => {
     },
   } as unknown as Fetcher;
   test('the front page and a project come from the built site and need no login', async () => {
-    for (const [path, file] of [['/', '/_site/home'], ['/projects', '/_site/projects'], ['/projects/a-parliament-of-neighbors', '/_site/projects/a-parliament-of-neighbors']]) {
+    for (const [path, file] of [['/', '/_site/home'], ['/activities', '/_site/projects'], ['/activities/a-parliament-of-neighbors', '/_site/projects/a-parliament-of-neighbors']]) {
       const res = await app.request(`https://0000th.ai${path}`, {}, { ...env, DEV_MODE: '0', ASSETS: SITE });
       expect(res.status).toBe(200);
       expect(await res.text()).toContain(file);
     }
   });
   test('a page the site does not have answers 404 with the site page, never the desk', async () => {
-    for (const path of ['/about', '/projects/nope', '/projects/Bad_Name', '/_site/home']) {
+    for (const path of ['/about', '/activities/nope', '/activities/Bad_Name', '/_site/home']) {
       const res = await app.request(`https://0000th.ai${path}`, {}, { ...env, ASSETS: SITE });
       expect(res.status).toBe(404);
       expect(await res.text()).toContain('/_site/404');
+    }
+  });
+  test('the old project addresses move to activities', async () => {
+    for (const [from, to] of [['/projects', '/activities'], ['/projects/pensulo', '/activities/pensulo']]) {
+      const res = await app.request(`https://0000th.ai${from}`, {}, env);
+      expect(res.status).toBe(301);
+      expect(res.headers.get('location')).toBe(to);
     }
   });
   test('the editor has one address', async () => {

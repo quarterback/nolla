@@ -17,6 +17,7 @@
 - Fixed one typing error and replaced two double hyphens with commas in the Death to UX text.
 - Linked the founder's name on About to ronbronson.design.
 - Moved the studio photo from About to the front page, took the projects off the front page, and set the Projects page in date order, newest first.
+- Renamed Projects to Activities and set it as rows of four pictures, each captioned with title and year. Added the reference desk and a picture for the 2021 zine. Moved the section to /activities with redirects from /projects.
 
 **Evidence:** `npm run build` and pictures of the built pages at 1440 and 390 pixels.
 

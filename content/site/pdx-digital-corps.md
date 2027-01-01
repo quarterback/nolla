@@ -5,16 +5,16 @@ slug: pdx-digital-corps
 format: project
 place: Portland
 when: March through July 2025
-cover: /uploads/pdx-digital-corps-mark.jpg
-coverAlt: The Portland Digital Corps 2025 badge, white and gold lettering inside a gold bottle cap outline on dark green.
+cover: /uploads/pdx-digital-corps-finale.jpg
+coverAlt: The opening slide of the PDX Digital Corps Finale Show and Tell, July 10, 2025, projected on a gallery wall. A presenter stands beside it and people sit facing the screen.
 description: PDX Digital Corps put more than 100 designers, developers and PMs onto small volunteer teams shipping fixes for six Oregon organizations in 2025.
 sections:
   - kind: narrative
     body: true
   - kind: gallery
     items:
-      - src: /uploads/pdx-digital-corps-finale.jpg
-        alt: The opening slide of the PDX Digital Corps Finale Show and Tell, July 10, 2025, projected on a gallery wall. A presenter stands beside it and people sit facing the screen.
+      - src: /uploads/pdx-digital-corps-mark.jpg
+        alt: The Portland Digital Corps 2025 badge, white and gold lettering inside a gold bottle cap outline on dark green.
 ---
 Website repairs, usability and accessibility work, and custom tools, all scoped to ship in weeks. Over 100 people took part.
 

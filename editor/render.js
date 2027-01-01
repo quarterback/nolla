@@ -62,12 +62,18 @@ export function render(page,find=()=>null){
   return '<header class="head"><h1 class="t-h1">'+dated(page)+'</h1>'+
     (line?'<p class="meta">'+esc(line)+'</p>':'')+(page.subhead?'<p class="t-lede">'+esc(page.subhead)+'</p>':'')+'</header>'+lead(page)+sections
 }
-// The plain list of every project, at /projects.
+// Every activity as a picture and a captioned title, four to a row, at
+// /activities. An activity with no page of its own is not a link.
+const tile=p=>{
+  const g=p.sections.flatMap(b=>b.kind==='gallery'?(b.items||[]):[]).find(i=>i.src),src=p.cover||(g&&g.src)
+  const id=youtubeId(p.video)
+  const pic='<div class="slot">'+(source(src)?img(src,''):id?'<img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy">':'')+'</div>'
+  const inner=pic+'<h2 class="t-title">'+dated(p)+'</h2>'
+  const to=hasContent(p)?address(p):mediaURL(p.link)
+  return '<li>'+(to?'<a href="'+esc(to)+'">'+inner+'</a>':inner)+'</li>'
+}
 export function renderList(projects){
-  return '<h1 class="t-h1">Projects</h1><ul class="plist">'+projects.map(p=>{
-    const line=String(p.subhead||'').trim()||facts(p),name='<span class="t-h2">'+dated(p)+'</span>'
-    return '<li>'+(hasContent(p)?'<a href="'+esc(address(p))+'">'+name+'</a>':name)+(line?'<span>'+esc(line)+'</span>':'')+'</li>'
-  }).join('')+'</ul>'
+  return '<h1 class="t-h1">Activities</h1><ul class="acts">'+projects.map(tile).join('')+'</ul>'
 }
 export const MARK='<svg aria-hidden="true" viewBox="125 125 775 775">__MARK__</svg>'
 // The whole document. `nav.about` says whether the About page exists.
@@ -102,7 +108,7 @@ ${social({title,description,path,image,imageAlt,index})}<link rel="icon" href="/
 <body data-site="0000">
 <div class="shell">
 <div class="grid">
-<nav class="nav" aria-label="Main"><a class="brand" href="/" aria-label="0000, home"${current==='home'?' aria-current="page"':''}>${MARK}</a><ul>${about?link('/about','About','about'):''}${link('/projects','Projects','projects')}${link('mailto:bronsonr@umich.edu','Contact','contact')}</ul></nav>
+<nav class="nav" aria-label="Main"><a class="brand" href="/" aria-label="0000, home"${current==='home'?' aria-current="page"':''}>${MARK}</a><ul>${about?link('/about','About','about'):''}${link('/activities','Activities','projects')}${link('mailto:bronsonr@umich.edu','Contact','contact')}</ul></nav>
 <main class="main">
 ${body}
 </main>
