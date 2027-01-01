@@ -13,15 +13,15 @@
 **Out of scope:** Merge, deployment and changes to the running demo.
 
 ## 2. Action
-**What the agent did (step by step):** Read the other nine entries and the editorial policy. Checked each figure in the entry against the price schedule and the specification. Rewrote the text, subhead, description and captions in the third person.
+**What the agent did (step by step):** Read the other nine entries and the editorial policy. Rewrote the entry in the third person. The owner then supplied the subhead, both paragraphs and a quotation, and the agent entered them word for word.
 **What it produced or changed:** `content/site/nolla.md`.
 **Where actual behavior differed from the instruction:** None.
 **Stayed within granted authority?** Yes.
 
 ## 3. Judgment
-**Decisions the agent made on its own:** Removed the sentence that said the Model Context Protocol limits the model to four actions. The code contains no such connection. Kept “Software fiction” as the medium.
-**Of those, which should a human have made or seen:** The owner should decide whether the entry mentions the Model Context Protocol as a plan.
-**Where a human actually intervened:** The owner said the voice was wrong.
+**Decisions the agent made on its own:** Kept “Software fiction” as the medium. Put the captions in plain third person. Used the owner's first paragraph as the page description. Placed the quotation first and added a style for it.
+**Of those, which should a human have made or seen:** The owner should confirm the medium, the captions and where the quotation sits.
+**Where a human actually intervened:** The owner said the voice was wrong, then wrote the description and asked for the quotation as written. The owner's text restores the restriction by MCP, which the agent's first rewrite had removed.
 **Points where it should have escalated and didn't:** None identified.
 **Accountable for these actions:** Claude Code for the edit. The owner controls publication.
 
@@ -32,7 +32,7 @@
 
 ## 5. Consequence
 **Actual outcome (did the work hold up):** The site builds, and the document and copy checks pass.
-**Harm / cost / risk:** The owner may have wanted a different voice from the rest of the archive.
+**Harm / cost / risk:** The entry says MCP restricts the model. The code in this repository has no MCP connection yet.
 **Downstream affected parties:** Readers and editors.
 **Expected failure if this run happened 100 times:** An agent could match the archive when the owner wanted this work to differ.
 

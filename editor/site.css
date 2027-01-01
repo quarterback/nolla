@@ -53,6 +53,7 @@ video.slot{object-fit:contain;background:#000}
 .prose p{max-inline-size:var(--measure);break-inside:avoid}.prose p+p{margin-block-start:1rem}
 .prose :is(h2,h3){font-family:var(--family-display);font-weight:400;font-size:var(--type-h3-size);line-height:var(--type-h3-leading);margin-block:1.5rem .5rem}
 .prose ul{list-style:disc;padding-inline-start:1.2em}
+.prose blockquote{margin:0 0 1.5rem;column-span:all;max-inline-size:38ch;font-family:var(--family-display);font-size:var(--type-h3-size);line-height:var(--type-h3-leading)}.prose blockquote p{max-inline-size:none}
 .facts.two li{display:flex;gap:1rem;break-inside:avoid;padding-block:.15rem}.facts.two li span:first-child{flex:0 0 5.5rem;color:var(--ink-muted)}
 .facts.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem var(--gutter)}
 .facts.four span{display:block}.facts.four span:first-child{color:var(--ink-muted)}
