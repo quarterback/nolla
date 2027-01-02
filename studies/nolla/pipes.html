@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>nolla · Inspection reports</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <style>
+      :root {
+        --lime: #d8ff00;
+        --ink: #1c0a73;
+        --paper: #fdffe8;
+        --soft: #f5f5e6;
+        --mono: SpaceMono, monospace;
+        --heavy: Unbounded, Arial, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font:
+          500 17px/1.28 SpaceGrotesk,
+          Arial,
+          sans-serif;
+      }
+      button,
+      select {
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+        text-align: left;
+      }
+      button:disabled,
+      select:disabled {
+        cursor: default;
+        opacity: 0.5;
+      }
+      :focus-visible {
+        outline: 3px solid #8843db;
+        outline-offset: 3px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      header,
+      .line,
+      .group,
+      .actions,
+      nav,
+      .tab {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      main {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        background: var(--lime);
+        padding: 14px 2vw;
+        border-bottom: 2px solid var(--ink);
+      }
+      .logo {
+        font: 800 29px/1 var(--heavy);
+        letter-spacing: -0.055em;
+      }
+      h1 {
+        font: 800 clamp(16px, 1.52vw, 28px) / 1.2 var(--heavy);
+        letter-spacing: -0.025em;
+        padding: 6px 0 6px 22px;
+        border-left: 2px solid;
+      }
+      .m,
+      small,
+      nav,
+      .tag,
+      th,
+      .label {
+        font: 400 14px/1.35 var(--mono);
+      }
+      strong {
+        font-weight: 700;
+      }
+      header .group {
+        gap: 24px;
+      }
+      .primary,
+      .secondary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 26px;
+        min-height: 44px;
+        padding: 11px 18px;
+        font-weight: 700;
+        font-size: 17px;
+        border: 2px solid var(--ink);
+        background: var(--ink);
+        color: var(--lime);
+      }
+      .secondary {
+        background: transparent;
+        color: var(--ink);
+      }
+      .primary:hover,
+      .secondary:hover {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .primary strong {
+        font: 800 16px var(--heavy);
+      }
+      .primary small {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .work {
+        display: grid;
+        grid-template-columns: clamp(205px, 16vw, 280px) minmax(0, 1fr);
+        border-bottom: 2px solid;
+      }
+      aside {
+        border-right: 2px solid;
+        display: flex;
+        flex-direction: column;
+        padding: 0 0 13px;
+      }
+      aside h2 {
+        padding: 13px 1.5vw;
+        border-bottom: 1px solid;
+        margin-bottom: 8px;
+        font-size: 18px;
+      }
+      aside h3 {
+        margin: 14px 1.5vw 5px;
+        font: 700 13px var(--mono);
+      }
+      aside button {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        padding: 8px 1.5vw;
+        line-height: 1.1;
+      }
+      aside button b {
+        margin-left: auto;
+        font: 400 18px var(--mono);
+      }
+      aside button:enabled:hover {
+        background: var(--lime);
+      }
+      svg.icon {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+      }
+      aside .locked {
+        opacity: 1;
+        text-decoration: line-through;
+        text-decoration-thickness: 1px;
+      }
+      aside .end {
+        margin-top: auto;
+        border-top: 1px solid;
+        padding-top: 8px;
+      }
+      aside .end button {
+        font: 400 13px var(--mono);
+      }
+      .canvas {
+        min-width: 0;
+        background: #faf9f2;
+      }
+      nav {
+        border-bottom: 1px solid;
+        background: var(--paper);
+        padding: 10px 20px;
+        min-height: 50px;
+        flex-wrap: wrap;
+      }
+      nav button:hover,
+      .under {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      nav .group {
+        gap: 18px;
+      }
+      #portview {
+        overflow: auto;
+        background: radial-gradient(#1c0a7336 1px, transparent 1.2px) 0 0/18px 18px;
+        position: relative;
+        height: clamp(500px, 38vw, 750px);
+        overscroll-behavior: contain;
+      }
+      #sheet {
+        position: relative;
+        overflow: hidden;
+      }
+      #plane {
+        width: 1140px;
+        height: 510px;
+        position: absolute;
+        transform-origin: top left;
+      }
+      #wires {
+        position: absolute;
+        inset: 0;
+        overflow: visible;
+      }
+      .node {
+        position: absolute;
+        width: 264px;
+        color: var(--ink);
+        background: #fffef6;
+        border: 2px solid;
+        box-shadow: 4px 4px 0 var(--ink);
+        user-select: none;
+      }
+      .node.focus {
+        box-shadow:
+          4px 4px 0 var(--ink),
+          0 0 0 6px var(--lime);
+      }
+      .node.focus .bar {
+        background: var(--lime);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1.5px solid;
+        padding: 11px 13px;
+        font: 800 17px/1.3 var(--heavy);
+        letter-spacing: -0.025em;
+        background: var(--paper);
+        touch-action: none;
+        cursor: grab;
+      }
+      .bar:active {
+        cursor: grabbing;
+      }
+      .bar .handle {
+        width: 12px;
+        height: 20px;
+        margin-left: auto;
+        background: radial-gradient(currentColor 1.15px, transparent 1.5px) 0 0/6px 5px;
+      }
+      .node .inner {
+        padding: 12px 16px;
+        display: grid;
+        gap: 9px;
+      }
+      .node select {
+        width: 100%;
+        font-size: 17px;
+        line-height: 1.4;
+        background: #fffef6;
+        border: 1px solid;
+        border-radius: 0;
+        padding: 5px 7px;
+      }
+      .node .m {
+        font-size: 13px;
+      }
+      .node .line {
+        gap: 8px;
+      }
+      .node .rate {
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .node.output {
+        background: var(--ink);
+        color: var(--lime);
+        border-color: var(--ink);
+        box-shadow: 4px 4px 0 var(--lime);
+      }
+      .node.output .bar {
+        background: var(--ink);
+        border-color: var(--lime);
+      }
+      .node.output .rate {
+        font-size: 16px;
+      }
+      .jack {
+        position: absolute;
+        width: 22px;
+        height: 22px;
+        border: 2px solid var(--ink);
+        background: var(--ink);
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 4px var(--paper);
+        transform: translate(-50%, -50%);
+        touch-action: none;
+        z-index: 3;
+      }
+      .jack.empty {
+        background: var(--paper);
+      }
+      .jack:hover,
+      .jack.armed {
+        box-shadow:
+          inset 0 0 0 4px var(--lime),
+          0 0 0 4px var(--ink);
+      }
+      .jack:after {
+        position: absolute;
+        inset: -9px;
+        content: '';
+      }
+      .cord {
+        cursor: pointer;
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 6;
+        stroke-linecap: round;
+      }
+      .cord:hover {
+        stroke-width: 10;
+      }
+      .flow {
+        stroke: var(--lime);
+        stroke-width: 2.6;
+        stroke-dasharray: 8 15;
+        animation: pass 1.6s linear infinite;
+        pointer-events: none;
+        fill: none;
+      }
+      @keyframes pass {
+        to {
+          stroke-dashoffset: -46;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .flow {
+          animation: none;
+        }
+      }
+      section {
+        padding: 17px 2vw 20px;
+        flex: 1;
+      }
+      .tab {
+        padding-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .tab h2 {
+        font: 800 clamp(18px, 1.46vw, 25px) / 1.2 var(--heavy);
+        letter-spacing: -0.025em;
+      }
+      .tablewrap {
+        overflow: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+        text-align: left;
+      }
+      th {
+        border-block: 1px solid;
+      }
+      td,
+      th {
+        padding: 8px 24px 8px 0;
+      }
+      td {
+        border-bottom: 1px solid #1c0a7338;
+      }
+      td:first-child {
+        font-weight: 700;
+      }
+      mark {
+        background: var(--lime);
+        color: var(--ink);
+        padding: 0 0.35em;
+      }
+      .decision {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 15px;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 1px solid;
+      }
+      .decision h2 {
+        font-size: 28px;
+      }
+      .decision p {
+        margin-top: 8px;
+      }
+      #msg {
+        max-width: 52ch;
+      }
+      #inspector .m button {
+        font: inherit;
+      }
+      #inspector .under:hover {
+        background: var(--lime);
+      }
+      #inspector select {
+        border: 1px solid;
+        padding: 6px;
+      }
+      summary {
+        cursor: pointer;
+      }
+      @media (min-width: 1550px) {
+        body {
+          font-size: 19px;
+        }
+        #portview {
+          height: 37.8vw;
+        }
+        aside button {
+          padding-block: 11px;
+        }
+      }
+      @media (max-width: 1000px) {
+        header {
+          padding: 13px 15px;
+        }
+        .logo {
+          font-size: 23px;
+        }
+        header .group {
+          gap: 13px;
+        }
+        h1 {
+          padding-left: 13px;
+        }
+        .work {
+          display: flex;
+          flex-direction: column;
+        }
+        aside {
+          border: 0;
+          border-bottom: 1px solid;
+          flex-direction: row;
+          padding: 0;
+          overflow-x: auto;
+          align-items: center;
+        }
+        aside h2,
+        aside h3 {
+          display: none;
+        }
+        aside button {
+          white-space: nowrap;
+          padding: 12px;
+          gap: 7px;
+          font-size: 15px;
+        }
+        aside .end {
+          margin: 0;
+          padding: 0;
+          display: flex;
+          border: 0;
+        }
+        nav {
+          padding: 10px 15px;
+        }
+        .decision {
+          grid-template-columns: 1fr;
+        }
+        #portview {
+          height: 45vw;
+          min-height: 320px;
+        }
+      }
+      @media (max-width: 700px) {
+        body {
+          font-size: 15px;
+        }
+        header {
+          flex-wrap: wrap;
+          gap: 10px;
+          padding: 12px 14px;
+        }
+        header .group {
+          width: 100%;
+          justify-content: space-between;
+        }
+        h1 {
+          border: 0;
+          padding: 0;
+          font-size: 15px;
+          letter-spacing: -0.04em;
+        }
+        .primary,
+        .secondary {
+          padding: 8px 12px;
+          min-height: 39px;
+          gap: 12px;
+          font-size: 15px;
+        }
+        .primary strong {
+          font-size: 14px;
+        }
+        nav {
+          font-size: 12px;
+          gap: 10px;
+          padding: 8px 14px;
+        }
+        nav .group {
+          width: 100%;
+          gap: 10px;
+        }
+        nav #msg {
+          width: 100%;
+          max-width: 100%;
+        }
+        #portview {
+          min-height: 0;
+          height: 63vw;
+        }
+        section {
+          padding: 15px 14px;
+        }
+        .tab {
+          gap: 10px;
+        }
+        .m,
+        small,
+        th {
+          font-size: 12px;
+        }
+        .tab .group,
+        .tab .actions {
+          flex-wrap: wrap;
+          gap: 9px;
+        }
+        .decision .actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .decision h2 {
+          font-size: 22px;
+        }
+        td,
+        th {
+          padding: 8px 11px 8px 0;
+          white-space: normal;
+          min-width: 75px;
+        }
+        td {
+          font-size: 14px;
+        }
+        .tab h2 {
+          font-size: 17px;
+        }
+        .tablewrap table {
+          table-layout: fixed;
+          overflow-wrap: anywhere;
+        }
+        #inspector .tab .actions {
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      @media (max-width: 700px) {
+        #portview {
+          height: 92vw;
+        }
+        .bar {
+          font-size: 20px;
+          gap: 6px;
+          padding: 9px 14px;
+          white-space: nowrap;
+        }
+        .node .inner > .m:not(.line) {
+          display: none;
+        }
+        .node .m,
+        .node .rate {
+          font-size: 18px;
+        }
+        .node select {
+          font-size: 20px;
+          padding: 1px 6px;
+        }
+        .node .inner {
+          padding: 7px 14px;
+          gap: 5px;
+        }
+        .node .handle {
+          display: none;
+        }
+        .jack {
+          width: 27px;
+          height: 27px;
+          border-width: 3px;
+        }
+        .node .inner .line {
+          line-height: 1.2;
+        }
+        .node .bar button {
+          font-size: 19px;
+        }
+        .node .bar .icon {
+          width: 22px;
+          height: 22px;
+        }
+        .tablewrap table {
+          table-layout: auto;
+          overflow-wrap: normal;
+        }
+        .tablewrap td,
+        .tablewrap th {
+          min-width: 0;
+          padding: 7px 6px 7px 0;
+          font-size: 13px;
+        }
+        .tablewrap .pairs td:first-child {
+          min-width: 69px;
+        }
+        .tablewrap .pairs th {
+          font-size: 11px;
+        }
+        .tablewrap .pairs small {
+          display: block;
+          font-weight: 400;
+          font-size: 11px;
+        }
+        .pairs td:last-child {
+          padding-right: 0;
+        }
+        .tab {
+          padding-bottom: 8px;
+        }
+        .tab .actions {
+          font-size: 12px;
+        }
+        .tab .actions select {
+          padding: 5px 2px;
+        }
+        section {
+          padding: 11px;
+        }
+      }
+      .mobileRecord {
+        display: none;
+      }
+      @media (max-width: 1000px) {
+        .mobileRecord {
+          display: block;
+        }
+      }
+      @media (max-width: 375px) {
+        nav .group {
+          gap: 5px;
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="group">
+          <span class="logo">nolla</span>
+          <h1>Inspection reports</h1>
+        </div>
+        <div class="group">
+          <span class="m" id="balance"></span><button id="run" class="primary"></button>
+        </div>
+      </header>
+      <div class="work">
+        <aside aria-label="Module library" id="library"></aside>
+        <div class="canvas">
+          <nav>
+            <span id="msg" role="status"
+              >Connect a source to an input. Select a module to inspect it.</span
+            >
+            <div class="group">
+              <button data-click="history" class="mobileRecord">Record</button
+              ><button id="fit">Fit</button><button id="less" aria-label="Zoom out">−</button
+              ><span id="scale"></span><button id="more" aria-label="Zoom in">+</button
+              ><button id="layout">Arrange</button><button id="reset">Reset</button>
+            </div>
+          </nav>
+          <div id="portview">
+            <div id="sheet">
+              <div id="plane">
+                <svg id="wires" aria-hidden="true"></svg>
+                <div id="nodes"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <section id="inspector" aria-live="polite"></section>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const paths = {
+        file: 'M5 2H14L19 7V22H5ZM14 2V7H19M8 12H16M8 16H15',
+        match: 'M2 5H7Q12 5 12 12T17 19H22M2 19H7Q12 19 12 12T17 5H22',
+        filter: 'M2 4H22L14 13V19L10 21V13Z',
+        model: 'M2 12H6L9 4L14 20L17 12H22',
+        out: 'M3 3H21V21H3ZM3 9H21M3 15H21M10 3V21',
+        lock: 'M5 10H19V21H5ZM8 10V6A4 4 0 0 1 16 6V10M12 14V17',
+        book: 'M4 3H20V21H4ZM8 3V21M12 8H16M12 13H16',
+      };
+      const icon = (k) =>
+        '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="' +
+        paths[k] +
+        '"/></svg>';
+      // The allowed source pages and simulated operations are fixed outside the diagram.
+      const records = {
+        start: [
+          ['Hallway', 'Carpet', 'Worn patch by door'],
+          ['Kitchen', 'Light', 'Working'],
+          ['Bedroom', 'Window', 'Latch sticks'],
+        ],
+        end: [
+          ['Hallway', 'Carpet', 'Wear near door'],
+          ['Kitchen', 'Light', 'Broken'],
+          ['Bedroom', 'Window', 'Sticky latch'],
+        ],
+      };
+      const definitions = {
+        start: ['Move-in', 'file', 0, ['Saved copy', 'Read again']],
+        end: ['Move-out', 'file', 0, ['Saved copy', 'Read again']],
+        join: ['Match records', 'match', 2, ['Match by room', 'Match by item']],
+        filter: ['Filter rows', 'filter', 1, ['All rooms', 'Hallway', 'Kitchen', 'Bedroom']],
+        model: ['Compare', 'model', 1, ['By meaning · LLM', 'Exact words']],
+        out: ['Output', 'out', 1, []],
+      };
+      const title = (id) => definitions[nodes[id].type][0];
+      const make = (type, x, y, ins = [], option = 0) => ({
+        type,
+        x,
+        y,
+        ins: Array.from({ length: definitions[type][2] }, (_, k) => ins[k] ?? null),
+        option,
+      });
+      const narrow = () => matchMedia('(max-width:700px)').matches;
+      let vertical = narrow();
+      function arrangePhone() {
+        const standard = { a: [25, 25], b: [351, 25], c: [188, 226], d: [25, 425], z: [351, 448] };
+        let row = 0;
+        for (const [id, n] of Object.entries(nodes)) {
+          const [x, y] = standard[id] || [25 + (row % 2) * 326, 625 + Math.floor(row++ / 2) * 206];
+          n.x = x;
+          n.y = y;
+        }
+      }
+      let nodes,
+        focus,
+        zoom,
+        autoFit,
+        seq,
+        balance,
+        arm,
+        drag,
+        run,
+        historyRows,
+        showHistory,
+        selectedBill;
+      function initial() {
+        nodes = {
+          a: make('start', 40, 35),
+          b: make('end', 40, 304, [], 1),
+          c: make('join', 433, 162, ['a', 'b']),
+          d: make('model', 830, 48, ['c']),
+          z: make('out', 830, 330, ['d']),
+        };
+        vertical = narrow();
+        if (vertical) arrangePhone();
+        focus = 'd';
+        seq = 0;
+        zoom = 1;
+        autoFit = true;
+        balance = 4817;
+        arm = drag = run = null;
+        showHistory = false;
+        historyRows = [];
+        selectedBill = null;
+        display('Select a module to inspect its rows.');
+      }
+      function library() {
+        const lib = (k, label = definitions[k][0]) =>
+          '<button data-add="' + k + '">' + icon(definitions[k][1]) + label + '<b>+</b></button>';
+        $('#library').innerHTML =
+          '<h2>Modules</h2><h3>Sources</h3>' +
+          lib('start') +
+          lib('end') +
+          '<button class="locked" disabled title="The lease is outside the permitted files">' +
+          icon('lock') +
+          'Lease.pdf</button><h3>Operations</h3>' +
+          lib('join') +
+          lib('filter') +
+          lib('model') +
+          lib('out') +
+          '<div class="end"><button data-click="history">' +
+          icon('book') +
+          'Call record</button></div>';
+      }
+      // Resolve only the active output's ancestors. A shared input runs once.
+      function chain(id, seen = new Set()) {
+        if (!id || seen.has(id)) return seen;
+        nodes[id].ins.forEach((i) => chain(i, seen));
+        seen.add(id);
+        return seen;
+      }
+      function price(id) {
+        const n = nodes[id];
+        return records[n.type] ? (n.option ? 80 : 0) : n.type === 'model' && !n.option ? 23 : 0;
+      }
+      function evaluate(id, memo = new Map()) {
+        if (!id) return { error: 'Connect the open input.' };
+        if (memo.has(id)) return memo.get(id);
+        const n = nodes[id],
+          inputs = n.ins.map((i) => evaluate(i, memo));
+        let value = inputs.find((i) => i.error);
+        if (!value) {
+          const a = inputs[0],
+            b = inputs[1];
+          if (records[n.type])
+            value = {
+              columns: ['Room', 'Item', 'Observation'],
+              rows: records[n.type],
+              kind: 'source',
+              origin: n.type,
+            };
+          else if (n.type === 'join') {
+            if (a.kind !== 'source' || b.kind !== 'source' || a.origin === b.origin)
+              value = { error: 'Match a move-in report with a move-out report.' };
+            else {
+              const key = n.option,
+                first = a.origin === 'start' ? a : b,
+                last = a.origin === 'end' ? a : b;
+              const rows = first.rows.flatMap((r) =>
+                last.rows.filter((t) => t[key] === r[key]).map((t) => [r[0], r[1], r[2], t[2]]),
+              );
+              value = { rows, columns: ['Room', 'Item', 'Move-in', 'Move-out'], kind: 'pair' };
+            }
+          } else if (n.type === 'filter') {
+            value = {
+              ...a,
+              rows: a.rows.filter((r) => !n.option || r[0] === definitions.filter[3][n.option]),
+            };
+          } else if (n.type === 'model') {
+            if (a.kind !== 'pair') value = { error: 'Connect matched records to Compare.' };
+            else
+              value = {
+                kind: 'comparison',
+                columns: [...a.columns, 'Change'],
+                rows: a.rows.map((r) => [
+                  ...r,
+                  n.option
+                    ? r[2] === r[3]
+                      ? 'Identical'
+                      : 'Wording differs'
+                    : r[0] === 'Kitchen'
+                      ? 'Working to broken'
+                      : 'Similar description',
+                ]),
+              };
+          } else value = a;
+        }
+        memo.set(id, value);
+        return value;
+      }
+      const output = () => Object.keys(nodes).find((k) => nodes[k].type === 'out');
+      const currentCost = () => [...chain(output())].reduce((sum, k) => sum + price(k), 0);
+      const rowsCount = (n) => (n === 1 ? '1 row' : n + ' rows');
+      function table(v) {
+        if (vertical && v.rows?.length && v.kind !== 'source') {
+          const headers = ['Room', ...v.columns.slice(2)];
+          return (
+            '<div class="tablewrap"><table class="pairs"><thead><tr>' +
+            headers.map((h) => '<th>' + h + '</th>').join('') +
+            '</tr></thead><tbody>' +
+            v.rows
+              .map(
+                (r) =>
+                  '<tr><td>' +
+                  r[0] +
+                  '<small>' +
+                  r[1] +
+                  '</small></td>' +
+                  r
+                    .slice(2)
+                    .map(
+                      (t) =>
+                        '<td>' + (t === 'Working to broken' ? '<mark>' + t + '</mark>' : t) + '</td>',
+                    )
+                    .join('') +
+                  '</tr>',
+              )
+              .join('') +
+            '</tbody></table></div>'
+          );
+        }
+        return v.error
+          ? '<p>' + v.error + '</p>'
+          : '<div class="tablewrap"><table><thead><tr>' +
+              v.columns.map((c) => '<th>' + c + '</th>').join('') +
+              '</tr></thead><tbody>' +
+              v.rows
+                .map(
+                  (r) =>
+                    '<tr>' +
+                    r
+                      .map(
+                        (t) =>
+                          '<td>' + (t === 'Working to broken' ? '<mark>' + t + '</mark>' : t) + '</td>',
+                      )
+                      .join('') +
+                    '</tr>',
+                )
+                .join('') +
+              '</tbody></table></div>' +
+              (!v.rows.length ? '<p>No rows match this filter.</p>' : '');
+      }
+      const choose = (id) => {
+        let n = nodes[id],
+          def = definitions[n.type];
+        return def[3].length
+          ? '<select aria-label="' +
+              def[0] +
+              ' setting" data-option="' +
+              id +
+              '" ' +
+              (run ? 'disabled' : '') +
+              '>' +
+              def[3]
+                .map(
+                  (x, i) =>
+                    '<option value="' +
+                    i +
+                    '" ' +
+                    (n.option === i ? 'selected' : '') +
+                    '>' +
+                    x +
+                    '</option>',
+                )
+                .join('') +
+              '</select>'
+          : '';
+      };
+      const action = (id, txt, style = 'under') =>
+        '<button class="' + style + '" data-click="' + id + '">' + txt + '</button>';
+      function inspector() {
+        const el = $('#inspector');
+        if (run) {
+          const id = run.ids[run.i],
+            cost = price(id),
+            file = records[nodes[id].type],
+            n = nodes[id];
+          const page = n.type === 'start' ? 'move-in.pdf · p. 2' : 'move-out.pdf · p. 4';
+          el.innerHTML =
+            '<div class="tab"><h2>Watch mode · ' +
+            (run.i + 1) +
+            ' / ' +
+            run.ids.length +
+            '</h2><span class="m">' +
+            run.paid +
+            ' tkn spent</span>' +
+            action('stop', 'Stop here') +
+            '</div><div class="decision"><div><h2>' +
+            (file
+              ? 'Read ' + page + ' again?'
+              : 'Compare ' + evaluate(id).rows.length + ' matched rows by meaning?') +
+            '</h2><p class="m">' +
+            (file
+              ? 'read_file · The saved copy is identical.'
+              : 'compare_rows · The model will compare the selected rows.') +
+            '</p></div><div class="actions">' +
+            action('veto', file ? 'Use saved copy' : 'Use exact words', 'secondary') +
+            action('approve', 'Approve · ' + cost + ' tkn', 'primary') +
+            '</div></div>';
+          return;
+        }
+        if (showHistory) {
+          const bill = historyRows[selectedBill];
+          if (bill) {
+            el.innerHTML =
+              '<div class="tab"><h2>Manager · ' +
+              bill.name +
+              '</h2>' +
+              action('history', 'Back to record') +
+              '</div><div class="decision"><div><h2>Same file version on record</h2><p>The manager can return the ' +
+              bill.cost +
+              ' tkn spent reopening this page.</p></div>' +
+              action('refund', 'Accept refund · ' + bill.cost + ' tkn', 'primary') +
+              '</div>';
+            return;
+          }
+          el.innerHTML =
+            '<div class="tab"><h2>Call record</h2>' +
+            action('close', 'Return to output') +
+            '</div>' +
+            (historyRows.length
+              ? '<div class="tablewrap"><table><tbody>' +
+                historyRows
+                  .map(
+                    (b, i) =>
+                      '<tr><td>' +
+                      b.name +
+                      '</td><td>' +
+                      b.note +
+                      '</td><td>' +
+                      b.cost +
+                      ' tkn</td><td>' +
+                      (b.refunded
+                        ? 'Refunded'
+                        : b.refundable
+                          ? action('bill' + i, 'Speak to a manager')
+                          : '') +
+                      '</td></tr>',
+                  )
+                  .reverse()
+                  .join('') +
+                '</tbody></table></div>'
+              : '<p>Run the connected modules to record an attempt.</p>');
+          return;
+        }
+        const value = evaluate(focus),
+          n = nodes[focus];
+        el.innerHTML =
+          '<div class="tab"><div class="group"><h2>' +
+          title(focus) +
+          '</h2><span class="m">' +
+          (value.error ? 'Open input' : rowsCount(value.rows.length)) +
+          ' · ' +
+          price(focus) +
+          ' tkn</span></div><div class="actions m">' +
+          choose(focus) +
+          (n.ins.some(Boolean) ? action('disconnect', 'Unplug inputs') : '') +
+          action('delete', 'Remove') +
+          '</div></div>' +
+          table(value);
+      }
+      function jack(id, idx, x, y, filled) {
+        const label = idx < 0 ? 'output' : 'input ' + (idx + 1);
+        return (
+          '<button class="jack ' +
+          (filled ? '' : 'empty') +
+          (arm === id && idx < 0 ? ' armed' : '') +
+          '" data-jack="' +
+          idx +
+          '" aria-label="' +
+          title(id) +
+          ' ' +
+          label +
+          '" style="left:' +
+          x +
+          '%;top:' +
+          y +
+          '%"></button>'
+        );
+      }
+      function module(id) {
+        const n = nodes[id],
+          def = definitions[n.type],
+          v = evaluate(id),
+          file = !!records[n.type],
+          out = n.type === 'out';
+        const label = file
+          ? n.type === 'start'
+            ? '01 Jul 25 · p. 2'
+            : '30 Jun 26 · p. 4'
+          : n.type === 'join'
+            ? 'Join two reports'
+            : n.type === 'model'
+              ? 'Compare observations'
+              : n.type === 'filter'
+                ? 'Keep matching rows'
+                : '';
+        return (
+          '<article class="node ' +
+          (id === focus ? 'focus ' : '') +
+          (out ? 'output' : '') +
+          '" data-id="' +
+          id +
+          '" style="left:' +
+          n.x +
+          'px;top:' +
+          n.y +
+          'px"><div class="bar">' +
+          icon(def[1]) +
+          '<button data-inspect="' +
+          id +
+          '">' +
+          def[0] +
+          '</button><i class="handle"></i></div><div class="inner">' +
+          (out ? '' : '<div class="m">' + label + '</div>') +
+          choose(id) +
+          '<div class="line m"><span>' +
+          (v.error ? 'Open input' : rowsCount(v.rows.length)) +
+          '</span><span class="rate">' +
+          (out ? currentCost() : price(id)) +
+          ' tkn</span></div></div>' +
+          n.ins
+            .map((src, i) => {
+              const top = vertical ? !out : out;
+              return jack(
+                id,
+                i,
+                top ? (n.ins.length === 2 ? 22 + i * 56 : 50) : 0,
+                top ? 0 : n.ins.length === 2 ? 32 + i * 40 : 50,
+                src,
+              );
+            })
+            .join('') +
+          (out
+            ? ''
+            : (
+                  vertical
+                    ? n.type !== 'model'
+                    : n.type === 'model' &&
+                      nodes[output()]?.ins[0] === id &&
+                      nodes[output()].y > n.y + 170
+                )
+              ? jack(id, -1, 50, 100, true)
+              : jack(id, -1, 100, 50, true)) +
+          '</article>'
+        );
+      }
+      function position(el) {
+        const a = el.getBoundingClientRect(),
+          b = $('#plane').getBoundingClientRect();
+        return [(a.left + a.width / 2 - b.left) / zoom, (a.top + a.height / 2 - b.top) / zoom];
+      }
+      function path(from, to, vertical) {
+        let [x, y] = from,
+          [u, v] = to;
+        if (vertical) {
+          const mid = (y + v) / 2;
+          return 'M' + x + ' ' + y + ' C' + [x, mid, u, mid, u, v].join(' ');
+        }
+        const dx = Math.max(70, Math.abs(u - x) * 0.47);
+        return (
+          'M' +
+          x +
+          ' ' +
+          y +
+          ' C' +
+          [x + dx, y, vertical ? u : u - dx, vertical ? v - 96 : v, u, v].join(' ')
+        );
+      }
+      const port = (id, i) => $('[data-id="' + id + '"] [data-jack="' + i + '"]');
+      function wire(cursor) {
+        let html = '';
+        for (const [id, n] of Object.entries(nodes))
+          n.ins.forEach((src, i) => {
+            if (!src) return;
+            const d = path(
+              position(port(src, -1)),
+              position(port(id, i)),
+              vertical ? n.type !== 'out' : n.type === 'out',
+            );
+            html +=
+              '<path d="' +
+              d +
+              '" class="cord" data-target="' +
+              id +
+              '" data-slot="' +
+              i +
+              '"><title>Inspect ' +
+              title(src) +
+              '</title></path>';
+            if (src === focus || focus === id) html += '<path d="' + d + '" class="flow"/>';
+          });
+        if (cursor && arm)
+          html +=
+            '<path class="cord" stroke-dasharray="6 10" style="pointer-events:none" d="' +
+            path(position(port(arm, -1)), cursor, false) +
+            '"/>';
+        $('#wires').innerHTML = html;
+      }
+      function resize() {
+        const view = $('#portview'),
+          w = Math.max(
+            vertical ? 640 : 1140,
+            ...Object.values(nodes).map((n) => n.x + (vertical ? 289 : 303)),
+          ),
+          h = Math.max(
+            vertical ? 590 : 510,
+            ...Object.values(nodes).map((n) => n.y + (vertical ? 142 : 207)),
+          );
+        if (autoFit) zoom = Math.min(view.clientWidth / w, view.clientHeight / h);
+        const p = $('#plane');
+        Object.assign(p.style, {
+          width: w + 'px',
+          height: h + 'px',
+          left: Math.max(0, (view.clientWidth - w * zoom) / 2) + 'px',
+          top: Math.max(0, (view.clientHeight - h * zoom) / 2) + 'px',
+          transform: 'scale(' + zoom + ')',
+        });
+        Object.assign($('#sheet').style, {
+          width: Math.ceil(w * zoom) + 'px',
+          height: Math.ceil(h * zoom) + 'px',
+        });
+        $('#wires').setAttribute('width', w);
+        $('#wires').setAttribute('height', h);
+        $('#scale').textContent = Math.round(zoom * 100) + '%';
+        wire();
+      }
+      function display(msg) {
+        if (msg) $('#msg').textContent = msg;
+        $('#nodes').innerHTML = Object.keys(nodes).map(module).join('');
+        const out = output(),
+          reason = !out ? 'Add an output' : evaluate(out).error;
+        $('#run').disabled = !!run || !!reason || balance < currentCost();
+        $('#run').innerHTML =
+          '<strong>' +
+          (run ? 'Paused' : reason ? 'Incomplete' : balance < currentCost() ? 'Over budget' : 'Run') +
+          '</strong><small>' +
+          currentCost() +
+          ' tkn</small>';
+        $('#balance').textContent = balance.toLocaleString('en-US') + ' tkn';
+        document
+          .querySelectorAll('[data-add]')
+          .forEach((b) => (b.disabled = !!run || (b.dataset.add === 'out' && !!out)));
+        $('#reset').disabled = !!run;
+        document.querySelectorAll('[data-click="history"]').forEach((el) => (el.disabled = !!run));
+        resize();
+        inspector();
+      }
+      function inspect(id) {
+        if (run) return;
+        focus = id;
+        showHistory = false;
+        selectedBill = null;
+        document
+          .querySelectorAll('.node')
+          .forEach((el) => el.classList.toggle('focus', el.dataset.id === id));
+        wire();
+        inspector();
+      }
+      function connect(src, id, i) {
+        if (run || !src || !nodes[src] || !nodes[id]) return;
+        arm = null;
+        if (chain(src).has(id)) return display('A module cannot feed back into itself.');
+        nodes[id].ins[i] = src;
+        focus = id;
+        showHistory = false;
+        display(evaluate(id).error || title(src) + ' connected to ' + title(id) + '.');
+      }
+      function add(type) {
+        if (run || !definitions[type] || (type === 'out' && output())) return;
+        const id = 'n' + ++seq;
+        let x = 40,
+          y = 34;
+        while (Object.values(nodes).some((n) => Math.abs(n.x - x) < 295 && Math.abs(n.y - y) < 192)) {
+          x += 393;
+          if (x > 831) {
+            x = 40;
+            y += 230;
+          }
+        }
+        if (vertical) {
+          x = 25;
+          y = 625;
+          while (Object.values(nodes).some((n) => Math.abs(n.x - x) < 285 && Math.abs(n.y - y) < 175)) {
+            if (x === 25) x = 351;
+            else {
+              x = 25;
+              y += 206;
+            }
+          }
+        }
+        nodes[id] = make(type, x, y);
+        focus = id;
+        arm = null;
+        showHistory = false;
+        autoFit = true;
+        display('Select an output socket, then an input socket.');
+      }
+      function arrange() {
+        if (vertical) {
+          arrangePhone();
+          autoFit = true;
+          display('Modules arranged.');
+          return;
+        }
+
+        const depth = {};
+        function layer(id) {
+          if (id === null) return -1;
+          if (id in depth) return depth[id];
+          return (depth[id] = nodes[id].ins.length ? 1 + Math.max(...nodes[id].ins.map(layer)) : 0);
+        }
+        const levels = {};
+        Object.keys(nodes).forEach((id) => (levels[layer(id)] ??= []).push(id));
+        const count = Math.max(2, ...Object.values(levels).map((l) => l.length));
+        for (const [k, l] of Object.entries(levels))
+          l.forEach((id, i) => {
+            nodes[id].x = 40 + k * 393;
+            nodes[id].y = 35 + 245 * (i + (count - l.length) / 2);
+          });
+        autoFit = true;
+        display('Modules arranged by connection.');
+      }
+      function eventLog(name, note, cost, refundable = false) {
+        historyRows.push({ name, note, cost, refundable });
+      }
+      function begin() {
+        if (run || !output() || evaluate(output()).error || balance < currentCost()) return;
+        const ids = [...chain(output())].filter((id) => price(id) > 0);
+        run = { ids, i: 0, paid: 0 };
+        arm = null;
+        showHistory = false;
+        selectedBill = null;
+        step();
+      }
+      function step() {
+        const id = run.ids[run.i];
+        if (!id) {
+          const paid = run.paid;
+          run = null;
+          focus = output();
+          eventLog('Output', rowsCount(evaluate(focus).rows.length), 0);
+          return display('Run complete. Spent ' + paid + ' tkn.');
+        }
+        focus = id;
+        display('Waiting for approval. Pending actions have no charge.');
+        $('#inspector').scrollIntoView({ block: 'nearest' });
+      }
+      function decide(ok) {
+        if (!run) return;
+        const id = run.ids[run.i],
+          n = nodes[id],
+          file = !!records[n.type],
+          cost = ok ? price(id) : 0;
+        if (cost > balance) return;
+        if (!ok) n.option = file ? 0 : 1;
+        eventLog(
+          title(id),
+          file
+            ? ok
+              ? 'Reopened unchanged page'
+              : 'Used saved copy'
+            : ok
+              ? 'Compared by meaning'
+              : 'Used exact words',
+          cost,
+          file && ok,
+        );
+        balance -= cost;
+        run.paid += cost;
+        run.i++;
+        step();
+      }
+      function controls(k) {
+        if (run) {
+          if (k === 'approve' || k === 'veto') decide(k === 'approve');
+          if (k === 'stop') {
+            const paid = run.paid;
+            run = null;
+            eventLog('Stopped', 'Remaining steps skipped', 0);
+            display('Stopped. Spent ' + paid + ' tkn.');
+          }
+          return;
+        }
+        if (k === 'history') {
+          showHistory = true;
+          selectedBill = null;
+          inspector();
+          $('#inspector').scrollIntoView({ block: 'nearest' });
+          return;
+        }
+        if (k === 'close') {
+          if (!focus) return display('Add a module to begin.');
+          showHistory = false;
+          focus = output() || focus;
+        }
+        if (k.startsWith('bill')) selectedBill = +k.slice(4);
+        if (k === 'refund') {
+          const b = historyRows[selectedBill];
+          if (!b?.refundable || b.refunded) return;
+          b.refunded = true;
+          balance += b.cost;
+          eventLog('Manager', 'Returned charge', -b.cost);
+          selectedBill = null;
+        }
+        if (k === 'disconnect') nodes[focus].ins.fill(null);
+        if (k === 'delete') {
+          for (const n of Object.values(nodes)) n.ins = n.ins.map((i) => (i === focus ? null : i));
+          delete nodes[focus];
+          focus = output() || Object.keys(nodes)[0];
+          if (!focus) {
+            showHistory = true;
+            selectedBill = null;
+          }
+        }
+        arm = null;
+        display('Select a module to inspect it.');
+      }
+      function socket(el) {
+        const id = el.closest('[data-id]').dataset.id,
+          i = Number(el.dataset.jack);
+        if (i < 0) {
+          arm = arm === id ? null : id;
+          display(arm ? 'Select an input to connect ' + title(id) + '.' : 'Connection canceled.');
+          return;
+        }
+        if (arm) return connect(arm, id, i);
+        if (nodes[id].ins[i]) {
+          nodes[id].ins[i] = null;
+          focus = id;
+          showHistory = false;
+          display('Input disconnected.');
+        } else $('#msg').textContent = 'Select an output socket first.';
+      }
+      let moved = false;
+      document.addEventListener('click', (e) => {
+        if (moved && e.detail) {
+          moved = false;
+          return;
+        }
+        const el = e.target.closest('button,[data-target]');
+        if (el?.dataset.click) return controls(el.dataset.click);
+        if (el?.id === 'fit') {
+          autoFit = true;
+          return resize();
+        }
+        if (el?.id === 'less' || el?.id === 'more') {
+          autoFit = false;
+          zoom = Math.max(0.2, Math.min(2, zoom * (el.id === 'more' ? 1.25 : 0.8)));
+          return resize();
+        }
+        if (run) return;
+        if (el?.id === 'layout') return arrange();
+        if (el?.id === 'reset') return initial();
+        if (el?.id === 'run') return begin();
+        if (el?.dataset.add) return add(el.dataset.add);
+        if (el?.dataset.target) return inspect(nodes[el.dataset.target].ins[Number(el.dataset.slot)]);
+        if (el?.hasAttribute('data-jack')) return socket(el);
+        const node = e.target.closest('[data-id]');
+        if (node && !e.target.closest('select')) inspect(node.dataset.id);
+      });
+      document.addEventListener('change', (e) => {
+        const id = e.target.dataset.option;
+        if (!id || run) return;
+        nodes[id].option = Number(e.target.value);
+        focus = id;
+        showHistory = false;
+        arm = null;
+        const where = e.target.closest('section') ? 'section' : 'article';
+        display('Preview updated. No charge.');
+        $(where + ' select[data-option="' + id + '"]').focus({ preventScroll: true });
+      });
+      document.addEventListener('pointerdown', (e) => {
+        moved = false;
+        if (run || e.button !== 0) return;
+        const bar = e.target.closest('.bar'),
+          jack = e.target.closest('[data-jack="-1"]');
+        if (!bar && !jack) return;
+        const el = e.target.closest('[data-id]'),
+          id = el.dataset.id;
+        drag = { id, el, x: e.clientX, y: e.clientY, left: nodes[id].x, top: nodes[id].y, link: !!jack };
+      });
+      document.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const { id, el, x, y, left, top, link } = drag;
+        if (!moved && Math.hypot(x - e.clientX, y - e.clientY) < 5) return;
+        moved = true;
+        if (link) {
+          arm = id;
+          const p = $('#plane').getBoundingClientRect();
+          wire([(e.clientX - p.x) / zoom, (e.clientY - p.y) / zoom]);
+          return;
+        }
+        const n = nodes[id];
+        n.x = Math.max(16, Math.min($('#plane').offsetWidth - 287, left + (e.clientX - x) / zoom));
+        n.y = Math.max(
+          16,
+          Math.min($('#plane').offsetHeight - el.offsetHeight - 16, top + (e.clientY - y) / zoom),
+        );
+        el.style.left = n.x + 'px';
+        el.style.top = n.y + 'px';
+        wire();
+      });
+      document.addEventListener('pointerup', (e) => {
+        if (!drag) return;
+        const { id, link } = drag;
+        drag = null;
+        if (!moved) return;
+        if (!link) {
+          inspect(id);
+          return;
+        }
+        const dest = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-id]');
+        if (dest) {
+          const target = dest.dataset.id,
+            n = nodes[target],
+            slot = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-jack]')?.dataset.jack;
+          if (n.ins.length)
+            return connect(
+              id,
+              target,
+              slot >= 0 ? Number(slot) : n.ins.includes(null) ? n.ins.indexOf(null) : 0,
+            );
+        }
+        arm = null;
+        wire();
+      });
+      document.addEventListener('pointercancel', () => {
+        drag = null;
+        arm = null;
+        wire();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !run) {
+          arm = drag = null;
+          display('Connection canceled.');
+        }
+      });
+      addEventListener('resize', () => {
+        if (vertical !== narrow()) {
+          vertical = narrow();
+          arrange();
+        } else resize();
+      });
+      library();
+      initial();
+    </script>
+  </body>
+</html>
