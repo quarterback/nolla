@@ -5,11 +5,14 @@ export const esc=s=>md.utils.escapeHtml(String(s??''))
 const prose=s=>s?md.render(s):''
 export const source=s=>mediaURL(s)||(/^blob:/.test(s)?s:'')
 const img=(s,a,more='')=>source(s)?'<img src="'+esc(source(s))+'" alt="'+esc(a)+'" loading="lazy"'+more+'>':''
-const facts=p=>[p.place,p.when].map(s=>String(s||'').trim()).filter(Boolean).join(', ')
 
 // A title carries its year, the way a work is captioned: Title (2023). The
 // year is the last one in the project's date.
 export const year=p=>(String(p.when||'').match(/\b(19|20)\d\d\b/g)||[]).pop()
+const facts=p=>{
+  const when=String(p.when||'').trim()
+  return [String(p.place||'').trim(),when===year(p)?'':when].filter(Boolean).join(', ')
+}
 const dated=p=>esc(p.title)+(year(p)?' <span class="yr">('+year(p)+')</span>':'')
 
 function film(url,title,poster){
