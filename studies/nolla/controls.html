@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>nolla · 0003 · Watch mode</title>
+    <link rel="stylesheet" href="fonts.css" />
+    <style>
+      :root {
+        --lime: #d8ff00;
+        --ink: #1c0a73;
+        --paper: #fdffe8;
+        --mono: SpaceMono, monospace;
+        --heavy: Unbounded, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--lime);
+        color: var(--ink);
+        font:
+          500 clamp(17px, 1.55vw, 32px) / 1.24 SpaceGrotesk,
+          sans-serif;
+      }
+      main {
+        max-width: 1950px;
+        margin: auto;
+        padding: 2vw 3.4vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 100svh;
+        gap: 1.6vw;
+      }
+      button,
+      input {
+        cursor: pointer;
+        accent-color: var(--ink);
+      }
+      button {
+        border: 0;
+        background: none;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px double currentColor;
+        outline-offset: 4px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      fieldset {
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      .row,
+      header,
+      .tools,
+      .choice,
+      .tick,
+      .source {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1em;
+      }
+      .m,
+      header,
+      small,
+      .source {
+        font: 400 clamp(13px, 1.15vw, 22px) / 1.35 var(--mono);
+      }
+      .logo {
+        font: 800 clamp(24px, 2.25vw, 42px) / 1 var(--heavy);
+        letter-spacing: -0.04em;
+      }
+      .under,
+      summary {
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .under:hover,
+      .under:focus-visible {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      h1 {
+        font: 800 clamp(32px, 3.35vw, 65px) / 1.22 var(--heavy);
+        letter-spacing: -0.03em;
+        border-top: 4px solid;
+        border-bottom: 2px solid;
+        padding: 1.35vw 0;
+      }
+      h1 button {
+        border-bottom: 0.065em solid;
+        line-height: 1.11;
+        letter-spacing: inherit;
+      }
+      h1 button[aria-pressed='true'],
+      h1 button:hover {
+        background: var(--ink);
+        color: var(--lime);
+        box-shadow: 0 0 0 0.045em var(--ink);
+      }
+      h1 button[aria-pressed='true'] {
+        border-color: transparent;
+      }
+      .grid,
+      footer {
+        display: grid;
+        grid-template-columns: 56fr 44fr;
+        gap: 4vw;
+      }
+      .grid {
+        flex: 1;
+        align-items: stretch;
+      }
+      .answer {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.5vw;
+        padding: 0.1em 0;
+      }
+      h2 {
+        font: 800 clamp(30px, 3.12vw, 61px) / 1.11 var(--heavy);
+        letter-spacing: -0.03em;
+        text-wrap: pretty;
+      }
+      h3,
+      legend {
+        font-weight: 700;
+        font-size: clamp(20px, 1.9vw, 37px);
+        letter-spacing: -0.03em;
+      }
+      legend {
+        padding-bottom: 0.5em;
+      }
+      .source {
+        padding: 0.65em 0;
+        border-top: 1px solid;
+      }
+      .source span {
+        flex-shrink: 0;
+      }
+      .source b {
+        text-align: right;
+      }
+      form {
+        border-left: 1px solid;
+        padding-left: 3vw;
+        display: flex;
+        flex-direction: column;
+        gap: 1.4vw;
+      }
+      input {
+        width: 1em;
+        height: 1em;
+        margin: 0;
+        flex-shrink: 0;
+        font: inherit;
+      }
+      .tick,
+      .choice {
+        justify-content: flex-start;
+        padding: 0.45em 0;
+        gap: 0.6em;
+        cursor: pointer;
+      }
+      .choice {
+        border-top: 1px solid;
+      }
+      .choice:has(:checked) {
+        font-weight: 700;
+      }
+      .choice:hover,
+      .tick:hover {
+        background: var(--paper);
+      }
+      .choice small {
+        margin-left: auto;
+        white-space: nowrap;
+      }
+      .settings {
+        border-top: 2px solid;
+        padding-top: 0.3em;
+      }
+      .settings .tick + .tick {
+        font: 400 clamp(13px, 1.1vw, 22px) var(--mono);
+        margin-left: 2.5em;
+      }
+      footer {
+        border-top: 3px solid;
+        padding-top: 1.4vw;
+        align-items: center;
+      }
+      .run {
+        font: 800 clamp(16px, 1.6vw, 32px) / 1.25 var(--heavy);
+        letter-spacing: -0.02em;
+        padding: 1em 1.1em;
+        color: var(--lime);
+        background: var(--ink);
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6em;
+      }
+      .run:not(:disabled):hover {
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .tools {
+        gap: 1.8em;
+      }
+      .tag {
+        display: inline-block;
+        font: 700 clamp(12px, 1vw, 20px) / 1.3 var(--mono);
+        text-transform: uppercase;
+        transform: rotate(-3deg);
+        border: 2px solid;
+        padding: 0.2em 0.65em;
+      }
+      .watch {
+        background: var(--ink);
+        color: var(--lime);
+      }
+      .watch .run {
+        background: var(--lime);
+        color: var(--ink);
+      }
+      .watch .run.out {
+        color: var(--lime);
+        background: transparent;
+        box-shadow: inset 0 0 0 2px currentColor;
+      }
+      .watch .run.out:hover {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .slip {
+        align-self: center;
+        background: var(--paper);
+        color: var(--ink);
+        transform: rotate(-1deg);
+        padding: 2.2vw 2.7vw;
+        box-shadow: 0.28vw 0.35vw 0 var(--lime);
+        margin: 0.8vw;
+        position: relative;
+      }
+      .slip:before,
+      .slip:after {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 0;
+        right: 0;
+        height: 10px;
+        background: radial-gradient(circle, var(--ink) 0 4px, transparent 4.5px) 0 0/15px 10px;
+      }
+      .slip:after {
+        top: auto;
+        bottom: -5px;
+      }
+      .slip h2 {
+        font-size: clamp(24px, 2.7vw, 53px);
+        margin: 0.9em 0;
+      }
+      .slip p {
+        padding: 1em 0;
+      }
+      .slip .source:last-child {
+        border-top: 2px dashed;
+      }
+      .amount {
+        font: 800 clamp(44px, 5.55vw, 106px) / 1.15 var(--heavy);
+        letter-spacing: -0.05em;
+      }
+      .queue {
+        padding: 0.4vw 0;
+      }
+      .queue .source {
+        font-size: clamp(12px, 1.02vw, 20px);
+      }
+      .queue .current {
+        background: var(--lime);
+        color: var(--ink);
+        padding-inline: 0.6em;
+      }
+      .stack {
+        display: grid;
+        gap: 1.1em;
+      }
+      .watch h1 {
+        font-size: clamp(28px, 3.2vw, 62px);
+      }
+      #status {
+        position: absolute;
+        clip-path: inset(50%);
+        height: 1px;
+        width: 1px;
+        overflow: hidden;
+      }
+      summary {
+        width: max-content;
+        padding: 8px 0;
+      }
+      details {
+        margin-top: 0.7em;
+      }
+      details[open] summary {
+        margin-bottom: 1em;
+      }
+      .fine {
+        margin-top: 0.5em;
+      }
+      @media (max-width: 800px) {
+        main {
+          padding: 18px 16px;
+          gap: 20px;
+          justify-content: flex-start;
+        }
+        .grid,
+        footer {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+        .grid {
+          flex: 0;
+        }
+        h1 {
+          padding: 12px 0;
+          font-size: clamp(21px, 5.6vw, 33px);
+          line-height: 1.32;
+          border-top: 3px solid;
+        }
+        h1 br {
+          display: none;
+        }
+        header,
+        .m,
+        small,
+        .source {
+          font-size: 12px;
+        }
+        .logo {
+          font-size: 20px;
+        }
+        h2 {
+          font-size: clamp(23px, 5.4vw, 36px);
+        }
+        form {
+          border: 0;
+          border-top: 2px solid;
+          padding: 14px 0 0;
+          gap: 15px;
+        }
+        .tools {
+          gap: 12px;
+        }
+        .answer {
+          gap: 16px;
+        }
+        .source {
+          align-items: baseline;
+          gap: 0.65em;
+        }
+        .source span {
+          max-width: 47%;
+          flex-shrink: 1;
+        }
+        .choice,
+        .tick {
+          min-height: 42px;
+        }
+        .slip {
+          padding: 21px 16px;
+          margin: 5px;
+        }
+        footer {
+          padding-top: 15px;
+          gap: 12px;
+        }
+        .run {
+          padding: 14px;
+        }
+        .watch .grid {
+          gap: 24px;
+        }
+        .watch h1 {
+          font-size: 24px;
+        }
+        .watch .amount {
+          font-size: 42px;
+        }
+        .queue .source {
+          font-size: 11px;
+        }
+      }
+
+      .run small {
+        white-space: nowrap;
+      }
+      @media (max-width: 800px) {
+        main {
+          padding: 14px 16px;
+          gap: 14px;
+        }
+        .grid,
+        .watch .grid {
+          gap: 15px;
+        }
+        .answer,
+        form {
+          gap: 11px;
+        }
+        .slip {
+          padding: 16px 15px;
+        }
+        .slip h2 {
+          margin: 0.52em 0;
+        }
+        .source {
+          padding: 0.52em 0;
+        }
+        .watch h1 {
+          font-size: 21px;
+        }
+        .watch .amount {
+          font-size: 34px;
+        }
+        .watch .answer p {
+          font-size: 15px;
+        }
+        .watch footer {
+          gap: 9px;
+        }
+        .settings .tick + .tick {
+          font-size: 12px;
+          min-height: 30px;
+        }
+        form > p {
+          display: none;
+        }
+        .run {
+          font-size: 15px;
+        }
+        h1 {
+          font-size: clamp(19px, 5vw, 32px);
+        }
+        legend {
+          padding-bottom: 0.2em;
+        }
+        .choice {
+          min-height: 38px;
+        }
+        footer {
+          padding-top: 11px;
+        }
+        .run {
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app"></main>
+    <div id="status" role="status"></div>
+    <script>
+      // The two fixtures stand in for prompt-specific option sets. File scope and prices stay in the runner.
+      const files = {
+        before: {
+          name: 'Move-in · p. 2',
+          path: 'move-in.pdf',
+          page: 2,
+          quote: 'Worn patch by the door',
+        },
+        after: {
+          name: 'Move-out · p. 4',
+          path: 'move-out.pdf',
+          page: 4,
+          quote: 'Carpet wear by the door',
+        },
+        receipt: { name: 'Deposit receipt', path: 'deposit.pdf', page: 1, quote: 'Deposit paid · $900' },
+        statement: {
+          name: 'Final statement',
+          path: 'statement.pdf',
+          page: 1,
+          quote: 'Carpet · $300 / Held · $900',
+        },
+      };
+      const prompts = {
+        wear: {
+          text: 'carpet wear',
+          control: 'Which reports count?',
+          options: [
+            [
+              'Compare both dates',
+              ['before', 'after'],
+              'Both reports describe wear by the door. Neither identifies the exact patch.',
+            ],
+            ['Move-in only', ['before'], 'The first report mentions a worn patch by the door.'],
+            [
+              'Move-out only',
+              ['after'],
+              'The final report records wear by the door. It gives no date for when the wear began.',
+            ],
+          ],
+        },
+        deposit: {
+          text: 'whole deposit',
+          control: 'Which amount should the answer cover?',
+          options: [
+            [
+              'Unexplained amount',
+              ['receipt', 'statement'],
+              'The statement lists $300 for carpet wear. That leaves $600 of the $900 deposit unexplained.',
+            ],
+            ['Amount withheld', ['statement'], 'The final statement says the landlord kept $900.'],
+            ['Carpet charge', ['statement'], 'The landlord listed $300 for the carpet.'],
+          ],
+        },
+      };
+      const app = document.querySelector('#app');
+      let topic, selected, quote, pin, balance, queue, index, ledger, last, mode, paid;
+      function reset() {
+        topic = 'wear';
+        selected = 0;
+        quote = true;
+        pin = false;
+        balance = 4817;
+        queue = [];
+        index = 0;
+        ledger = [];
+        last = null;
+        mode = 'edit';
+        paid = 0;
+        draw();
+      }
+      const current = () => prompts[topic].options[selected];
+      const price = () => current()[1].length * 80 + 23;
+      const header = () =>
+        '<header><button data-action="reset" aria-label="nolla, start over" class="logo">nolla</button><div class="tools"><button class="under" data-action="reset">Start over</button><b>' +
+        balance.toLocaleString('en-US') +
+        ' tkn</b></div></header>';
+      const button = (action, text, cost, cls = '') =>
+        '<button type="button" class="run ' +
+        cls +
+        '" data-action="' +
+        action +
+        '">' +
+        text +
+        '<small>' +
+        cost +
+        '</small></button>';
+      const row = (a, b, cls = '') =>
+        '<div class="source ' + cls + '"><span>' + a + '</span><b>' + b + '</b></div>';
+      function history() {
+        return ledger.length
+          ? '<details class="m"><summary>Call record (' +
+              ledger.length +
+              ')</summary>' +
+              ledger.map((r) => row(r.label, r.status + ' · ' + r.charged + ' tkn')).join('') +
+              '</details>'
+          : '';
+      }
+      function edit() {
+        const term = (k) =>
+          '<button data-action="' +
+          k +
+          '" aria-pressed="' +
+          (k === topic) +
+          '">' +
+          prompts[k].text +
+          '</button>';
+        const [, ids, answer] = current();
+        const sources = ids
+          .map((id) => row(files[id].name, quote ? '“' + files[id].quote + '”' : 'On file'))
+          .join('');
+        const options = prompts[topic].options
+          .map(
+            ([name, ids], i) =>
+              '<label class="choice"><input type="radio" name="option" value="' +
+              i +
+              '" ' +
+              (i === selected ? 'checked' : '') +
+              '>' +
+              name +
+              '<small>' +
+              ids.length +
+              (ids.length === 1 ? ' page' : ' pages') +
+              '</small></label>',
+          )
+          .join('');
+        const tick = (key, text, checked) =>
+          '<label class="tick"><input type="checkbox" name="' +
+          key +
+          '" ' +
+          (checked ? 'checked' : '') +
+          '>' +
+          text +
+          '</label>';
+        return (
+          '<h1>My landlord kept my ' +
+          term('deposit') +
+          ' <br>for ' +
+          term('wear') +
+          '. Can they do that?</h1>' +
+          '<section class="grid"><div class="answer"><div class="row m"><span>' +
+          (last?.id === signature() ? 'Answer' : 'Preview') +
+          '</span><span>' +
+          (last?.id === signature() ? last.cost + ' tkn spent' : '0 tkn') +
+          '</span></div><h2>' +
+          answer +
+          '</h2><div>' +
+          sources +
+          row('Lease.pdf', 'Access blocked') +
+          '</div></div>' +
+          '<form><fieldset><legend>' +
+          prompts[topic].control +
+          '</legend>' +
+          options +
+          '</fieldset><div class="settings">' +
+          tick('quote', 'Quote the records', quote) +
+          tick('pin', 'Keep this setting for the session', pin) +
+          '</div><p class="m">Tap a phrase in the question to change focus.</p></form></section>' +
+          '<footer><div><h3>“Double-check for a better answer.”</h3><p class="m fine">The agent proposes to reopen ' +
+          (ids.length === 2 ? 'both pages.' : 'the page.') +
+          ' ' +
+          (price() - 23) +
+          ' tkn to read, 23 tkn to write.</p></div>' +
+          button('watch', 'Watch each step', 'Up to ' + price() + ' tkn') +
+          '</footer>' +
+          history()
+        );
+      }
+      function signature() {
+        return [topic, selected, quote].join('/');
+      }
+      function plan() {
+        queue = current()[1].map((id) => ({ tool: 'read_file', id, label: files[id].name, price: 80 }));
+        queue.push({ tool: 'write_answer', label: 'Write answer', price: 23 });
+        index = 0;
+        paid = 0;
+        mode = 'watch';
+      }
+      function watch() {
+        const step = queue[index],
+          file = files[step.id],
+          read = step.tool === 'read_file';
+        const stage = queue
+          .map((a, i) =>
+            row(
+              a.label,
+              a.status ? a.status + ' · ' + a.charged + ' tkn' : a.price + ' tkn',
+              index === i ? 'current' : '',
+            ),
+          )
+          .join('');
+        let receipt = read
+          ? '<h2>' +
+            file.path +
+            '<br>Page ' +
+            file.page +
+            '</h2>' +
+            row('On file', '“' + file.quote + '”') +
+            row('Last read', 'Call 0003') +
+            row('File version', 'Unchanged')
+          : '<h2>' +
+            current()[2] +
+            '</h2>' +
+            row('Records', current()[1].length) +
+            row('Quotations', quote ? 'Included' : 'Off') +
+            row('Lease.pdf', 'Blocked');
+        return (
+          '<h1>“Double-check for a better answer.”</h1><section class="grid"><div class="slip"><div class="row m"><b>' +
+          step.tool +
+          '</b><span class="tag">Awaiting approval</span></div>' +
+          receipt +
+          row('Proposed charge', step.price + ' tkn') +
+          '</div>' +
+          '<div class="answer"><div class="row m"><span>Watch mode &nbsp; ' +
+          (index + 1) +
+          ' / ' +
+          queue.length +
+          '</span><button data-action="stop" class="under">Stop here</button></div><div><div class="amount">' +
+          step.price +
+          ' tkn</div><p>' +
+          (read
+            ? 'The agent wants to read this page again. The copy on file has the same text.'
+            : 'The agent will write from the selected records. Your file permissions stay in place.') +
+          '</p></div><div class="queue">' +
+          stage +
+          row('Spent this attempt', paid + ' tkn') +
+          '</div></div></section>' +
+          '<footer>' +
+          button('veto', read ? 'Use saved copy' : 'Veto answer', '0 tkn', 'out') +
+          button('allow', read ? 'Allow this read' : 'Allow answer', step.price + ' tkn') +
+          '</footer>'
+        );
+      }
+      // A decision is bound to one step. A rejected read leaves the existing copy available.
+      function decide(approve) {
+        const step = queue[index];
+        if (!step || step.status || mode !== 'watch') return;
+        if (approve && step.price > balance) return;
+        const write = step.tool === 'write_answer';
+        const charged = approve ? step.price : 0;
+        step.status = approve ? (write ? 'Written' : 'Read again') : 'Vetoed';
+        step.charged = charged;
+        balance -= charged;
+        paid += charged;
+        ledger.push({ ...step });
+        if (write) {
+          if (approve) last = { id: signature(), cost: paid };
+          mode = 'receipt';
+        } else index++;
+      }
+      function receipt() {
+        const final = queue[queue.length - 1],
+          written = final.status === 'Written';
+        const text = written ? current()[2] : 'The agent stopped before writing a new answer.';
+        return (
+          '<h1>' +
+          (written ? 'Answer' : 'Stopped') +
+          ' · ' +
+          prompts[topic].text +
+          '</h1><section class="grid"><div class="answer"><h2>' +
+          text +
+          '</h2><div>' +
+          (written && quote
+            ? current()[1]
+                .map((id) => row(files[id].name, '“' + files[id].quote + '”'))
+                .join('')
+            : '') +
+          '</div></div><div class="slip"><div class="m">Call 0003 · this attempt</div><h2>' +
+          paid +
+          ' tkn</h2>' +
+          queue
+            .map((r) => row(r.label, (r.status || 'Skipped') + ' · ' + (r.charged || 0) + ' tkn'))
+            .join('') +
+          row('Balance', balance.toLocaleString('en-US') + ' tkn') +
+          '</div></section><footer><div class="m">Lease.pdf · access blocked</div>' +
+          button('edit', 'Return to the question', '0 tkn') +
+          '</footer>'
+        );
+      }
+      function draw(message = '') {
+        document.body.classList.toggle('watch', mode === 'watch');
+        app.innerHTML = header() + { edit, watch, receipt }[mode]();
+        if (mode === 'watch' && balance < queue[index].price) {
+          const b = app.querySelector('[data-action="allow"]');
+          b.disabled = true;
+          b.textContent = 'Insufficient tokens';
+        }
+        document.querySelector('#status').textContent = message;
+      }
+      app.addEventListener('change', (e) => {
+        const { name, checked, value } = e.target;
+        if (name === 'option') selected = Number(value);
+        if (name === 'quote') quote = checked;
+        if (name === 'pin') pin = checked;
+        draw(current()[2]);
+        app
+          .querySelector('input[name="' + name + '"]' + (name === 'option' ? ':checked' : ''))
+          .focus({ preventScroll: true });
+      });
+      app.addEventListener('click', (e) => {
+        const action = e.target.closest('[data-action]')?.dataset.action;
+        if (!action) return;
+        if (action === 'reset') {
+          reset();
+          scrollTo(0, 0);
+          return;
+        }
+        if (Object.hasOwn(prompts, action) && action !== topic) {
+          topic = action;
+          selected = 0;
+          if (!pin) quote = true;
+        }
+        if (action === 'watch') plan();
+        if (action === 'stop') mode = 'receipt';
+        if (action === 'allow' || action === 'veto') decide(action === 'allow');
+        if (action === 'edit') mode = 'edit';
+        draw(mode === 'watch' ? queue[index].label + ' awaiting approval' : current()[2]);
+        scrollTo(0, 0);
+      });
+      reset();
+    </script>
+  </body>
+</html>
