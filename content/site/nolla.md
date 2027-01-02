@@ -18,6 +18,9 @@ sections:
       - src: /uploads/nolla-gloss.png
         alt: "The same call set as a large text. Three phrases in the agent's reply are struck through and carry a charge in tokens. The agent's operations run down the left margin and the desk's notes down the right. The manager's decision overlaps the bottom of the text."
         caption: The same call as a text with its margins.
+      - src: /uploads/nolla-manager.png
+        alt: "The manager screen for the same call. Three questions are set large with their choices: what went wrong, what did it cost you and what would make it right. The manager's checks of each claim run down the left margin. A decision receipt stamped partly approved returns 14 of 183 tokens and gives 0 tokens for a filing fee and a day off work."
+        caption: The manager asks three questions and returns 14 of 183 tokens.
 ---
 > LLMs are basically macrotransaction gaming engines where you grind tokens to try to get tools or builds like a claw machine. you don’t buy skins you buy attempts at outcomes.
 
