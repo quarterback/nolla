@@ -3,6 +3,9 @@ title: Death to UX
 subhead: "A public discussion about the harm designers can cause."
 slug: death-to-ux
 format: project
+worksLine: "A participatory exhibition on designers’ responsibility for harm"
+worksCredit: "Pacific Northwest College of Art, Portland"
+worksOrder: "death-to-ux-writing.jpg, death-to-ux-users.jpg, death-to-ux.jpg, death-to-ux-room.jpg, death-to-ux-flyer.jpg"
 medium: Participatory exhibition
 related: the-hidden-cost-of-everything, manipulation-engineering
 place: PNCA, Lemelson Innovation Space, Portland

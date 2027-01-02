@@ -3,6 +3,8 @@ title: Pensulo
 subhead: "A deck of 47 cards for working through a creative block."
 slug: pensulo
 format: project
+worksLine: "A deck of 47 prompts for working through a creative block"
+worksCredit: "Printed cards"
 medium: Printed card deck
 related: a-parliament-of-neighbors
 place: Printed card deck

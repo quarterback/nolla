@@ -3,6 +3,9 @@ title: PDX Digital Corps
 subhead: "Volunteer teams took on six projects for Oregon organizations."
 slug: pdx-digital-corps
 format: project
+worksLine: "An experiment in organizing volunteers to build public technology in Oregon"
+worksCredit: "Portland"
+worksOrder: "pdx-digital-corps-finale.jpg, pdx-digital-corps-mark.jpg"
 medium: Civic experiment
 related: design-for-the-public, a-parliament-of-neighbors
 place: Portland

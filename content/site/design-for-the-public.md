@@ -3,6 +3,9 @@ title: Design for the Public
 subhead: "A two-day gathering for people who design public services."
 slug: design-for-the-public
 format: project
+worksLine: "Two days of workshops and peer critiques on the design of public services"
+worksCredit: "With Technologists for the Public Good, Portland"
+worksOrder: "design-for-the-public.jpg, design-for-the-public-program.jpg, design-for-the-public-panel.jpg, design-for-the-public-talk.jpg, design-for-the-public-room.jpg"
 medium: Conference
 related: years-ahead, aggregate, pdx-digital-corps
 place: Revolution Hall and the Wacom Experience Center, Portland
