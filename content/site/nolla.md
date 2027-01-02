@@ -7,20 +7,17 @@ worksCredit: Software fiction
 when: "2026"
 subhead: An experimental interface for the operation of large language models
 description: A language model modified to expose its consumption of tokens, restricted to a finite set of operations via MCP and equipped with a mechanism for disputing the cost of unsuccessful requests.
-cover: /uploads/nolla-mother.png
-coverAlt: "A nolla chat screen. The question reads: My mom fell twice this month. Should she move in with us? The reply says yes and lists changes to make at home. A line below reads: asked you 0 questions."
-caption: The reply says yes. It asked nothing first.
+cover: /uploads/nolla-record.png
+coverAlt: "A nolla screen for one call about a rental deposit. On the left is the agent's reply with three phrases underlined and a note on each. On the right is a table of the agent's operations with a result, a kind of evidence and a charge in tokens for each. One operation, reading a file, is stopped. Below are a button to speak to a manager and the manager's decision."
+caption: One call, shown as what the agent said, what the agent did and what each step was charged.
 sections:
   - kind: narrative
     body: true
   - kind: gallery
     items:
-      - src: /uploads/nolla-settlement.png
-        alt: "A nolla chat screen. The question reads: Should I take the settlement or go to court? The reply says it depends on several factors and lists four."
-        caption: The reply lists what the answer depends on.
-      - src: /uploads/nolla-deposit.png
-        alt: "A nolla chat screen. The question reads: My landlord kept my whole deposit for carpet wear. Can they do that? The reply offers a letter with blanks for the landlord, the amount, the state law and the date."
-        caption: The reply is a letter. The facts it needs are blanks.
+      - src: /uploads/nolla-gloss.png
+        alt: "The same call set as a large text. Three phrases in the agent's reply are struck through and carry a charge in tokens. The agent's operations run down the left margin and the desk's notes down the right. The manager's decision overlaps the bottom of the text."
+        caption: The same call as a text with its margins.
 ---
 > LLMs are basically macrotransaction gaming engines where you grind tokens to try to get tools or builds like a claw machine. you don’t buy skins you buy attempts at outcomes.
 
