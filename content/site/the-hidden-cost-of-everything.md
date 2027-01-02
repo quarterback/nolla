@@ -4,7 +4,7 @@ subhead: "A zine about who pays for someone else’s convenience."
 slug: the-hidden-cost-of-everything
 format: project
 worksTitle: "The Hidden Cost of Everything"
-worksLine: "Decentering the User Experience"
+worksLine: "A zine on decentering the user experience"
 worksCredit: "Zine"
 frontCover: "/uploads/the-hidden-cost-of-everything.png"
 frontAlt: "Black cover of The Hidden Cost of Everything with yellow lettering."

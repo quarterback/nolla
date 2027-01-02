@@ -19,7 +19,6 @@ mkdirSync('.build',{recursive:true})
 await build({entryPoints:['editor/generate.js'],outfile:'.build/generate.cjs',bundle:true,platform:'node',define,logLevel:'warning'})
 execFileSync('node',['.build/generate.cjs','dist/_site'],{stdio:'inherit'})
 copyFileSync('editor/site.css','dist/site.css')
-copyFileSync('editor/works.css','dist/works.css')
 // The editor: one page with its script and styles inside it.
 const js=(await build({entryPoints:['editor/app.js'],bundle:true,write:false,minify:true,target:'es2022',define,logLevel:'warning'})).outputFiles[0].text
 const hash=createHash('sha256').update(js).digest('base64')
