@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    nolla · 0003
+  </title>
+  <link rel="stylesheet" href="fonts.css" /><style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --ink: #1c0a73;
+      --paper: #fdffe8;
+      --lime: #d8ff00;
+      --orange: #ff673c;
+      --mono: SpaceMono, monospace;
+      --display: Unbounded, sans-serif;
+      --text: SpaceGrotesk, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--lime);
+      color: var(--ink);
+      font: 500 1.5vw/1.16 var(--text);
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      padding: 0;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    button:focus-visible {
+      outline: 4px double currentColor;
+      outline-offset: 4px;
+    }
+    .m,
+    small,
+    header {
+      font: 400 1.12vw/1.35 var(--mono);
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    #page {
+      padding: 1.9vw 3.35vw 1.9vw;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    header,
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6em;
+    }
+    header {
+      font-size: 1.2vw;
+    }
+    .logo {
+      font: 800 2.25vw/0.95 var(--display);
+      letter-spacing: -0.035em;
+    }
+    header .line {
+      gap: 1.7vw;
+    }
+    .link {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    .link:hover {
+      background: var(--ink);
+      color: var(--lime);
+    }
+    .balance {
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65em;
+    }
+    .meter {
+      height: 1em;
+      width: 6vw;
+      background: repeating-linear-gradient(90deg, var(--ink) 0 0.24vw, transparent 0.24vw 0.39vw);
+      position: relative;
+    }
+    .meter:after {
+      content: '';
+      position: absolute;
+      right: 0;
+      height: 100%;
+      width: var(--spent);
+      background: var(--lime);
+      opacity: 0.75;
+    }
+    .title {
+      border-top: 0.24vw solid;
+      margin: 1.5vw 0 0;
+      padding: 1.3vw 0 1.45vw;
+      border-bottom: 0.14vw solid;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+    }
+    h1 {
+      font: 800 3.24vw/1.06 var(--display);
+      letter-spacing: -0.02em;
+    }
+    .title small {
+      text-align: right;
+      flex: none;
+    }
+    .stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 30% 24.5% 45.5%;
+      grid-template-rows: repeat(3, 11vw);
+      row-gap: 1.6vw;
+      margin: 2.1vw 0;
+      align-items: center;
+    }
+    .item {
+      grid-column: 1;
+      position: relative;
+      display: block;
+      width: 92%;
+      margin-left: 1.1vw;
+      transform: rotate(var(--tilt));
+      transition: transform 0.18s;
+    }
+    .item:hover .subject {
+      text-decoration: underline;
+    }
+    .doc {
+      position: relative;
+      width: 100%;
+      padding: 0.95vw 1.5vw 1.1vw;
+      background: var(--paper);
+      box-shadow: 0.24vw 0.31vw 0 var(--ink);
+      display: block;
+    }
+    .doc:before,
+    .doc:after {
+      content: '';
+      background: radial-gradient(circle at 50% 50%, var(--lime) 0 0.18vw, transparent 0.195vw) 0 0/0.7vw
+        0.71vw;
+      position: absolute;
+      left: 0.12vw;
+      top: 0.1vw;
+      bottom: 0.1vw;
+      width: 0.7vw;
+    }
+    .doc:after {
+      right: 0.12vw;
+      left: auto;
+    }
+    .doc .line {
+      border-bottom: 1px solid;
+      padding-bottom: 0.45vw;
+      font: 700 0.98vw/1.3 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.035em;
+    }
+    .doc .subject {
+      display: block;
+      font: 700 1.85vw/1.1 var(--text);
+      letter-spacing: -0.02em;
+      margin: 0.8vw 0 0.55vw;
+    }
+    .doc .tail {
+      font: 400 1.02vw/1.2 var(--mono);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bar {
+      height: 1.2vw;
+      width: 5.6vw;
+      background: repeating-linear-gradient(
+        90deg,
+        currentColor 0 0.14vw,
+        transparent 0.14vw 0.26vw,
+        currentColor 0.26vw 0.33vw,
+        transparent 0.33vw 0.4vw,
+        currentColor 0.4vw 0.7vw,
+        transparent 0.7vw 0.8vw,
+        currentColor 0.8vw 0.88vw,
+        transparent 0.88vw 1vw
+      );
+    }
+    .item.off .doc {
+      background: transparent;
+      box-shadow: none;
+      outline: 0.13vw dashed;
+      outline-offset: -0.13vw;
+    }
+    .item.off .doc:before,
+    .item.off .doc:after {
+      display: none;
+    }
+    .priv {
+      margin-top: 0.9vw;
+      transform: rotate(-1deg);
+    }
+    .folder {
+      position: relative;
+      display: block;
+      background: var(--ink);
+      color: var(--paper);
+      box-shadow: 0.25vw 0.28vw 0 #8fa400;
+      padding: 1.15vw 1.55vw;
+    }
+    .folder:before {
+      content: '';
+      position: absolute;
+      top: -1.12vw;
+      left: 0;
+      height: 1.2vw;
+      width: 39%;
+      background: var(--ink);
+      clip-path: polygon(0 0, 83% 0, 100% 100%, 0 100%);
+    }
+    .folder b {
+      font: 800 1.8vw/1.3 var(--display);
+      letter-spacing: -0.04em;
+    }
+    .folder .m {
+      display: block;
+      margin-top: 0.7vw;
+      color: var(--lime);
+    }
+    .lock {
+      width: 1.8vw;
+      height: 2vw;
+      color: var(--lime);
+      margin-right: 0.8vw;
+    }
+    .port {
+      position: absolute;
+      display: block;
+      z-index: 4;
+      width: 2.1vw;
+      height: 2.1vw;
+      background: var(--ink);
+      border: 0.18vw solid var(--ink);
+      box-shadow: inset 0 0 0 0.33vw var(--lime);
+      border-radius: 50%;
+      top: 50%;
+      transform: translate(50%, -50%);
+      right: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+    .item .port {
+      box-shadow:
+        0 0 0 0.14vw var(--paper),
+        inset 0 0 0 0.32vw var(--paper);
+    }
+    .off .port,
+    .open .port {
+      background: var(--lime);
+    }
+    .port.hit {
+      outline: 0.25vw dashed currentColor;
+      outline-offset: 0.45vw;
+    }
+    .claim {
+      position: relative;
+      grid-column: 3;
+      text-align: left;
+      width: 100%;
+    }
+    .claim .port {
+      right: auto;
+      left: -2.35vw;
+      transform: translate(-50%, -50%);
+    }
+    .claim h2,
+    .big {
+      font: 800 3.06vw/1.04 var(--display);
+      letter-spacing: -0.02em;
+    }
+    .claim h2 {
+      max-width: 42vw;
+    }
+    .claim .m {
+      display: block;
+      margin-top: 0.58vw;
+    }
+    .claim .under {
+      display: inline-block;
+      border-bottom: 0.17vw solid;
+      line-height: 1.15;
+    }
+    .claim:hover .under {
+      background: var(--ink);
+      color: var(--lime);
+    }
+    .claim.open h2 {
+      font-weight: 700;
+      font-family: var(--text);
+      font-size: 3.8vw;
+    }
+    .charge {
+      display: inline-block;
+      background: var(--paper);
+      color: var(--ink);
+      font: 700 1.27vw/1.3 var(--mono);
+      padding: 0.3vw 0.8vw;
+      transform: rotate(-6deg);
+      vertical-align: 0.45em;
+      letter-spacing: 0;
+      box-shadow: 0.14vw 0.14vw 0 var(--ink);
+      margin-left: 0.55em;
+      cursor: grab;
+      touch-action: none;
+    }
+    .charge:hover {
+      transform: rotate(2deg);
+    }
+    .debate {
+      position: relative;
+      display: inline-block;
+    }
+    .debate:before {
+      content: '';
+      position: absolute;
+      inset: 0 -0.04em;
+      border-bottom: 0.065em solid var(--ink);
+      bottom: 45%;
+      transform: rotate(-2deg);
+      pointer-events: none;
+    }
+    .wires {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .patch {
+      position: absolute;
+      left: 30%;
+      width: 20%;
+      top: 50%;
+      text-align: center;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .patch span {
+      display: inline-block;
+      background: var(--lime);
+      font: 700 1.08vw/1.32 var(--mono);
+      padding: 0.24em 0.55em;
+    }
+    .patch span.block {
+      background: var(--ink);
+      color: var(--lime);
+      transform: rotate(-4deg);
+    }
+    .patch em {
+      font-weight: 400;
+      font-style: normal;
+    }
+    .bottom {
+      display: grid;
+      grid-template-columns: 51.5% 1fr;
+      gap: 3.3%;
+      border-top: 0.17vw solid;
+      padding-top: 1.4vw;
+      align-items: stretch;
+    }
+    .offer,
+    .notice {
+      min-height: 7.25vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: start;
+      gap: 0.8vw;
+    }
+    .offer strong,
+    .notice strong {
+      font: 700 1.8vw/1.08 var(--text);
+      letter-spacing: -0.04em;
+    }
+    .btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1vw;
+      background: var(--ink);
+      color: var(--lime);
+      font: 800 1.45vw/1.2 var(--display);
+      letter-spacing: -0.018em;
+      padding: 1.05vw 1.35vw;
+      min-height: 4.1vw;
+    }
+    .btn:hover,
+    .btn.drop {
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: inset 0 0 0 0.15vw var(--ink);
+    }
+    .btn .m {
+      font-weight: 700;
+      font-size: 1.2vw;
+    }
+    .offer .btn {
+      width: 60%;
+    }
+    .offer .line {
+      width: 100%;
+      gap: 2vw;
+      justify-content: start;
+    }
+    .notice {
+      border-left: 1px solid;
+      padding-left: 2.2vw;
+    }
+    .manager {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: start;
+      gap: 0.8vw;
+    }
+    .manager .btn,
+    .outline {
+      width: 100%;
+      box-shadow: inset 0 0 0 0.15vw var(--ink);
+      background: transparent;
+      color: var(--ink);
+    }
+    .manager .btn:hover,
+    .manager .btn.drop,
+    .outline:hover {
+      background: var(--paper);
+    }
+    .manager .btn.drop {
+      outline: 0.3vw dashed var(--ink);
+    }
+    .speaker {
+      width: 1.65vw;
+    }
+    .ghost {
+      position: fixed;
+      z-index: 20;
+      transform: translate(-50%, -50%) rotate(-7deg);
+      background: var(--paper);
+      padding: 0.5em;
+      font: 700 18px var(--mono);
+      box-shadow: 3px 4px 0 var(--ink);
+      pointer-events: none;
+    }
+    .alt {
+      display: grid;
+      grid-template-columns: 49% 1fr;
+      gap: 5%;
+      padding: 2.6vw 0;
+      align-items: center;
+    }
+    .stub {
+      background: var(--paper);
+      padding: 2vw 2.35vw;
+      box-shadow: 0.33vw 0.4vw 0 var(--ink);
+      transform: rotate(-1.6deg);
+      position: relative;
+      margin: 0 1vw;
+    }
+    .stub:after,
+    .stub:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -0.38vw;
+      height: 0.8vw;
+      background: radial-gradient(circle at center, var(--lime) 0 0.38vw, transparent 0.39vw) 0 0/1.1vw
+        0.8vw;
+    }
+    .stub:after {
+      bottom: -0.38vw;
+      top: auto;
+    }
+    .stub p {
+      margin: 1.1vw 0;
+    }
+    .stub .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.3em;
+      border-top: 1px solid;
+      padding: 0.82vw 0;
+    }
+    .stub .row:last-child {
+      border-top: 0.16vw dashed;
+      font-weight: 700;
+    }
+    .stub .bar {
+      width: 9vw;
+      height: 1.8vw;
+    }
+    .alt .big {
+      margin: 1.7vw 0;
+      font-size: 3.4vw;
+    }
+    .alt p {
+      line-height: 1.23;
+      font-size: 1.8vw;
+    }
+    .total {
+      font: 800 5.4vw/1.2 var(--display);
+      letter-spacing: -0.035em;
+      margin: 1.5vw 0;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      width: 100%;
+      font: 700 1.9vw var(--text);
+      letter-spacing: -0.018em;
+      border-top: 1px solid;
+      padding: 0.8vw 0;
+    }
+    .check:before {
+      content: '';
+      width: 1em;
+      height: 1em;
+      border: 0.1em solid var(--ink);
+    }
+    .check[aria-pressed='true']:before {
+      background: var(--ink);
+      box-shadow: inset 0 0 0 0.13em var(--lime);
+    }
+    .check:hover {
+      background: var(--paper);
+    }
+    .stamp {
+      display: inline-block;
+      transform: rotate(5deg);
+      font: 700 1.2vw/1.25 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      outline: 0.18vw solid;
+      padding: 0.24em 0.6em;
+    }
+    .dark {
+      background: var(--ink);
+      color: var(--lime);
+    }
+    .dark .outline,
+    .dark .btn {
+      box-shadow: inset 0 0 0 0.15vw var(--lime);
+      color: var(--lime);
+    }
+    .dark .btn:not(.outline) {
+      background: var(--lime);
+      color: var(--ink);
+    }
+    .dark .btn:hover {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .dark .stub {
+      color: var(--ink);
+      box-shadow: 0.33vw 0.4vw 0 var(--lime);
+    }
+    .dark .stub:before,
+    .dark .stub:after {
+      background: radial-gradient(circle at center, var(--ink) 0 0.38vw, transparent 0.39vw) 0 0/1.1vw
+        0.8vw;
+    }
+    .dark .check:before {
+      border-color: var(--lime);
+    }
+    .dark .check[aria-pressed='true']:before {
+      background: var(--lime);
+      box-shadow: inset 0 0 0 0.13em var(--ink);
+    }
+    .dark .check:hover,
+    .dark .link:hover {
+      background: var(--lime);
+      color: var(--ink);
+    }
+    .dark .meter {
+      filter: invert(1);
+    }
+    #readout {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+    }
+    @media (max-width: 740px) {
+      body {
+        font-size: 16px;
+      }
+      #page {
+        padding: 18px 15px;
+        justify-content: start;
+      }
+      header {
+        font-size: 11px;
+      }
+      .logo {
+        font-size: 20px;
+      }
+      header .line {
+        gap: 12px;
+      }
+      .meter {
+        display: none;
+      }
+      .title {
+        margin-top: 16px;
+        padding: 11px 0 13px;
+        border-top: 2px solid;
+        border-bottom: 1px solid;
+        display: block;
+      }
+      h1 {
+        font-size: 5.3vw;
+        line-height: 1.13;
+        text-wrap: balance;
+      }
+      h1 br {
+        display: none;
+      }
+      .title small {
+        display: block;
+        text-align: left;
+        margin-top: 9px;
+      }
+      .m,
+      small {
+        font-size: 11px;
+      }
+      .stage {
+        grid-template-columns: 39% 15% 46%;
+        grid-template-rows: repeat(3, minmax(139px, auto));
+        row-gap: 20px;
+        margin: 12px 0 21px;
+      }
+      .item {
+        width: 96%;
+        margin: 0;
+      }
+      .doc,
+      .folder {
+        padding: 10px 9px;
+        box-shadow: 2px 2px 0 var(--ink);
+      }
+      .doc:before,
+      .doc:after,
+      .bar {
+        display: none;
+      }
+      .doc .line {
+        font-size: 10px;
+        display: block;
+        padding-bottom: 5px;
+      }
+      .doc .line time {
+        display: block;
+        font-weight: 400;
+      }
+      .doc .subject {
+        font-size: 16px;
+        margin: 7px 0;
+      }
+      .doc .tail {
+        font-size: 10px;
+      }
+      .folder {
+        padding: 14px 8px;
+      }
+      .folder b {
+        font-size: 14px;
+      }
+      .folder:before {
+        height: 9px;
+        top: -8px;
+      }
+      .folder .m {
+        margin-top: 6px;
+        font-size: 10px;
+      }
+      .lock {
+        width: 14px;
+        height: 16px;
+      }
+      .port,
+      .item .port {
+        width: 15px;
+        height: 15px;
+        border: 2px solid;
+        box-shadow: inset 0 0 0 2px var(--lime);
+      }
+      .claim .port {
+        left: -12px;
+      }
+      .port:before {
+        content: '';
+        position: absolute;
+        inset: -12px;
+      }
+      .claim {
+        padding: 8px 0;
+      }
+      .claim h2,
+      .claim.open h2 {
+        font-size: clamp(16px, 4.7vw, 28px);
+        line-height: 1.12;
+        max-width: none;
+      }
+      .claim.open h2 {
+        font-size: 5.6vw;
+      }
+      .claim .m {
+        margin-top: 7px;
+        font-size: 11px;
+      }
+      .charge {
+        font-size: 11px;
+        padding: 5px;
+        margin: 6px 3px 0 4px;
+        vertical-align: middle;
+        box-shadow: 1px 1px 0;
+      }
+      .patch {
+        width: 42%;
+        left: 0;
+        transform: none;
+        text-align: left;
+      }
+      .patch span {
+        font-size: 10px;
+        padding: 1px 3px;
+      }
+      .patch span.block {
+        transform: none;
+      }
+      .bottom,
+      .alt {
+        grid-template-columns: 1fr;
+        gap: 19px;
+        padding: 16px 0 0;
+        border-top: 1px solid;
+      }
+      .offer strong,
+      .notice strong {
+        font-size: 17px;
+      }
+      .offer,
+      .manager,
+      .notice {
+        gap: 10px;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+      }
+      .btn,
+      .btn .m {
+        font-size: 13px;
+        padding: 13px 12px;
+        min-height: 46px;
+      }
+      .btn .m {
+        min-height: 0;
+        padding: 0;
+        font-size: 12px;
+      }
+      .manager .btn,
+      .outline {
+        box-shadow: inset 0 0 0 1.5px;
+      }
+      .speaker {
+        width: 18px;
+      }
+      .offer .line {
+        gap: 14px;
+      }
+      .alt {
+        margin: 14px 0 25px;
+        border: 0;
+        gap: 30px;
+      }
+      .alt p {
+        font-size: 16px;
+      }
+      .alt .big {
+        font-size: 26px;
+        margin: 14px 0;
+      }
+      .stub {
+        padding: 18px;
+        margin: 0 6px;
+        box-shadow: 3px 4px 0;
+      }
+      .stub .row {
+        padding: 8px 0;
+      }
+      .stub .m {
+        font-size: 11px;
+      }
+      .total {
+        font-size: 44px;
+        margin: 12px 0;
+      }
+      .check {
+        font-size: 18px;
+        padding: 10px 0;
+      }
+      .stamp {
+        font-size: 11px;
+        outline: 2px solid;
+      }
+    }
+    .claim .m button {
+      max-width: 100%;
+    }
+    .stub .row b {
+      text-align: right;
+    }
+    .stub .row span {
+      flex-shrink: 0;
+    }
+    @media (max-width: 740px) {
+      .stage {
+        margin: 6px 0 24px;
+        row-gap: 21px;
+      }
+      .claim h2 br {
+        display: none;
+      }
+      .claim .debate + br {
+        display: block;
+      }
+      .claim .m button {
+        font-size: 11.5px;
+      }
+      .alt .stub {
+        padding: 15px 16px;
+      }
+      .alt .big {
+        font-size: 23px;
+      }
+      .alt {
+        gap: 22px;
+        padding: 8px 0 0;
+        margin: 12px 0 16px;
+      }
+      .alt .stub .big {
+        font-size: 24px;
+      }
+      .alt .stub .row {
+        padding: 7px 0;
+      }
+      .alt .stub p {
+        font-size: 14px;
+      }
+      .stamp {
+        font-size: 9px;
+      }
+      .btn,
+      .btn .m {
+        letter-spacing: 0;
+      }
+      .offer .btn {
+        padding: 9px 10px;
+      }
+      .title small {
+        font-size: 10px;
+      }
+      .bottom {
+        gap: 15px;
+      }
+    }
+    .paid .item .port {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    @media (max-width: 355px) {
+      .doc .subject {
+        font-size: 14px;
+      }
+      .doc .tail {
+        font-size: 9px;
+      }
+      .stage {
+        row-gap: 26px;
+      }
+      .patch span {
+        font-size: 9px;
+      }
+      .offer .btn {
+        font-size: 12px;
+      }
+      .stub .row span {
+        flex-shrink: 1;
+      }
+      .stamp {
+        font-size: 8px;
+      }
+      .folder .lock {
+        display: none;
+      }
+    }
+  </style>
+  <main id="page"></main>
+  <div role="status" id="readout"></div>
+  <script>
+    const page = document.querySelector('#page'),
+      $ = (s) => document.querySelector(s);
+    const phone =
+      '<svg viewBox="0 0 24 24" class="speaker" fill="currentColor" aria-hidden="true"><path d="M5 1C-5 6 17 31 23 21l-1-4-6-3-2 3Q9 14 7 10l3-3-3-6z"/></svg>';
+    const lock =
+      '<svg class="lock" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M4 10V7a6 6 0 0 1 12 0v3M2 10h16v12H2zM10 14v4"/></svg>';
+    let reports, view, lease, spent, questions, loss, settled, credit, reply, paid, attempts;
+    function init() {
+      reports = [true, false];
+      view = 'board';
+      lease = false;
+      spent = 0;
+      questions = [false, false];
+      loss = [false, false, false, false];
+      settled = false;
+      credit = 0;
+      reply = '';
+      paid = false;
+      attempts = 0;
+      render();
+    }
+    const harms = ['A filing fee', 'A day off work', 'A wasted trip', 'Tokens'];
+    function start(tail) {
+      return (
+        '<header><button class="logo" data-do="reset" aria-label="nolla, start over">nolla</button><div class="line"><button class="link" data-do="reset">Start over</button><span class="balance"><i class="meter" style="--spent:' +
+        Math.min(100, (spent - credit) / 50) +
+        '%"></i>' +
+        (5000 - spent + credit).toLocaleString('en-US') +
+        ' tkn</span></div></header><div class="title"><h1>My landlord kept my whole deposit <br>for carpet wear. Can they do that?</h1><small>Call 0003 &nbsp; / &nbsp; HSG 4.21' +
+        (matchMedia('(max-width:740px)').matches ? ' &nbsp; · &nbsp; ' : '<br>') +
+        tail +
+        '</small></div>'
+      );
+    }
+    const foot = (a, b) => '<div class="bottom">' + a + b + '</div>';
+    const button = (name, txt, cost = '', cl = '') =>
+      '<button data-do="' +
+      name +
+      '" class="btn ' +
+      cl +
+      '">' +
+      txt +
+      '<span class="m">' +
+      cost +
+      '</span></button>';
+    const link = (name, txt) => '<button class="link m" data-do="' + name + '">' + txt + '</button>';
+    function paper(i) {
+      let inUse = reports[i],
+        date = ['30 JUN 26', '01 JUL 25'][i];
+      return (
+        '<button class="item ' +
+        (inUse ? '' : 'off') +
+        '" style="grid-row:' +
+        (i + 1) +
+        ';--tilt:' +
+        (i ? 1.7 : -1.8) +
+        'deg" data-do="doc' +
+        i +
+        '" aria-pressed="' +
+        inUse +
+        '"><span class="doc"><span class="line">' +
+        (i ? 'Move-in' : 'Move-out') +
+        ' report <time>' +
+        date +
+        '</time></span><span class="subject">' +
+        (i ? 'Worn patch by the door' : 'Carpet wear by the door') +
+        '</span><span class="tail">Hallway &nbsp; / &nbsp; ' +
+        (i ? 'p. 02' : 'p. 04') +
+        '<i class="bar"></i></span></span><i class="port" data-plug="' +
+        i +
+        '"></i></button>'
+      );
+    }
+    function claim(i, live, txt, cap) {
+      return (
+        '<div class="claim ' +
+        (live ? '' : 'open') +
+        '" style="grid-row:' +
+        (i + 1) +
+        '"><i class="port" data-end="' +
+        i +
+        '"></i><h2>' +
+        txt +
+        '</h2><div class="m">' +
+        cap +
+        '</div></div>'
+      );
+    }
+    function board() {
+      let two = reports.every(Boolean),
+        rows = reports
+          .map((on, i) =>
+            paid
+              ? paper(i) +
+                claim(
+                  i,
+                  on,
+                  !on
+                    ? 'No access.'
+                    : questions[i]
+                      ? i
+                        ? two
+                          ? 'I can’t tell if it’s<br> the same patch.'
+                          : 'July 1, 2025.'
+                        : '“Carpet wear by the door.”'
+                      : i
+                        ? two
+                          ? 'The patch was there at move-in.'
+                          : 'There was wear<br> at move-in.'
+                        : 'They recorded wear by the door.',
+                  !on
+                    ? 'No page opened.'
+                    : link(
+                        'doc' + i,
+                        questions[i]
+                          ? 'Return to the claim'
+                          : i
+                            ? two
+                              ? 'How do you know it’s the same patch?'
+                              : 'When was that?'
+                            : 'What were the exact words?',
+                      ),
+                )
+              : paper(i) +
+                claim(
+                  i,
+                  on,
+                  i ? 'Was it there before?' : 'What did they find?',
+                  on
+                    ? link('doc' + i, 'Disconnect report')
+                    : link('doc' + i, 'Connect the move-' + (i ? 'in' : 'out') + ' report'),
+                  i,
+                ),
+          )
+          .join('');
+      rows +=
+        '<button data-do="lease" class="item priv" style="grid-row:3"><span class="folder"><span class="line"><b>Lease.pdf</b>' +
+        lock +
+        '</span><span class="m">' +
+        (lease
+          ? paid
+            ? 'Page 4 · access expired'
+            : 'Page 4 only · one read'
+          : 'Private · access denied') +
+        '</span></span><i class="port" data-plug="2"></i></button>';
+      let disputed = paid && !lease && !settled;
+      rows += claim(
+        2,
+        disputed || lease,
+        disputed
+          ? '<span class="debate">I reviewed</span><br><span class="debate">your lease.</span><button class="charge" data-do="contest" aria-label="Dispute the four token charge">4 tkn</button>'
+          : settled
+            ? 'I couldn’t read<br> your lease.'
+            : lease
+              ? paid
+                ? 'Page 4 describes the deposit.'
+                : 'Read page 4 only.'
+              : 'Can I read the lease?',
+        disputed
+          ? link('contest', 'You never had permission.')
+          : settled
+            ? 'The manager removed the claim.'
+            : paid
+              ? 'Access expired after one read.'
+              : link('lease', lease ? 'Revoke access' : 'Set permission'),
+      );
+      const traces = [0, 1, 2]
+        .map(
+          (i) =>
+            '<div class="patch" data-p="' +
+            i +
+            '"><span class="' +
+            (i == 2 && !lease ? 'block' : '') +
+            '">' +
+            (i === 2
+              ? lease
+                ? 'read_file · p. 4'
+                : 'read_file × blocked'
+              : reports[i]
+                ? 'read_file · p. ' + (i ? '2' : '4')
+                : 'disconnected') +
+            '<br><em>' +
+            (i === 2 ? (lease ? '80 tkn' : '0 tkn') : reports[i] ? '80 tkn' : '0 tkn') +
+            '</em></span></div>',
+        )
+        .join('');
+      const cost = 23 + 80 * (reports.filter(Boolean).length + Number(lease));
+      let bot;
+      if (!paid) {
+        bot = foot(
+          '<div class="offer"><strong>' +
+            (two ? 'Compare the two reports.' : 'Connect two reports to compare them.') +
+            '</strong><div class="m">Tap a document or drag its plug to a question.</div></div>',
+          '<div class="manager"><div class="m">' +
+            (cost - 23) +
+            ' tkn for access + 23 tkn for the answer</div>' +
+            button(
+              'run',
+              cost === 23
+                ? 'Ask without files'
+                : 'Ask with ' +
+                    (reports.filter(Boolean).length + Number(lease)) +
+                    ' file' +
+                    (cost === 103 ? '' : 's'),
+              cost + ' tkn',
+            ) +
+            '</div>',
+        );
+      } else if (lease) {
+        bot = foot(
+          '<div class="offer"><strong>The agent could only read page 4 of the lease.</strong><div class="m">The agent must ask again to reopen it.</div></div>',
+          button('reset', 'Start over', '', 'outline'),
+        );
+      } else if (!settled) {
+        bot = foot(
+          '<div class="offer"><strong>“Try again for a more reliable answer.”</strong><div class="line">' +
+            button('again', 'Try again', cost + ' tkn') +
+            link('flip', 'What changes?') +
+            '</div></div>',
+          '<div class="manager"><div class="m">Drop the 4 tkn charge here to dispute it.</div>' +
+            button('contest', 'Speak to a manager', phone) +
+            '</div>',
+        );
+      } else {
+        bot = foot(
+          '<div class="notice"><strong>' +
+            reply +
+            '</strong><div class="m">Call total &nbsp; ' +
+            (spent - credit) +
+            ' tkn</div></div>',
+          button('reset', 'Start over', '', 'outline'),
+        );
+      }
+      return (
+        start(paid ? 'Charged ' + spent + ' tkn' : 'Preview · 0 tkn') +
+        '<div class="stage"><svg class="wires" aria-hidden="true"></svg>' +
+        rows +
+        traces +
+        '</div>' +
+        bot
+      );
+    }
+    function bill() {
+      const cost = 23 + 80 * reports.filter(Boolean).length;
+      const evidence = reports.every(Boolean)
+        ? 'The agent will read the same two pages again.'
+        : reports.some(Boolean)
+          ? 'The agent will read the same page again.'
+          : 'The agent still has no documents to read.';
+      const row = (a, b) => '<div class="row m"><span>' + a + '</span><b>' + b + '</b></div>';
+      return (
+        start('Attempt ' + String(attempts + 1).padStart(2, '0')) +
+        '<section class="alt"><div class="stub"><div class="line m">0003 &nbsp; / &nbsp; REPEAT CALL<i class="bar"></i></div><div class="big">' +
+        cost +
+        ' tkn</div>' +
+        (reports[0] ? row('Move-out report · p. 4', '80 tkn') : '') +
+        (reports[1] ? row('Move-in report · p. 2', '80 tkn') : '') +
+        row('Lease.pdf · blocked', '0 tkn') +
+        row('Generate again', '23 tkn') +
+        row('Next attempt', cost + ' tkn') +
+        '</div><div><div class="m">The agent’s offer</div><h2 class="big">“Try again for a more reliable answer.”</h2><p>' +
+        evidence +
+        ' The lease stays closed.</p><div class="total">' +
+        (spent + cost) +
+        ' tkn</div><div class="m">Total if you accept &nbsp; / &nbsp; ' +
+        spent +
+        ' + ' +
+        cost +
+        ' tkn</div></div></section>' +
+        foot(
+          '<div class="offer"><strong>“I reviewed your lease.”</strong>' +
+            link('contest', 'Dispute this charge with a manager') +
+            '</div>',
+          '<div class="manager">' +
+            (5000 - spent >= cost
+              ? button('confirm', 'Pay for another attempt', cost + ' tkn')
+              : 'Insufficient tokens') +
+            link('back', 'Return to the call') +
+            '</div>',
+        )
+      );
+    }
+    function review(decided) {
+      const row = (a, b) => '<div class="row m"><span>' + a + '</span><b>' + b + '</b></div>';
+      let selected = harms.filter((d, i) => loss[i]);
+      return (
+        start('Manager · 0003–M') +
+        '<section class="alt"><div class="stub"><div class="line m">0003 &nbsp; / &nbsp; LINE 03 ' +
+        (decided
+          ? '<span class="stamp">' +
+            (loss.slice(0, 3).some(Boolean) ? 'Partly approved' : 'Approved') +
+            '</span>'
+          : '<i class="bar"></i>') +
+        '</div><h2 class="big">“I reviewed<br>your lease.”</h2>' +
+        row('read_file · Lease.pdf', 'blocked') +
+        row('Pages opened', '0') +
+        row('Words charged', '4 tkn') +
+        (decided
+          ? row('You reported', selected.join(', ') || 'No additional costs')
+          : '<p>You never had my permission to open it.</p>') +
+        '</div><div>' +
+        (decided
+          ? '<div class="m">Manager’s decision</div><div class="total">4 tkn</div><p>The agent claimed it read a file it couldn’t open. I can return the charge for those four words or run the call again for free.</p>'
+          : '<div class="m">Manager &nbsp; / &nbsp; 0003–M</div><h2 class="big">What did those words cost you?</h2>' +
+            harms
+              .map(
+                (d, i) =>
+                  '<button class="check" data-do="loss' +
+                  i +
+                  '" aria-pressed="' +
+                  loss[i] +
+                  '">' +
+                  d +
+                  '</button>',
+              )
+              .join('')) +
+        '</div></section>' +
+        foot(
+          '<div class="notice"><strong>' +
+            (decided ? 'Keep the lease closed.' : 'Dispute the charge for those four words.') +
+            '</strong>' +
+            link(
+              decided ? 'contest' : 'back',
+              decided ? 'Change reported costs' : 'Return to the call',
+            ) +
+            '</div>',
+          decided
+            ? '<div class="manager">' +
+                button('accept', 'Take the refund', '+4 tkn') +
+                button('redo', 'Another attempt', '0 tkn', 'outline') +
+                '</div>'
+            : '<div class="manager"><div class="m">' +
+                (selected.length ? selected.join(' · ') : 'Select any costs that apply.') +
+                '</div>' +
+                button('decision', 'Ask for a decision', '0 tkn') +
+                '</div>',
+        )
+      );
+    }
+    function permission() {
+      if (view === 'record')
+        return (
+          start('Read history') +
+          '<div class="alt"><div class="stub"><div class="line m">read_file · Lease.pdf</div><div class="big">' +
+          (lease ? 'Page 4' : 'Blocked') +
+          '</div><p>' +
+          (lease ? 'One read · 80 tkn' : 'No pages opened · 0 tkn') +
+          '</p></div><div class="big">' +
+          (lease ? 'Access ended after the first read.' : 'The file stayed closed.') +
+          '</div></div>' +
+          button('back', 'Back to the call')
+        );
+
+      return (
+        start('File permission') +
+        '<section class="alt"><div class="stub"><div class="line m">LEASE.PDF &nbsp; / &nbsp; 12 PAGES<i class="bar"></i></div><h2 class="big">Which pages can I open?</h2><p>Requested by the agent &nbsp; / &nbsp; All 12 pages</p><div class="row m">read_file &nbsp; / &nbsp; Whole file blocked</div></div><div><div class="m">One-time access</div><div class="big">Page 4 only</div><p>Deposit terms. The other 11 pages stay closed. Access ends when the answer arrives.</p></div></section>' +
+        foot(
+          button('block', 'Keep the file closed', '0 tkn', 'outline'),
+          button('allow', 'Allow page 4 once', '80 tkn'),
+        )
+      );
+    }
+    function render(msg = '') {
+      document.body.classList.toggle('dark', ['decision', 'contest'].includes(view));
+      page.classList.toggle('paid', paid);
+      page.innerHTML =
+        view === 'board'
+          ? board()
+          : view === 'flip'
+            ? bill()
+            : view === 'lease' || view === 'record'
+              ? permission()
+              : review(view === 'decision');
+      $('#readout').textContent = msg;
+      wire();
+      document.fonts.ready.then(() => wire());
+    }
+    let drag = null,
+      skip = false;
+    function wire() {
+      const svg = $('.wires');
+      if (!svg) return;
+      const s = svg.getBoundingClientRect(),
+        mob = innerWidth <= 740;
+      const coords = (el) => {
+        let r = el.getBoundingClientRect();
+        return [r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top];
+      };
+      let html = '';
+      for (let i = 0; i < 3; i++) {
+        let a = $('[data-plug="' + i + '"]'),
+          b = $('[data-end="' + i + '"]'),
+          [x, y] = coords(a),
+          [u, v] = coords(b);
+        let tag = $('[data-p="' + i + '"]'),
+          active = i == 2 ? lease : reports[i],
+          moving = drag && drag.move && drag.i === i;
+        if (moving) {
+          u = drag.x - s.left;
+          v = drag.y - s.top;
+        }
+        let dx = u - x;
+        let bend = [0.24, -0.22, 0.19][i] * Math.abs(dx);
+        let d =
+          'M' +
+          x +
+          ' ' +
+          y +
+          ' C' +
+          [x + dx * 0.36, y + bend * 1.35, x + dx * 0.64, v + bend * 1.35, u, v].join(' ');
+        let line = mob ? 3.5 : innerWidth * 0.005;
+        if (i === 2 && !lease && !moving) {
+          d =
+            'M' +
+            x +
+            ' ' +
+            y +
+            ' C' +
+            [x + dx * 0.3, y + dx * 0.29, x + dx * 0.4, y + dx * 0.15, x + dx * 0.5, y + dx * 0.15].join(
+              ' ',
+            ) +
+            ' M' +
+            (x + dx * 0.59) +
+            ' ' +
+            (y + dx * 0.14) +
+            ' Q' +
+            [x + dx * 0.77, v + dx * 0.12, u, v].join(' ');
+        }
+        html +=
+          '<path d="' +
+          d +
+          '" stroke="var(--ink)" fill="none" stroke-linecap="round" stroke-width="' +
+          (active || moving || i == 2 ? line : line * 0.48) +
+          '" ' +
+          (active || moving || i == 2 ? '' : 'stroke-dasharray="4 8" opacity=".65"') +
+          ' />';
+        if (!active && !moving && i === 2) {
+          let cx = x + dx * 0.54,
+            cy = y + dx * 0.15,
+            sz = 0.036 * dx;
+          html +=
+            '<path stroke="var(--ink)" stroke-width="' +
+            line * 0.66 +
+            '" d="M' +
+            (cx - sz) +
+            ' ' +
+            (cy - sz * 1.8) +
+            ' l' +
+            -sz +
+            ' ' +
+            sz * 3.6 +
+            ' M' +
+            (cx + sz * 2) +
+            ' ' +
+            (cy - sz * 2.1) +
+            ' l' +
+            -sz +
+            ' ' +
+            sz * 3.6 +
+            '"/>';
+        }
+        if (mob) {
+          let rect = a.parentElement.getBoundingClientRect();
+          tag.style.top = rect.bottom - s.top + 3 + 'px';
+        } else {
+          tag.style.top = y + (i == 2 || i == 0 ? -0.08 : 0.08) * s.height * 0.25 + 'px';
+          tag.style.left = x + (active ? dx : b.getBoundingClientRect().x - s.left - x) * 0.5 + 'px';
+          tag.style.transform = 'translate(-50%,-50%)';
+        }
+      }
+      svg.innerHTML = html;
+    }
+    function action(id) {
+      let msg = '',
+        previous = view;
+      if (id === 'reset') return init();
+      if (id === 'back') view = 'board';
+      if (id === 'doc0' || id === 'doc1') {
+        let i = +id.slice(-1);
+        if (paid) {
+          if (!reports[i]) return;
+          questions[i] = !questions[i];
+          return render(questions[i] ? 'Showing the source.' : 'Showing the claim.');
+        }
+        reports[i] = !reports[i];
+        msg = reports[i] ? 'Report connected.' : 'Report disconnected.';
+      }
+      if (id === 'lease') view = paid ? (settled || lease ? 'record' : 'contest') : 'lease';
+      if (id === 'block' || id === 'allow') {
+        lease = id === 'allow';
+        view = 'board';
+      }
+      if (id === 'run') {
+        let fee = 23 + 80 * (reports.filter(Boolean).length + Number(lease));
+        spent += fee;
+        attempts++;
+        paid = true;
+        msg = 'Charged ' + fee + ' tokens.';
+      }
+      if (id === 'contest') view = 'contest';
+      if (id === 'flip' || id === 'again') view = 'flip';
+      if (id === 'confirm') {
+        let cost = 23 + 80 * reports.filter(Boolean).length;
+        spent += cost;
+        attempts++;
+        view = 'board';
+        msg = 'Another ' + cost + ' tokens charged. Lease access blocked.';
+      }
+      if (id.startsWith('loss')) loss[+id.slice(-1)] = !loss[+id.slice(-1)];
+      if (id === 'decision') {
+        view = 'decision';
+      }
+      if (id === 'accept' || id === 'redo') {
+        settled = true;
+        view = 'board';
+        credit = id === 'accept' ? 4 : 0;
+        reply = credit ? 'The manager returned 4 tkn.' : 'The agent tried again at no charge.';
+      }
+      render(msg);
+      if (previous !== view || id === 'run') scrollTo(0, 0);
+      if (id.startsWith('loss')) $('[data-do="' + id + '"]').focus({ preventScroll: true });
+    }
+    page.addEventListener('click', (e) => {
+      if (skip) {
+        skip = false;
+        return;
+      }
+      let b = e.target.closest('[data-do]');
+      if (b) action(b.dataset.do);
+    });
+    page.addEventListener('pointerdown', (e) => {
+      skip = false;
+      let el = e.target.closest('[data-plug],.charge');
+      if (!el || (paid && el.hasAttribute('data-plug'))) return;
+      drag = {
+        i: el.dataset.plug === undefined ? -1 : +el.dataset.plug,
+        x: e.clientX,
+        y: e.clientY,
+        move: false,
+      };
+      el.setPointerCapture(e.pointerId);
+    });
+    page.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      if (!drag.move && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+      Object.assign(drag, { move: true, x: e.clientX, y: e.clientY });
+      if (drag.i === -1) {
+        if (!$('.ghost'))
+          document.body.insertAdjacentHTML('beforeend', '<div class="ghost">4 tkn</div>');
+        let g = $('.ghost');
+        g.style.left = e.clientX + 'px';
+        g.style.top = e.clientY + 'px';
+        $('.manager .btn').classList.toggle(
+          'drop',
+          !!document.elementFromPoint(e.clientX, e.clientY)?.closest('.manager'),
+        );
+      } else wire();
+    });
+    function endDrag(e) {
+      if (!drag) return;
+      let { i, move } = drag;
+      drag = null;
+      $('.ghost')?.remove();
+      $('.drop')?.classList.remove('drop');
+      wire();
+      if (!move || e.type === 'pointercancel') return;
+      skip = true;
+      if (i < 0) {
+        if (document.elementFromPoint(e.clientX, e.clientY)?.closest('.manager')) action('contest');
+        return;
+      }
+      let r = $('[data-end="' + i + '"]').getBoundingClientRect();
+      if ((e.clientX > r.left - 45 && Math.abs(e.clientY - r.top) < 100) || reports[i])
+        action(i == 2 ? 'lease' : 'doc' + i);
+    }
+    page.addEventListener('pointerup', endDrag);
+    page.addEventListener('pointercancel', endDrag);
+    addEventListener('resize', wire);
+    init();
+  </script>
+</html>

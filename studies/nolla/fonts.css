@@ -1,0 +1,30 @@
+@font-face {
+  font-family: Unbounded;
+  font-weight: 800;
+  src: url('fonts/unbounded-latin-800-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: SpaceGrotesk;
+  font-weight: 500;
+  src: url('fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: SpaceGrotesk;
+  font-weight: 700;
+  src: url('fonts/space-grotesk-latin-700-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: SpaceMono;
+  font-weight: 400;
+  src: url('fonts/space-mono-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: SpaceMono;
+  font-weight: 700;
+  src: url('fonts/space-mono-latin-700-normal.woff2') format('woff2');
+  font-display: swap;
+}
