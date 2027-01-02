@@ -3,7 +3,7 @@ title: A Parliament of Neighbors
 subhead: "A temporary parliament in a Portland shopping mall."
 slug: a-parliament-of-neighbors
 format: project
-worksLine: "A temporary assembly in a shopping mall asks what neighbors owe one another"
+worksLine: "A temporary assembly on what neighbors owe one another"
 worksCredit: "Chimaera, Lloyd Center Mall, Portland"
 worksOrder: "parliament-notes.jpg, parliament-screen.jpg, parliament-flyer.jpg"
 medium: Participatory exhibition

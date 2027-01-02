@@ -1,7 +1,7 @@
 import {describe, it, expect} from 'vitest'
 import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import {decode,encode,startProject,arrangements,problems,hasContent,address} from '../editor/site.config.js'
-import {render,renderList,projectNav,workImages} from '../editor/render.js'
+import {render,renderList,projectNav,cardPicture} from '../editor/render.js'
 
 describe('Studio archive',()=>{
   const all=readdirSync('content/site').filter(s=>s.endsWith('.md')).map(s=>decode(readFileSync('content/site/'+s,'utf8')))
@@ -16,37 +16,34 @@ describe('Studio archive',()=>{
     const index=renderList(projects)
     for(const project of projects.filter(hasContent))expect(index).toContain('href="'+address(project)+'"')
   })
-  it('builds the Works index from the editor fields and local pictures',()=>{
-    const home=all.find(p=>p.format==='home')
-    const index=renderList(projects,home.worksStart)
-    expect(index).toContain('data-start="'+home.worksStart+'"')
+  it('lists every project on the Projects page with a name, a year and local pictures',()=>{
+    const index=renderList(projects)
+    expect(index).toContain('<h1 class="t-h1">Projects</h1>')
+    expect(index.match(/<li>/g)).toHaveLength(projects.length)
     for(const p of projects){
       const saved=decode(encode(p))
-      for(const field of ['worksTitle','worksLine','worksCredit','worksOrder']){
-        expect(saved[field]).toBe(p[field])
-      }
-      for(const {src,alt} of workImages(saved)){
-        if(src.startsWith('/uploads/'))expect(existsSync('public'+src)).toBe(true)
-        expect(alt).toBeTruthy()
-      }
+      for(const field of ['worksTitle','worksLine'])expect(saved[field]).toBe(p[field])
+      const pic=cardPicture(saved)
+      expect(pic).toBeTruthy()
+      if(pic.src.startsWith('/uploads/'))expect(existsSync('public'+pic.src)).toBe(true)
+      expect(pic.alt).toBeTruthy()
     }
   })
-  it('orders existing images once and keeps new gallery uploads',()=>{
-    const p={...startProject('project'),cover:'/a.jpg',coverAlt:'A',worksOrder:'gone.jpg, b.jpg',
-      sections:[{kind:'gallery',items:[{src:'/b.jpg',alt:'B'},{src:'/a.jpg'},{src:'/c.jpg',alt:'C'}]}]}
-    expect(workImages(p)).toEqual([{src:'/b.jpg',alt:'B'},{src:'/a.jpg',alt:'A'},{src:'/c.jpg',alt:'C'}])
-    expect(p.sections[0].items[0].src).toBe('/b.jpg')
-  })
-  it('keeps full pages available and escapes archive text',()=>{
+  it('keeps full pages available and escapes the phrase',()=>{
     const p={...startProject('project'),slug:'zine',title:'Full title',when:'2021',
-      worksTitle:'Short title',worksLine:'A < B',worksCredit:'R & S',sections:[{kind:'narrative',text:'Read this.'}]}
+      worksTitle:'Short title',worksLine:'A < B',sections:[{kind:'narrative',text:'Read this.'}]}
     const index=renderList([p])
-    expect(index).toContain('href="/projects/zine">Short title</a>')
+    expect(index).toContain('href="/projects/zine"')
+    expect(index).toContain('Short title <span class="yr">(2021)</span>')
     expect(index).toContain('A &lt; B')
-    expect(index).toContain('R &amp; S, 2021')
-    expect(index).toContain('Read work')
     expect(render(p)).toContain('Full title')
     expect(renderList([{...p,sections:[]}])).not.toContain('href="/projects/zine"')
+  })
+  it('shows a picture and no projects on the front page',()=>{
+    const home=all.find(p=>p.format==='home')
+    const html=render(home,find)
+    expect(html).toContain('<figure>')
+    expect(html).not.toContain('class="feature"')
   })
   it('preserves page sections and captions after editing',()=>{
     for(const page of all){

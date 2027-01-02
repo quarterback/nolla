@@ -167,16 +167,13 @@ function details(){
     ${field('slug','Page address','text','From your title')}
     <small id="path">${esc(where())}</small>
     ${project?field('medium','Medium')+field('place','Place')+field('when','Date'):''}
-    ${page.format==='home'?'':field('video','Lead film address','text','A YouTube link or a video file')+field('videoTitle','Film title','text','Uses the page title')+
+    ${page.format==='home'?field('cover','Picture','image')+field('coverAlt','Picture description'):field('video','Lead film address','text','A YouTube link or a video file')+field('videoTitle','Film title','text','Uses the page title')+
       field('cover','Lead picture, or your own film poster','image')+field('coverAlt','Lead picture description')}
     ${project?field('caption','Lead picture caption')+field('frontCover','Front page picture (optional)','image')+field('frontAlt','Front page picture description')+field('related','Related projects','text','Project addresses, separated by commas'):''}
-    ${project?`<details><summary>Works index</summary>
-      ${field('worksTitle','Title','text','Uses the page title')}
-      ${field('worksLine','Description','long','Uses the short phrase')}
-      ${field('worksCredit','Credit','text','Place or medium. The year appears automatically.')}
-      ${field('worksOrder','Picture order','long','File names separated by commas. Other pictures follow.')}
+    ${project?`<details><summary>Projects page</summary>
+      ${field('worksTitle','Name','text','Uses the page title')}
+      ${field('worksLine','Phrase','long','One phrase under the name. Uses the short phrase.')}
     </details>`:''}
-    ${page.format==='home'?field('worksStart','Opening work in the index','text','Project address, e.g. death-to-ux'):''}
     ${field('description','Search description','long')}
     ${button('export','Download draft','quiet')}
     ${connectionButton()}<small>${esc(base+' · '+branch)}</small></aside>`
