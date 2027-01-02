@@ -66,6 +66,14 @@ describe('Studio archive',()=>{
     expect(html).toMatch(/data-film=.*<\/a><a class="feature" href="\/projects\/film"/)
     expect(html).toContain('(2023)')
   })
+  it('shows a standalone year once and preserves the place and detailed date',()=>{
+    const page={...startProject('project'),title:'Example',when:'2026'}
+    const html=render(page)
+    expect(html.match(/2026/g)).toHaveLength(1)
+    expect(html).not.toContain('class="meta"')
+    expect(render({...page,place:'Portland'})).toContain('class="meta">Portland</p>')
+    expect(render({...page,place:'Portland',when:'March 27, 2026'})).toContain('Portland, March 27, 2026')
+  })
   it('escapes captions and never links an empty project',()=>{
     const empty={...startProject('project'),slug:'empty',title:'Empty'}
     const p={...empty,slug:'test',cover:'/photo.jpg',caption:'A < B',related:'empty'}

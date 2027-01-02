@@ -47,6 +47,9 @@ Ron Bronson owns this policy. His latest explicit instructions take precedence o
 
 ## Publishing checks
 
+- Use AP style for site prose, including captions and alt text. Preserve direct quotations and the author’s approved wording.
+- Review the text readers will see. Include captions and alt text from the page’s front matter. Run Prosekeep review, plain-language-default check and Red Pen Editor inspect on that text. Check suggested changes against the original and the images before editing.
+
 - For generated response work, follow [the conversation review procedure](docs/conversation-design.md) and record findings against its cases. Proposed example wording remains subject to Ron's approval. Keep mechanical findings, semantic judgments, and owner decisions separate.
 - `npm run check:docs`, which runs prosekeep on the docs and `scripts/check-copy.mjs` on every interface string.
 - `npx prosekeep review` on the extracted strings, worked through by hand, before any pull request that changes copy.
